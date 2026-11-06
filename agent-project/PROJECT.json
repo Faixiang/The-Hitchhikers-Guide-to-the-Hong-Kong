@@ -1,0 +1,127 @@
+{
+  "$schema": "./PROJECT.schema.json",
+  "project": "wanyou-guide",
+  "displayName": "香港萬游指南 (Beta)",
+  "owner": "agent",
+  "createdAt": "2026-11-07",
+  "status": "mvp-buildable",
+  "oneLiner": "把香港变成一张可以一点点点亮的地图。",
+
+  "workspace": {
+    "root": "U:\\香港萬游指南-Beta",
+    "agentProject": "U:\\香港萬游指南-Beta\\agent-project",
+    "sources": {
+      "app": "U:\\香港萬游指南-Beta\\app-src",
+      "docs": "U:\\香港萬游指南-Beta\\docs"
+    },
+    "readOnly": {
+      "referenceApk": "U:\\香港萬游指南-Beta\\MG_Aide_8.6.001.apk",
+      "referenceDecompiled": "U:\\香港萬游指南-Beta\\decompiled"
+    }
+  },
+
+  "android": {
+    "applicationId": "hk.wanyou.guide",
+    "namespace": "hk.wanyou.guide",
+    "versionName": "0.1.0-beta",
+    "versionCode": 1,
+    "minSdk": 26,
+    "compileSdk": 35,
+    "targetSdk": 35,
+    "kotlin": "2.1.0",
+    "agp": "8.7.3",
+    "compose": true,
+    "di": "Hilt 2.52 (app 模块唯一装配点)",
+    "storage": "Room 2.6.1 + DataStore 1.1.1",
+    "map": "MapLibre 11.5.2 + OSM raster tiles"
+  },
+
+  "modules": [
+    { "path": ":app", "type": "android-application", "role": "Hilt 装配 / 定位 / 导航 / ViewModel" },
+    { "path": ":core:model", "type": "kotlin-jvm", "role": "数据契约" },
+    { "path": ":core:geo", "type": "kotlin-jvm", "role": "Haversine / 半径 / geo URI" },
+    { "path": ":core:explore", "type": "kotlin-jvm", "role": "打卡判定 + 探索度计算" },
+    { "path": ":core:poi", "type": "kotlin-jvm", "role": "POI 数据集解析与校验" },
+    { "path": ":core:data", "type": "android-library", "role": "Room + DataStore + Repository" },
+    { "path": ":core:ui", "type": "android-library", "role": "主题与组件" },
+    { "path": ":feature:map", "type": "android-library", "role": "MapLibre 地图与 POI 图层" },
+    { "path": ":feature:checkin", "type": "android-library", "role": "到达确认卡 / 附近地点列" },
+    { "path": ":feature:progress", "type": "android-library", "role": "探索度页" },
+    { "path": ":feature:settings", "type": "android-library", "role": "设置页" }
+  ],
+
+  "toolchain": {
+    "contract": "agent-project/toolchain.md",
+    "asciiBuildPath": "P:\\wanyou-guide",
+    "asciiBuildPathTarget": "U:\\香港萬游指南-Beta\\app-src",
+    "junctionCreate": "cmd /c mklink /J \"P:\\wanyou-guide\" \"U:\\香港萬游指南-Beta\\app-src\"",
+    "gradle": "P:\\Tools\\gradle-8.11.1\\bin\\gradle.bat",
+    "gradleWrapper": "U:\\香港萬游指南-Beta\\app-src\\gradlew.bat",
+    "gradleWrapperVersion": "8.11.1",
+    "gradleNote": "wrapper is primary; P:\\Tools gradle is fallback only",
+    "gradleUserHome": "P:\\gradle-home",
+    "androidSdk": "P:\\Android\\Sdk",
+    "javaHome": "C:\\Program Files\\Eclipse Adoptium\\jdk-21.0.12.101-hotspot",
+    "requiredSdkPackages": [
+      "platform-tools",
+      "platforms;android-35",
+      "build-tools;35.0.0"
+    ],
+    "optionalSdkPackages": [
+      "emulator",
+      "system-images;android-35;google_apis;x86_64"
+    ]
+  },
+
+  "commands": {
+    "check": "agent-project\\scripts\\check-toolchain.ps1",
+    "build": "agent-project\\scripts\\build.ps1",
+    "verify": "agent-project\\scripts\\build.ps1 -Task verify"
+  },
+
+  "artifacts": {
+    "apk": "P:\\wanyou-guide\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+    "apkBytes": 62196000,
+    "poiSeed": "app-src\\app\\src\\main\\assets\\poi\\hk_v1.json",
+    "poiSeedCount": 28
+  },
+
+  "verification": {
+    "lastRun": "2026-11-07",
+    "build": "SUCCESS",
+    "unitTests": 46,
+    "unitTestFailures": 0,
+    "testSuites": {
+      "GeoMathTest": 8,
+      "PoiDatasetParserTest": 12,
+      "ExploreCalculatorTest": 11,
+      "CheckInEngineTest": 11,
+      "CheckInWriterTest": 4
+    },
+    "aapt2": {
+      "package": "hk.wanyou.guide",
+      "minSdk": 26,
+      "targetSdk": 35,
+      "compileSdk": 35,
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
+    }
+  },
+
+  "lockedDecisions": [
+    { "id": "explore-metric", "value": "global + per-region, denominator = local enabled POI", "changable": false },
+    { "id": "checkin-rule", "value": "GPS auto (radius, accuracy<=threshold) + manual fallback", "changable": false },
+    { "id": "map-stack", "value": "MapLibre + OSM, WGS84 only, no GCJ-02 offset", "changable": false },
+    { "id": "compile-sdk", "value": "35 (AGP 8.7.3 ceiling); plan said 36, deferred", "changable": true },
+    { "id": "agent-di-scope", "value": "Hilt confined to :app; feature modules stay annotation-free", "changable": false }
+  ],
+
+  "knownRisks": [
+    "OSM public tiles (tile.openstreetmap.org) are not for production volume - must migrate to self-hosted / Protomaps PMTiles before release",
+    "No emulator or physical device installed yet - runtime check-in flow is unverified",
+    "Non-ASCII workspace path blocks AGP; junction at P:\\wanyou-guide is load-bearing"
+  ]
+}

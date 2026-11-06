@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">香港万游指南</string>
+
+    <string name="nav_map">地图</string>
+    <string name="nav_progress">探索度</string>
+    <string name="nav_list">地点</string>
+    <string name="nav_settings">设置</string>
+
+    <string name="permission_title">需要定位权限</string>
+    <string name="permission_body">用于判断你是否已到达某个地点。位置只保存在本机，不会上传。</string>
+    <string name="permission_grant">允许定位</string>
+    <string name="permission_deny">仅手动打卡</string>
+
+    <string name="explore_caption">你的香港</string>
+    <string name="checkin_success">已打卡：%1$s</string>
+    <string name="checkin_already">已打过卡：%1$s</string>
+    <string name="locating">定位中…</string>
+    <string name="no_location">未取得定位，可手动打卡</string>
+    <string name="dataset_error">清单加载失败：%1$s</string>
+    <string name="import_success">已导入清单 v%1$d（%2$d 个地点）</string>
+    <string name="export_success">打卡记录已导出</string>
+    <string name="clear_confirm_title">清空打卡记录？</string>
+    <string name="clear_confirm_body">此操作不可复原。</string>
+    <string name="confirm">确定</string>
+    <string name="cancel">取消</string>
+</resources>

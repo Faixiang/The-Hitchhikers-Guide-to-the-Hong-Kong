@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "generatedAt": "2026-01-01",
+  "regions": [
+    { "id": "hk-island", "name": "港島", "order": 1 },
+    { "id": "kowloon", "name": "九龍", "order": 2 },
+    { "id": "new-territories", "name": "新界", "order": 3 },
+    { "id": "outlying", "name": "離島", "order": 4 }
+  ],
+  "points": [
+    { "id": "hki-peak", "name": "太平山頂", "name_en": "Victoria Peak", "lat": 22.2711, "lng": 114.1502, "region_id": "hk-island", "category": "view", "description": "一眼看完維港兩岸的天際線" },
+    { "id": "hki-central-market", "name": "中環街市", "name_en": "Central Market", "lat": 22.2839, "lng": 114.1554, "region_id": "hk-island", "category": "market", "description": "包浩斯建築改成的城市客廳" },
+    { "id": "hki-lkf", "name": "蘭桂坊", "name_en": "Lan Kwai Fong", "lat": 22.2808, "lng": 114.1555, "region_id": "hk-island", "category": "food", "description": "一條斜巷裝滿香港的夜" },
+    { "id": "hki-hk-park", "name": "香港公園", "name_en": "Hong Kong Park", "lat": 22.2783, "lng": 114.1623, "region_id": "hk-island", "category": "trail", "description": "中環背後的一片安靜" },
+    { "id": "hki-blue-house", "name": "灣仔藍屋", "name_en": "Blue House", "lat": 22.2743, "lng": 114.1736, "region_id": "hk-island", "category": "landmark", "description": "唐樓群裡的一抹藍" },
+    { "id": "hki-victoria-park", "name": "維多利亞公園", "name_en": "Victoria Park", "lat": 22.2820, "lng": 114.1890, "region_id": "hk-island", "category": "trail", "description": "銅鑼灣旁最大的一塊草地" },
+    { "id": "hki-yick-cheong", "name": "鰂魚涌海山樓", "name_en": "Yick Cheong Building", "lat": 22.2824, "lng": 114.2130, "region_id": "hk-island", "category": "landmark", "description": "密密麻麻的「怪獸大廈」" },
+    { "id": "hki-shek-o", "name": "石澳泳灘", "name_en": "Shek O Beach", "lat": 22.2300, "lng": 114.2460, "region_id": "hk-island", "category": "view", "description": "港島東南角的一片沙" },
+    { "id": "hki-stanley", "name": "赤柱大街", "name_en": "Stanley Main Street", "lat": 22.2180, "lng": 114.2130, "region_id": "hk-island", "category": "food", "description": "海邊酒吧與市集的一條街" },
+    { "id": "hki-sai-wan-shed", "name": "西環泳棚", "name_en": "Sai Wan Swimming Shed", "lat": 22.2800, "lng": 114.1250, "region_id": "hk-island", "category": "view", "description": "日落時分最像電影的一幕" },
+
+    { "id": "kln-clock-tower", "name": "尖沙咀鐘樓", "name_en": "Clock Tower", "lat": 22.2952, "lng": 114.1694, "region_id": "kowloon", "category": "landmark", "description": "九廣鐵路僅存的記憶" },
+    { "id": "kln-avenue-of-stars", "name": "星光大道", "name_en": "Avenue of Stars", "lat": 22.2930, "lng": 114.1740, "region_id": "kowloon", "category": "view", "description": "沿著海旁走，對岸就是港島" },
+    { "id": "kln-temple-street", "name": "廟街夜市", "name_en": "Temple Street", "lat": 22.3107, "lng": 114.1704, "region_id": "kowloon", "category": "market", "description": "晚上才開始營業的一條街" },
+    { "id": "kln-fruit-market", "name": "油麻地果欄", "name_en": "Yau Ma Tei Fruit Market", "lat": 22.3120, "lng": 114.1690, "region_id": "kowloon", "category": "market", "description": "凌晨最熱鬧的批發市場" },
+    { "id": "kln-wong-tai-sin", "name": "黃大仙祠", "name_en": "Wong Tai Sin Temple", "lat": 22.3422, "lng": 114.1936, "region_id": "kowloon", "category": "temple", "description": "香港香火最旺的一間廟" },
+    { "id": "kln-chi-lin", "name": "志蓮淨苑", "name_en": "Chi Lin Nunnery", "lat": 22.3400, "lng": 114.2050, "region_id": "kowloon", "category": "temple", "description": "木構唐風，城市裡的靜" },
+    { "id": "kln-apliu-street", "name": "鴨寮街", "name_en": "Apliu Street", "lat": 22.3300, "lng": 114.1620, "region_id": "kowloon", "category": "market", "description": "二手電子零件與舊貨的迷宮" },
+
+    { "id": "nt-tai-o", "name": "大澳漁村", "name_en": "Tai O Fishing Village", "lat": 22.2524, "lng": 113.8650, "region_id": "new-territories", "category": "landmark", "description": "棚屋架在水上的一座村" },
+    { "id": "nt-big-buddha", "name": "天壇大佛", "name_en": "Tian Tan Buddha", "lat": 22.2540, "lng": 113.9050, "region_id": "new-territories", "category": "temple", "description": "上到 268 級台階才看得見的視野" },
+    { "id": "nt-ngong-ping", "name": "昂坪市集", "name_en": "Ngong Ping Village", "lat": 22.2560, "lng": 113.9100, "region_id": "new-territories", "category": "market", "description": "纜車落腳的第一站" },
+    { "id": "nt-sai-kung", "name": "西貢海傍", "name_en": "Sai Kung Waterfront", "lat": 22.3820, "lng": 114.2710, "region_id": "new-territories", "category": "food", "description": "海鮮與出海船的起點" },
+    { "id": "nt-lam-tsuen", "name": "林村許願樹", "name_en": "Lam Tsuen Wishing Trees", "lat": 22.4530, "lng": 114.1660, "region_id": "new-territories", "category": "temple", "description": "把願望拋上樹梢" },
+    { "id": "nt-ten-thousand-buddhas", "name": "萬佛寺", "name_en": "Ten Thousand Buddhas Monastery", "lat": 22.3880, "lng": 114.1830, "region_id": "new-territories", "category": "temple", "description": "四百多級階梯兩旁的羅漢像" },
+
+    { "id": "out-cheung-chau", "name": "長洲東灣", "name_en": "Cheung Chau Tung Wan", "lat": 22.2100, "lng": 114.0280, "region_id": "outlying", "category": "view", "description": "一個鐘頭船程的離島日常" },
+    { "id": "out-sok-kwu-wan", "name": "南丫島索罟灣", "name_en": "Sok Kwu Wan", "lat": 22.2040, "lng": 114.1310, "region_id": "outlying", "category": "food", "description": "落船就是海鮮一條街" },
+    { "id": "out-peng-chau", "name": "坪洲", "name_en": "Peng Chau", "lat": 22.2860, "lng": 114.0380, "region_id": "outlying", "category": "trail", "description": "沒有汽車的一個島" },
+    { "id": "out-mui-wo", "name": "梅窩", "name_en": "Mui Wo", "lat": 22.2640, "lng": 114.0000, "region_id": "outlying", "category": "view", "description": "大嶼山東岸的渡輪碼頭" },
+    { "id": "out-tap-mun", "name": "塔門", "name_en": "Tap Mun", "lat": 22.4710, "lng": 114.3620, "region_id": "outlying", "category": "trail", "description": "草原、牛與海，香港的另一面" }
+  ]
+}

@@ -1,0 +1,341 @@
+﻿> Task :clean UP-TO-DATE
+> Task :core:model:clean
+> Task :core:model:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:poi:clean
+> Task :core:poi:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:poi:processResources NO-SOURCE
+> Task :core:geo:clean
+> Task :core:geo:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:poi:processTestResources NO-SOURCE
+> Task :core:geo:processResources NO-SOURCE
+> Task :core:geo:processTestResources NO-SOURCE
+> Task :core:explore:clean
+> Task :core:explore:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:explore:processResources NO-SOURCE
+> Task :core:explore:processTestResources NO-SOURCE
+> Task :core:ui:clean
+> Task :core:ui:preBuild UP-TO-DATE
+> Task :core:ui:preDebugBuild UP-TO-DATE
+> Task :feature:progress:clean
+> Task :feature:progress:preBuild UP-TO-DATE
+> Task :feature:progress:preDebugBuild UP-TO-DATE
+> Task :feature:map:clean
+> Task :feature:map:preBuild UP-TO-DATE
+> Task :feature:map:preDebugBuild UP-TO-DATE
+> Task :feature:progress:generateDebugResValues FROM-CACHE
+> Task :feature:progress:writeDebugAarMetadata
+> Task :core:ui:writeDebugAarMetadata
+> Task :feature:map:writeDebugAarMetadata
+> Task :core:ui:generateDebugResValues FROM-CACHE
+> Task :feature:map:generateDebugResValues FROM-CACHE
+> Task :feature:progress:generateDebugResources FROM-CACHE
+> Task :feature:map:generateDebugResources FROM-CACHE
+> Task :core:ui:generateDebugResources FROM-CACHE
+> Task :feature:settings:clean
+> Task :feature:settings:preBuild UP-TO-DATE
+> Task :feature:settings:preDebugBuild UP-TO-DATE
+> Task :feature:checkin:clean
+> Task :feature:checkin:preBuild UP-TO-DATE
+> Task :feature:checkin:preDebugBuild UP-TO-DATE
+> Task :feature:checkin:writeDebugAarMetadata
+> Task :feature:settings:writeDebugAarMetadata
+> Task :feature:checkin:generateDebugResValues FROM-CACHE
+> Task :feature:settings:generateDebugResValues FROM-CACHE
+> Task :feature:checkin:generateDebugResources FROM-CACHE
+> Task :core:ui:packageDebugResources FROM-CACHE
+> Task :feature:settings:generateDebugResources FROM-CACHE
+> Task :core:model:compileKotlin FROM-CACHE
+> Task :core:model:compileJava NO-SOURCE
+> Task :feature:progress:packageDebugResources FROM-CACHE
+> Task :feature:map:packageDebugResources FROM-CACHE
+> Task :core:ui:extractDeepLinksDebug FROM-CACHE
+> Task :core:model:processResources NO-SOURCE
+> Task :core:model:classes UP-TO-DATE
+> Task :feature:progress:extractDeepLinksDebug FROM-CACHE
+> Task :feature:map:extractDeepLinksDebug FROM-CACHE
+> Task :feature:checkin:packageDebugResources FROM-CACHE
+> Task :feature:settings:packageDebugResources FROM-CACHE
+> Task :core:ui:processDebugManifest FROM-CACHE
+> Task :feature:checkin:extractDeepLinksDebug FROM-CACHE
+> Task :feature:progress:processDebugManifest FROM-CACHE
+> Task :feature:settings:extractDeepLinksDebug FROM-CACHE
+> Task :core:ui:compileDebugLibraryResources FROM-CACHE
+> Task :feature:map:processDebugManifest FROM-CACHE
+> Task :feature:progress:compileDebugLibraryResources FROM-CACHE
+> Task :core:ui:parseDebugLocalResources FROM-CACHE
+> Task :feature:map:compileDebugLibraryResources FROM-CACHE
+> Task :feature:progress:parseDebugLocalResources FROM-CACHE
+> Task :feature:checkin:processDebugManifest FROM-CACHE
+> Task :feature:checkin:compileDebugLibraryResources FROM-CACHE
+> Task :feature:settings:processDebugManifest FROM-CACHE
+> Task :core:ui:generateDebugRFile FROM-CACHE
+> Task :core:ui:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:map:parseDebugLocalResources FROM-CACHE
+> Task :feature:checkin:parseDebugLocalResources FROM-CACHE
+> Task :feature:settings:compileDebugLibraryResources FROM-CACHE
+> Task :core:ui:javaPreCompileDebug FROM-CACHE
+> Task :feature:progress:generateDebugRFile FROM-CACHE
+> Task :feature:progress:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:clean
+> Task :core:data:preBuild UP-TO-DATE
+> Task :core:data:preDebugBuild UP-TO-DATE
+> Task :feature:progress:javaPreCompileDebug FROM-CACHE
+> Task :feature:settings:parseDebugLocalResources FROM-CACHE
+> Task :core:model:jar
+> Task :core:ui:mergeDebugShaders
+> Task :core:data:writeDebugAarMetadata
+> Task :core:ui:compileDebugShaders NO-SOURCE
+> Task :core:ui:generateDebugAssets UP-TO-DATE
+> Task :feature:progress:mergeDebugShaders
+> Task :feature:progress:compileDebugShaders NO-SOURCE
+> Task :feature:progress:generateDebugAssets UP-TO-DATE
+> Task :core:data:generateDebugResValues FROM-CACHE
+> Task :feature:map:generateDebugRFile FROM-CACHE
+> Task :feature:map:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:checkin:generateDebugRFile FROM-CACHE
+> Task :feature:progress:packageDebugAssets
+> Task :feature:checkin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:data:generateDebugResources FROM-CACHE
+> Task :feature:settings:generateDebugRFile FROM-CACHE
+> Task :feature:settings:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:ui:packageDebugAssets
+> Task :feature:map:javaPreCompileDebug FROM-CACHE
+> Task :feature:progress:mergeDebugJniLibFolders
+> Task :feature:checkin:javaPreCompileDebug FROM-CACHE
+> Task :feature:progress:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:settings:javaPreCompileDebug FROM-CACHE
+> Task :core:ui:mergeDebugJniLibFolders
+> Task :feature:map:mergeDebugShaders
+> Task :feature:map:compileDebugShaders NO-SOURCE
+> Task :feature:map:generateDebugAssets UP-TO-DATE
+> Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:checkin:mergeDebugShaders
+> Task :feature:checkin:compileDebugShaders NO-SOURCE
+> Task :feature:progress:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:progress:copyDebugJniLibsProjectOnly
+> Task :feature:checkin:generateDebugAssets UP-TO-DATE
+> Task :feature:settings:mergeDebugShaders
+> Task :feature:settings:compileDebugShaders NO-SOURCE
+> Task :feature:settings:generateDebugAssets UP-TO-DATE
+> Task :feature:map:packageDebugAssets
+> Task :core:ui:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:progress:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:progress:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:ui:copyDebugJniLibsProjectOnly
+> Task :core:ui:copyDebugJniLibsProjectAndLocalJars
+> Task :core:ui:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:progress:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:settings:packageDebugAssets
+> Task :core:ui:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:map:mergeDebugJniLibFolders
+> Task :feature:map:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:checkin:packageDebugAssets
+> Task :feature:progress:prepareLintJarForPublish UP-TO-DATE
+> Task :core:ui:prepareLintJarForPublish UP-TO-DATE
+> Task :core:data:packageDebugResources FROM-CACHE
+> Task :feature:map:copyDebugJniLibsProjectOnly
+> Task :feature:map:stripDebugDebugSymbols NO-SOURCE
+> Task :core:data:extractDeepLinksDebug FROM-CACHE
+> Task :feature:settings:mergeDebugJniLibFolders
+> Task :feature:settings:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:checkin:mergeDebugJniLibFolders
+> Task :feature:map:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:checkin:mergeDebugNativeLibs NO-SOURCE
+> Task :feature:map:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:settings:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectOnly
+> Task :feature:map:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:map:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:checkin:stripDebugDebugSymbols NO-SOURCE
+> Task :feature:settings:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:checkin:copyDebugJniLibsProjectOnly
+> Task :feature:settings:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:data:processDebugManifest FROM-CACHE
+> Task :feature:settings:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:settings:prepareLintJarForPublish UP-TO-DATE
+> Task :feature:checkin:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :feature:checkin:copyDebugJniLibsProjectAndLocalJars
+> Task :feature:checkin:prepareDebugArtProfile UP-TO-DATE
+> Task :feature:checkin:prepareLintJarForPublish UP-TO-DATE
+> Task :core:data:compileDebugLibraryResources FROM-CACHE
+> Task :core:data:parseDebugLocalResources FROM-CACHE
+> Task :core:data:generateDebugRFile FROM-CACHE
+> Task :core:data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:geo:compileKotlin FROM-CACHE
+> Task :core:geo:compileJava NO-SOURCE
+> Task :core:geo:classes UP-TO-DATE
+> Task :core:poi:compileKotlin FROM-CACHE
+> Task :core:poi:compileJava NO-SOURCE
+> Task :core:poi:classes UP-TO-DATE
+> Task :core:data:javaPreCompileDebug FROM-CACHE
+> Task :core:data:mergeDebugShaders
+> Task :core:data:compileDebugShaders NO-SOURCE
+> Task :core:data:generateDebugAssets UP-TO-DATE
+> Task :core:data:packageDebugAssets
+> Task :core:data:mergeDebugJniLibFolders
+> Task :core:data:mergeDebugNativeLibs NO-SOURCE
+> Task :core:geo:jar
+> Task :core:data:stripDebugDebugSymbols NO-SOURCE
+> Task :core:data:copyDebugJniLibsProjectOnly
+> Task :core:data:copyDebugJniLibsProjectAndLocalJars
+> Task :core:data:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :core:data:prepareDebugArtProfile UP-TO-DATE
+> Task :core:data:prepareLintJarForPublish UP-TO-DATE
+> Task :core:poi:jar
+> Task :core:geo:compileTestKotlin FROM-CACHE
+> Task :core:geo:compileTestJava NO-SOURCE
+> Task :core:geo:testClasses UP-TO-DATE
+> Task :core:geo:test FROM-CACHE
+> Task :core:explore:compileKotlin FROM-CACHE
+> Task :core:explore:compileJava NO-SOURCE
+> Task :core:explore:classes UP-TO-DATE
+> Task :core:poi:compileTestKotlin FROM-CACHE
+> Task :core:poi:compileTestJava NO-SOURCE
+> Task :core:poi:testClasses UP-TO-DATE
+> Task :core:poi:test FROM-CACHE
+> Task :core:ui:compileDebugKotlin FROM-CACHE
+> Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:ui:bundleLibRuntimeToJarDebug
+> Task :core:ui:processDebugJavaRes
+> Task :core:ui:bundleLibCompileToJarDebug
+> Task :core:explore:jar
+> Task :core:ui:bundleLibRuntimeToDirDebug
+> Task :core:ui:extractDebugAnnotations FROM-CACHE
+> Task :core:ui:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :core:ui:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :core:ui:mergeDebugJavaResource
+> Task :core:ui:syncDebugLibJars FROM-CACHE
+> Task :core:explore:compileTestKotlin FROM-CACHE
+> Task :core:explore:compileTestJava NO-SOURCE
+> Task :core:explore:testClasses UP-TO-DATE
+> Task :feature:progress:compileDebugKotlin FROM-CACHE
+> Task :feature:progress:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:explore:test FROM-CACHE
+> Task :core:ui:bundleDebugAar
+> Task :core:ui:assembleDebug
+> Task :feature:progress:bundleLibRuntimeToJarDebug
+> Task :feature:checkin:compileDebugKotlin FROM-CACHE
+> Task :feature:checkin:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:progress:bundleLibCompileToJarDebug
+> Task :feature:progress:processDebugJavaRes
+> Task :core:data:kspDebugKotlin FROM-CACHE
+> Task :feature:map:compileDebugKotlin FROM-CACHE
+> Task :feature:map:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:progress:extractDebugAnnotations FROM-CACHE
+> Task :feature:progress:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:progress:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:checkin:bundleLibCompileToJarDebug
+> Task :feature:checkin:bundleLibRuntimeToJarDebug
+> Task :feature:checkin:processDebugJavaRes
+> Task :feature:progress:bundleLibRuntimeToDirDebug
+> Task :feature:progress:mergeDebugJavaResource
+> Task :feature:checkin:extractDebugAnnotations FROM-CACHE
+> Task :feature:checkin:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:checkin:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:map:bundleLibCompileToJarDebug
+> Task :feature:progress:syncDebugLibJars FROM-CACHE
+> Task :feature:map:processDebugJavaRes
+> Task :feature:map:bundleLibRuntimeToJarDebug
+> Task :feature:checkin:mergeDebugJavaResource
+> Task :feature:checkin:bundleLibRuntimeToDirDebug
+> Task :feature:map:extractDebugAnnotations FROM-CACHE
+> Task :feature:map:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:map:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:progress:bundleDebugAar
+> Task :feature:progress:assembleDebug
+> Task :feature:checkin:syncDebugLibJars FROM-CACHE
+> Task :feature:map:mergeDebugJavaResource
+> Task :feature:map:bundleLibRuntimeToDirDebug
+> Task :feature:checkin:bundleDebugAar
+> Task :feature:checkin:assembleDebug
+> Task :feature:map:syncDebugLibJars FROM-CACHE
+> Task :app:clean
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature:map:bundleDebugAar
+> Task :feature:map:assembleDebug
+> Task :core:data:compileDebugKotlin FROM-CACHE
+> Task :app:generateDebugResValues FROM-CACHE
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources FROM-CACHE
+> Task :core:data:compileDebugJavaWithJavac FROM-CACHE
+> Task :core:data:processDebugJavaRes
+> Task :core:data:extractDebugAnnotations FROM-CACHE
+> Task :core:data:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :core:data:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :core:data:mergeDebugJavaResource
+> Task :core:data:syncDebugLibJars FROM-CACHE
+> Task :core:data:bundleDebugAar
+> Task :core:data:assembleDebug
+> Task :core:data:bundleLibCompileToJarDebug
+> Task :core:data:bundleLibRuntimeToJarDebug
+> Task :core:data:bundleLibRuntimeToDirDebug
+> Task :feature:settings:compileDebugKotlin FROM-CACHE
+> Task :feature:settings:compileDebugJavaWithJavac NO-SOURCE
+> Task :feature:settings:processDebugJavaRes
+> Task :feature:settings:bundleLibRuntimeToJarDebug
+> Task :feature:settings:extractDebugAnnotations FROM-CACHE
+> Task :feature:settings:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :feature:settings:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :feature:settings:bundleLibCompileToJarDebug
+> Task :app:mergeDebugResources FROM-CACHE
+> Task :app:packageDebugResources FROM-CACHE
+> Task :feature:settings:mergeDebugJavaResource
+> Task :feature:settings:bundleLibRuntimeToDirDebug
+> Task :app:parseDebugLocalResources FROM-CACHE
+> Task :feature:settings:syncDebugLibJars FROM-CACHE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug FROM-CACHE
+> Task :app:processDebugMainManifest FROM-CACHE
+> Task :app:processDebugManifest FROM-CACHE
+> Task :app:processDebugManifestForPackage FROM-CACHE
+> Task :app:processDebugResources FROM-CACHE
+> Task :feature:settings:bundleDebugAar
+> Task :feature:settings:assembleDebug
+> Task :app:kspDebugKotlin FROM-CACHE
+> Task :app:compileDebugKotlin FROM-CACHE
+> Task :app:javaPreCompileDebug FROM-CACHE
+> Task :app:compileDebugJavaWithJavac FROM-CACHE
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets FROM-CACHE
+> Task :app:desugarDebugFileDependencies FROM-CACHE
+> Task :app:hiltAggregateDepsDebug FROM-CACHE
+> Task :app:hiltJavaCompileDebug FROM-CACHE
+> Task :app:transformDebugClassesWithAsm FROM-CACHE
+> Task :app:dexBuilderDebug FROM-CACHE
+> Task :app:mergeDebugGlobalSynthetics FROM-CACHE
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJniLibFolders
+> Task :app:validateSigningDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :app:writeDebugAppMetadata
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeExtDexDebug FROM-CACHE
+> Task :app:mergeLibDexDebug FROM-CACHE
+> Task :app:mergeProjectDexDebug FROM-CACHE
+> Task :app:writeDebugSigningConfigVersions
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so, libmaplibre.so.
+
+> Task :app:mergeDebugJavaResource
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+
+BUILD SUCCESSFUL in 25s
+242 actionable tasks: 103 executed, 108 from cache, 31 up-to-date
+
+=== build summary 2026-11-07 01:13:42 ===
+task    : verify
+result  : SUCCESS
+exit    : 0
+elapsed : 26.2s
+tests   : 46 / failures=0
+apk     : 59.31 MB  P:\wanyou-guide\app\build\outputs\apk\debug\app-debug.apk

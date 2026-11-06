@@ -1,0 +1,21 @@
+﻿=== wanyou-guide toolchain check  2026-11-07 01:29:42 ===
+jdK-21             PASS  openjdk version "21.0.12.1" 2026-08-18 LTS
+jdk.compiler       PASS  present (needed by REA jadx)
+sdk-root           PASS  P:\Android\Sdk
+platform-tools     PASS  P:\Android\Sdk\platform-tools\adb.exe
+platform-35        PASS  P:\Android\Sdk\platforms\android-35\android.jar
+build-tools-35     PASS  P:\Android\Sdk\build-tools\35.0.0\aapt2.exe
+sdkmanager         PASS  P:\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat
+gradle-wrapper     PASS  gradlew.bat present (project is self-contained)
+gradle-fallback    PASS  P:\Tools\gradle-8.11.1\bin\gradle.bat
+gradle-home        PASS  P:\gradle-home
+app-src            PASS  U:\香港萬游指南-Beta\app-src\settings.gradle.kts
+local.properties   PASS  U:\香港萬游指南-Beta\app-src\local.properties
+poi-seed           PASS  U:\香港萬游指南-Beta\app-src\app\src\main\assets\poi\hk_v1.json
+ascii-build-path   PASS  P:\wanyou-guide -> app-src junction OK
+apk-output         PASS  59.31 MB at P:\wanyou-guide\app\build\outputs\apk\debug\app-debug.apk
+adb-device         WARN  no device/emulator (runtime checks unavailable)
+emulator           WARN  not installed (see toolchain.md section 4)
+
+PASS=15  WARN=2  FAIL=0  TOTAL=17
+RESULT: toolchain READY

@@ -1,0 +1,32 @@
+# --- 只读参考资料（不入库，体积大且非本项目产出） ---
+decompiled/
+MG_Aide_8.6.001.apk
+hNqaaElq_*.apk*
+desktop.ini
+
+# --- 构建产物 ---
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# --- IDE ---
+.idea/
+*.iml
+*.hprof
+
+# --- 本机/凭据（绝不入库） ---
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# --- OS ---
+Thumbs.db
+.DS_Store
