@@ -5,7 +5,6 @@ import {
   type PoiCategory,
   type PoiDataset,
   type PoiPoint,
-  type Region,
 } from '../model/Model'
 
 /** 数据集校验失败。issues 逐条列出问题，UI 直接展示给导入者。 */

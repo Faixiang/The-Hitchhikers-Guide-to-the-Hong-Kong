@@ -87,8 +87,16 @@
   },
 
   "verification": {
-    "lastRun": null,
-    "note": "Web 版基线尚未建立。移植单测已写 31 条（Geo 9 / Explore 22），PoiDatasetParser 12 条待补。",
+    "lastRun": "2026-11-12",
+    "build": "SUCCESS",
+    "unitTests": 54,
+    "unitTestFailures": 0,
+    "verifyExitCode": 0,
+    "testSuites": {
+      "GeoMathTest": 9,
+      "ExploreTest": 29,
+      "PoiDatasetParserTest": 16
+    },
     "androidBaseline": {
       "unitTests": 46,
       "unitTestFailures": 0,
@@ -98,8 +106,10 @@
         "ExploreCalculatorTest": 11,
         "CheckInEngineTest": 11,
         "CheckInWriterTest": 4
-      }
-    }
+      },
+      "note": "Android 版基线，已由 Web 版逐条等价移植并超越（54 > 46）"
+    },
+    "exitCodeCheck": "注入类型错误 → typecheck/build/verify 均 EXIT=2；注入失败测试 → test/verify 均 EXIT=1"
   },
 
   "roadmap": [
@@ -130,6 +140,6 @@
     "routing tiles 体积大，首屏加载风险 —— 需懒加载",
     "建筑拉伸在低端设备可能卡顿 —— 需按 zoom/pitch 分级渲染",
     "OSM / 政府数据署名要求为硬性合规项，署名不可隐藏",
-    "web/ 脚手架与移植单测从未执行过，基线未建立"
+    "地政总署 DTM 切片方案已写但未构建，S1 期间用 Mapterhorn 过渡"
   ]
 }

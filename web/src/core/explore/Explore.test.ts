@@ -6,7 +6,7 @@ import {
   ManualReason,
   ManualRejection,
 } from '../explore/Explore'
-import { type GeoFix } from '../geo/Geo'
+import { GeoMath, type GeoFix } from '../geo/Geo'
 import {
   CheckInMethod,
   PoiCategory,
@@ -54,7 +54,7 @@ describe('ExploreCalculator', () => {
   it('empty dataset yields null ratio instead of zero', () => {
     const progress = ExploreCalculator.global(dataset([]), new Set())
     expect(progress.total).toBe(0)
-    expect(progress.ratio).toBeUndefined()
+    expect(progress.ratio).toBeNull()
   })
 
   it('all checked in yields one hundred percent', () => {
@@ -117,7 +117,7 @@ describe('ExploreCalculator', () => {
       (p) => p.regionId === 'outlying',
     )!
     expect(outlyingProgress.total).toBe(0)
-    expect(outlyingProgress.ratio).toBeUndefined()
+    expect(outlyingProgress.ratio).toBeNull()
     expect(outlyingProgress.percentLabel).toBe('—')
   })
 
@@ -211,6 +211,42 @@ describe('CheckInEngine', () => {
     const far = { ...clockTower, id: 'far', lat: 22.2952, lng: 114.1701 }
     const candidates = engine.candidates(fix(), [far, near])
     expect(candidates.map((c) => c.poi.id)).toEqual(['near', 'far'])
+  })
+
+  it('candidate distance reflects actual haversine distance', () => {
+    // 向东偏移约 60m（半径 100m 之内），验证 distanceM 反映真实距离。
+    const here = { lat: 22.2952, lng: 114.1699 }
+    const candidates = engine.candidates(fix(here.lat, here.lng), [clockTower])
+    expect(candidates).toHaveLength(1)
+    const expected = GeoMath.distanceMeters(here, {
+      lat: clockTower.lat,
+      lng: clockTower.lng,
+    })
+    expect(candidates[0]!.distanceM).toBeCloseTo(expected, 6)
+    expect(expected).toBeGreaterThan(30)
+    expect(expected).toBeLessThan(clockTower.radiusM)
+  })
+
+  it('candidate on radius boundary is included (inclusive radius)', () => {
+    // 以 POI 为圆心向东偏移，使距离恰为 radiusM；边界应算命中。
+    const radius = clockTower.radiusM
+    const metersPerDegLng = 111_320 * Math.cos((clockTower.lat * Math.PI) / 180)
+    const boundaryLng = clockTower.lng + radius / metersPerDegLng
+    const atBoundary = { ...clockTower, id: 'boundary' }
+
+    const candidates = engine.candidates(fix(atBoundary.lat, boundaryLng), [atBoundary])
+    expect(candidates).toHaveLength(1)
+    expect(candidates[0]!.distanceM).toBeLessThanOrEqual(radius)
+  })
+
+  it('candidate just outside radius is excluded', () => {
+    const radius = clockTower.radiusM
+    const metersPerDegLng = 111_320 * Math.cos((clockTower.lat * Math.PI) / 180)
+    const outsideLng = clockTower.lng + (radius + 10) / metersPerDegLng
+    const outside = { ...clockTower, id: 'outside' }
+
+    const candidates = engine.candidates(fix(outside.lat, outsideLng), [outside])
+    expect(candidates).toHaveLength(0)
   })
 
   it('manual check in inside radius is allowed without force', () => {

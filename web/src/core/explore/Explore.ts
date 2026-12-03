@@ -170,5 +170,3 @@ export const CheckInWriter = {
     }
   },
 }
-
-export { makeExploreProgress }

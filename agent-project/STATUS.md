@@ -9,7 +9,7 @@
 | 里程碑 | 内容 | 状态 |
 |---|---|---|
 | W0 | 方向重定 + 策划书 v0.2 | ✅ 完成 |
-| W1 | Web 工程骨架（Vite + React + TS） | ⚠️ 脚手架已建，核心逻辑已移植，**未跑通测试** |
+| W1 | Web 工程骨架 + **测试基线修复** | ✅ `verify` 绿，54 单测 0 失败 |
 | S1 | 地图底座 + 3D 建筑 + 地形 | ⬜ 未开始 |
 | S2 | POI 图层 + 探索度面板 | ⬜ 未开始 |
 | S3 | 检索 + 驾车/步行路线 | ⬜ 未开始 |
@@ -55,23 +55,33 @@ git checkout 8c1f77b -- app-src/
 ## 验证基线
 
 ```
-Android 版基线（已废弃，但作为移植对照）
-  unit tests      46 / 0 failures
-  assembleDebug   BUILD SUCCESSFUL
-  APK             59.31 MB
-
-Web 版（待建立基线）
-  移植单测        已写 31 条（Geo 9 / Explore 22 / Parser 待补 12）
-  npm run verify  未执行过
+npm run verify           EXIT 0（typecheck + 单测 + build）
+unit tests              54 / 0 failures
+  GeoMathTest            9
+  ExploreTest           29（ExploreCalculator 11 + CheckInEngine 13 + CheckInWriter 4 + 增量 1）
+  PoiDatasetParserTest  16
+dist 产物                index.html + react chunk 140.78 kB（gzip 45.24 kB）
+                        maplibre chunk 47 B 空壳（S1 前无地图代码，符合预期）
 ```
+
+### 失败可感知（重要）
+
+已实测验证，三条命令在出错时均返回非 0 退出码：
+
+```
+注入类型错误  → typecheck EXIT=2 · build EXIT=2 · verify EXIT=2
+注入失败测试  → test EXIT=1 · verify EXIT=1
+```
+
+> 修复前 `npm run typecheck` 与 `npm run build` **报错但返回 0**，CI 会假绿。此项已修复并专项验收。
 
 ## 待办
 
 ### P0 · 下一步
 
-1. **跑通 Web 单测** —— `cd web; npm run verify`，补齐 `PoiDatasetParser` 的 12 条等价单测
-2. **S1 地图底座** —— MapLibre + Protomaps PMTiles + `hk-buildings` 拉伸 + 地形
-3. **恢复 POI 种子数据到 `web/public/poi/hk_v1.json`** —— 原文件随 Android 工程删除，需从 git `8c1f77b` 取出
+1. **S1 地图底座** —— MapLibre + Protomaps PMTiles + `hk-buildings` 拉伸 + 地形
+2. **地政总署 DTM 切片方案** —— 见 `agent-project/PLAN-S0-测试基线.md` §6.1，本次只写方案未构建
+3. **POI 数据来源决策落地** —— 底图 pois 层做显示，自建清单做打卡/搜索，中文名从运输署 CSV 补
 
 ### P1
 
@@ -90,12 +100,11 @@ Web 版（待建立基线）
 
 | 项 | 说明 |
 |---|---|
-| 旧 `web/` 脚手架未验证 | 上一轮生成，依赖已装但测试从未跑过，需先修正 |
-| POI 种子数据待恢复 | `hk_v1.json` 随 Android 工程删除，需从 git `8c1f77b` 取回 |
 | Valhalla + GTFS 构建链 | 香港 routing tiles 需离线构建，流程未验证 |
 | routing tiles 体积 | 首屏体积风险，需懒加载 |
 | 建筑拉伸性能 | 低端设备可能卡顿，需按 zoom/pitch 分级 |
 | 探索度口径 | **锁定**，任何改动须同步策划书与单测 |
+| DTM 未构建 | 地形方案已写但未执行，S1 期间可先用 Mapterhorn 过渡 |
 
 ## 下次开工第一件事
 

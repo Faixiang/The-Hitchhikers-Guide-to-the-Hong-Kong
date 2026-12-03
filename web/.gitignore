@@ -10,3 +10,9 @@ npm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+
+# TypeScript 编译产物（禁止污染 src/）
+*.tsbuildinfo
+src/**/*.js
+src/**/*.js.map
+!src/**/*.d.ts

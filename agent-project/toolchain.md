@@ -57,7 +57,13 @@ npm run verify     # typecheck + test + build（改动后必跑）
 
 ## 6. 验收清单
 
-- [ ] `npm run verify` 全绿（typecheck 无错误、单测全过、build 成功）
+- [ ] `npm run verify` 全绿，**退出码 0**
+  - typecheck 无任何 TS 错误输出
+  - 单测全部通过，**总数 ≥ 46**（当前 54）
+  - `vite build` 成功产出 `dist/`
+- [ ] **失败可感知**：注入类型错误后 `npm run typecheck` 退出码非 0；
+      注入失败测试后 `npm run test` 退出码非 0
+  > 修复前 typecheck/build 报错但返回 0，CI 会假绿。改 npm scripts 时务必回归此项。
 - [ ] 核心逻辑单测数 **≥ 46**（Android 版基线，逐条等价移植）
 - [ ] 移动端与桌面端布局均已实际验证
 - [ ] OSM / 地政总署 / 运输署署名在关于页与设置页可见
