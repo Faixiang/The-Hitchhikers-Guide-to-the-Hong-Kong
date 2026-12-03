@@ -298,6 +298,20 @@
   gap: 6px;
 }
 
+@media (max-width: 640px) {
+  /*
+   * 行動端：定位開關置於指南針控件下方、面板右側。
+   * 指南針控件位於 y 68–97，故定位開關從 106px 起算；
+   * 面板寬 240px + 左邊距 12px = 252px，故從右側 52px 起算以錯開。
+   */
+  .location-toggle-wrap {
+    top: 106px;
+    right: 52px;
+    left: auto;
+    align-items: flex-end;
+  }
+}
+
 .location-toggle {
   height: 36px;
   padding: 0 14px;
@@ -470,11 +484,6 @@
     bottom: 104px;
   }
 
-  /* 定位開關移到搜尋框下方右側，避免與地圖控件擠在一起 */
-  .location-toggle-wrap {
-    top: 68px;
-    right: 12px;
-  }
   .toast-gold {
     top: 120px;
   }
@@ -763,4 +772,23 @@
     width: 100%;
     max-height: calc(100vh - 180px);
   }
+}
+
+/* --- S6：收合狀態的探索度按鈕更顯眼 --- */
+
+.panel-toggle-prominent {
+  background: #e8a33d;
+  border-color: #e8a33d;
+  color: #14161a;
+  font-weight: 600;
+}
+
+.panel-toggle-prominent:hover {
+  filter: brightness(1.05);
+  background: #e8a33d;
+}
+
+/* 桌面：面板展開時搜尋框在面板右側；收合時靠左 */
+.app-shell.has-panel .progress-panel-wrap {
+  display: block;
 }

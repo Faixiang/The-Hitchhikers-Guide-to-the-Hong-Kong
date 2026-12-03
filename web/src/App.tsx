@@ -25,6 +25,33 @@ import {
   type GuideSettings,
 } from './core/data/storage'
 
+/** 桌面佈局的最小寬度（px）。低於此值視為行動／平板佈局。 */
+export const DESKTOP_MIN_WIDTH = 900
+
+/**
+ * 判斷目前是否為桌面佈局。
+ *
+ * 用 matchMedia 而非 resize 事件，避免每次視窗變化都重繪。
+ */
+export function useIsDesktop(): boolean {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= DESKTOP_MIN_WIDTH : true,
+  )
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia(`(min-width: ${DESKTOP_MIN_WIDTH}px)`)
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches)
+    setIsDesktop(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => {
+      mq.removeEventListener('change', onChange)
+    }
+  }, [])
+
+  return isDesktop
+}
+
 /**
  * 應用入口（S5）。
  *
@@ -33,12 +60,15 @@ import {
  * S3：地點檢索
  * S4：GPS 自動打卡
  * S5：設定與資料管理（匯出/匯入備份）
+ * S6：響應式雙佈局（桌面展開面板、行動收合）
  */
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const [selected, setSelected] = useState<PoiPoint | null>(null)
-  const [panelOpen, setPanelOpen] = useState(true)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const isDesktop = useIsDesktop()
+  // 桌面預設展開探索度面板；行動預設收合（避免蓋掉地圖）
+  const [panelOpen, setPanelOpen] = useState(isDesktop)
   const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
 
   const {
@@ -191,8 +221,13 @@ export function App() {
     reloadDataset()
   }, [reloadDataset])
 
+  // 佈局切換時同步面板狀態：桌面展開、行動收合
+  useEffect(() => {
+    setPanelOpen(isDesktop)
+  }, [isDesktop])
+
   return (
-    <main className="app-shell">
+    <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
       <GuideMap onReady={setMap} exposeAs="__wanyouMap" />
 
       {datasetError && (
@@ -212,9 +247,10 @@ export function App() {
       <div className="map-overlay panel-toggle-wrap">
         <button
           type="button"
-          className="panel-toggle"
+          className={panelOpen ? 'panel-toggle' : 'panel-toggle panel-toggle-prominent'}
           onClick={() => setPanelOpen((v) => !v)}
           aria-expanded={panelOpen}
+          title={panelOpen ? '隱藏探索度面板' : `探索度 ${globalProgress.percentLabel}（點擊展開）`}
         >
           {panelOpen ? '隱藏探索度' : `探索度 ${globalProgress.percentLabel}`}
         </button>

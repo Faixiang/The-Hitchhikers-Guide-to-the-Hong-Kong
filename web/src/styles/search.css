@@ -152,19 +152,42 @@
 
 /* --- 定位 --- */
 
+/*
+ * 桌面／平板：搜尋框置於探索度面板右側，兩者並排不重疊。
+ * 面板寬 280px + 左邊距 12px + 間距 12px = 304px。
+ */
 .search-panel-wrap {
   top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 304px;
 }
 
-/* 搜尋面板佔頂部中央，窄螢幕時探索度面板往下移 */
+/* 面板隱藏時搜尋框靠左 */
+.app-shell:not(.has-panel) .search-panel-wrap {
+  left: 12px;
+}
+
+@media (max-width: 900px) {
+  /* 窄於 900px：搜尋框移至面板上方，避免水平空間不足 */
+  .search-panel-wrap {
+    left: 12px;
+    /* 右側留出縮放控件的空間（控件寬 29px + 邊距 12px + 間距 8px） */
+    right: 52px;
+  }
+
+  .search-panel {
+    width: 100%;
+  }
+
+  .progress-panel-wrap {
+    top: 68px;
+  }
+}
+
 @media (max-width: 640px) {
   .search-panel-wrap {
     top: 12px;
     left: 12px;
-    right: 12px;
-    transform: none;
+    right: 52px;
   }
 
   .search-panel {
