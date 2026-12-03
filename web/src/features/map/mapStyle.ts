@@ -18,6 +18,12 @@ import {
   poiLabelLayerUnlit,
   unlitLayer,
 } from './poiLayer'
+import {
+  USER_SOURCE,
+  userAccuracyLayer,
+  userLayer,
+  userSource,
+} from './userLayer'
 
 /** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
 export const HK_CENTER: [number, number] = [114.1772, 22.3027]
@@ -144,6 +150,8 @@ export function buildStyle(
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
+      // 使用者位置（S4）：由 useUserLocationLayer 動態寫入
+      [USER_SOURCE]: userSource(),
     },
     layers: [
       // --- 底圖基礎層 ---
@@ -286,6 +294,10 @@ export function buildStyle(
       unlitLayer(),
       poiLabelLayer(),
       litLayer(),
+      // --- 使用者位置（S4）---
+      // 精度圈在標記之下，避免遮住藍點
+      userAccuracyLayer(),
+      userLayer(),
     ],
   }
 
