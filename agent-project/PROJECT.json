@@ -67,7 +67,7 @@
       "path": "src/core/data",
       "type": "pure-ts",
       "role": "localStorage 持久化 + 導入導出",
-      "status": "待建"
+      "status": "✅ S2 完成"
     },
     {
       "path": "src/features/map",
@@ -97,7 +97,7 @@
       "path": "src/features/progress",
       "type": "react",
       "role": "探索度面板",
-      "status": "待建"
+      "status": "✅ S2 完成"
     },
     {
       "path": "src/features/list",
@@ -121,7 +121,25 @@
       "path": "src/state",
       "type": "react",
       "role": "應用狀態 (Context + useReducer)",
-      "status": "待建"
+      "status": "✅ S2 完成"
+    },
+    {
+      "path": "src/features/map/poiLayer.ts",
+      "type": "pure-ts",
+      "role": "POI 圖層定義（未打卡/已打卡雙 source）",
+      "status": "✅ S2 完成"
+    },
+    {
+      "path": "src/features/map/usePoiLayer.ts",
+      "type": "react",
+      "role": "POI 資料寫入地圖 source（狀態變化只更新資料）",
+      "status": "✅ S2 完成"
+    },
+    {
+      "path": "src/features/map/palette.ts",
+      "type": "pure-ts",
+      "role": "配色常數（避免 mapStyle ↔ poiLayer 循環依賴）",
+      "status": "✅ S2 完成"
     }
   ],
   "toolchain": {
@@ -148,14 +166,16 @@
   "verification": {
     "lastRun": "2026-11-12",
     "build": "SUCCESS",
-    "unitTests": 71,
+    "unitTests": 105,
     "unitTestFailures": 0,
     "verifyExitCode": 0,
     "testSuites": {
       "GeoMathTest": 9,
       "ExploreTest": 29,
       "PoiDatasetParserTest": 16,
-      "mapStyleTest": 17
+      "mapStyleTest": 17,
+      "storageTest": 21,
+      "poiLayerTest": 13
     },
     "androidBaseline": {
       "unitTests": 46,
@@ -180,7 +200,7 @@
     {
       "id": "S2",
       "name": "POI 圖層 + 探索度面板",
-      "status": "未開始"
+      "status": "✅ 完成（打卡閉環已在真實瀏覽器驗證）"
     },
     {
       "id": "S3",

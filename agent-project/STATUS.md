@@ -11,7 +11,7 @@
 | W0 | 方向重定 + 策劃書 v0.2 | ✅ 完成 |
 | W1 | Web 工程骨架 + **測試基線修復** | ✅ `verify` 綠 |
 | S1 | 地圖底座 + 3D 建築 + 地形 | ✅ **已在真實瀏覽器驗證**（截圖見 `logs/s1-*.png`） |
-| S2 | POI 圖層 + 探索度面板 | ⬜ 未開始 |
+| S2 | POI 圖層 + 探索度面板 | ✅ **打卡閉環已驗證**（截圖見 `logs/s2-*.png`） |
 | S3 | 檢索 + 駕車/步行路線 | ⬜ 未開始 |
 | S4 | 公共交通路線 + 打卡系統 | ⬜ 未開始 |
 | S5 | 桌面 PLANNED 通道 + 設置 + PWA | ⬜ 未開始 |
@@ -57,15 +57,17 @@ git checkout 8c1f77b -- app-src/
 
 ```
 npm run verify           EXIT 0（typecheck + 單測 + build）
-unit tests              71 / 0 failures
+unit tests              105 / 0 failures
   GeoMathTest            9
   ExploreTest           29
   PoiDatasetParserTest  16
-  mapStyleTest          17（S1 新增）
+  mapStyleTest          17（S1）
+  storageTest           21（S2）
+  poiLayerTest          13（S2）
 dist 產物                index.html 0.69 kB
                         react chunk 140.78 kB（gzip 45.24 kB）
                         maplibre chunk 1,054.95 kB（gzip 285.31 kB）
-                        css 71.45 kB（gzip 10.57 kB）
+                        css 75.20 kB（gzip 11.41 kB）
 ```
 
 ### S1 實測驗證（非僅編譯）
@@ -80,6 +82,20 @@ dist 產物                index.html 0.69 kB
 | 繁體地名 | 正常（京士柏、金鐘、灣仔、跑馬地）✅ |
 | console 錯誤 | 0 ✅ |
 | 資料源實際載入 | OpenFreeMap 瓦片 / hk-buildings PMTiles（206 Range）/ Nextzen 地形 / 字體 全 200 ✅ |
+
+### S2 實測驗證
+
+| 項目 | 結果 |
+|---|---|
+| POI 圖層 | 28 個地點全部顯示為空心灰點（未打卡）✅ |
+| 探索度面板 | 0% / 0/28，四區域 0/10、0/7、0/6、0/5 ✅ |
+| 點擊 POI | 卡片顯示名稱、英文名、描述 ✅ |
+| 打卡 | 0% → 3%（1/28），港島 0% → 10%（1/10）✅ |
+| POI 狀態切換 | 未打卡 → 已打卡，移入 lit source 並套用分類色 ✅ |
+| 取消打卡 | 按鈕變為「取消打卡」✅ |
+| 持久化 | 重載頁面後仍為 3%（localStorage）✅ |
+| 行動端 390×844 | 無水平溢出，按鈕不遮擋署名欄 ✅ |
+| console 錯誤 | 0 ✅ |
 
 ### 資料源選型記錄（實測踩坑）
 
@@ -104,16 +120,14 @@ dist 產物                index.html 0.69 kB
 
 ### P0 · 下一步
 
-1. **S2 POI 圖層 + 探索度面板** —— 把自建 28 個 POI 疊上地圖（未打卡空心灰點 / 已打卡實心分類色），並做探索度圓環與區域進度條
+1. **S3 檢索 + 駕車/步行路線** —— 搜地點、算路線（Valhalla WASM 接入 + 香港 routing tiles 構建）
 2. **地政總署 DTM 切片方案** —— 見 `agent-project/PLAN-S0-測試基線.md` §6.1，本次只寫方案未構建
 3. **POI 數據來源決策落地** —— 底圖 pois 層做顯示，自建清單做打卡/檢索，中文名從運輸署 CSV 補
 
 ### P1
 
-4. 檢索索引與交互
-5. Valhalla WASM 路線規劃接入 + 香港 routing tiles 構建
-6. 公共交通 GTFS 集成
-7. 響應式雙佈局
+4. 公共交通 GTFS 集成
+5. 響應式雙佈局（S2 已做基本響應式，S6 做完整雙佈局）
 
 ### P2
 

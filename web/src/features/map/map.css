@@ -45,6 +45,17 @@
   bottom: 32px;
 }
 
+/*
+ * 行動端：底部控件往上移，避開 MapLibre 署名欄。
+ * 署名欄在窄螢幕會換行變高（實測約 44px），固定 bottom: 32px 會被遮住。
+ * 此處必須定義於本檔（map.css 在 main.tsx 中最後載入，優先級高於 panels.css）。
+ */
+@media (max-width: 640px) {
+  .view-toggle-wrap {
+    bottom: 60px;
+  }
+}
+
 .view-toggle {
   min-width: 44px;
   height: 40px;

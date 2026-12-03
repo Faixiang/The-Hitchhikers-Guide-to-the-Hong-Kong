@@ -2,13 +2,22 @@
  * 地圖樣式與圖層配置（純資料，無 DOM 依賴，可單獨測試）。
  *
  * 設計原則：
- * 1. 樣式以「Protomaps Basemap v4 圖層」為基礎 —— 圖層名固定為
- *    `earth` / `landcover` / `landuse` / `water` / `roads` / `buildings` /
- *    `places` / `pois` / `transit` / `boundaries`。
- * 2. 3D 建築不依賴底圖的 `buildings` 圖層（那層無高度資料），
+ * 1. 底圖用 OpenFreeMap（OpenMapTiles 圖層命名）。
+ * 2. 3D 建築不依賴底圖的 `building` 圖層（那層無高度資料），
  *    而是另接 `hk-buildings` PMTiles（地政總署 CSDI，含真實高度）。
- * 3. 風格色板沿用 Android 版「城市夜色 + 點亮」：未探索冷灰、已探索暖金。
+ * 3. POI 圖層（S2）分未打卡 / 已打卡兩個 GeoJSON source，
+ *    打卡狀態變化時只更新資料、不重建圖層。
+ * 4. 風格色板沿用 Android 版「城市夜色 + 點亮」：未探索冷灰、已探索暖金。
  */
+import { PALETTE } from './palette'
+import {
+  POI_LIT_SOURCE,
+  POI_UNLIT_SOURCE,
+  litLayer,
+  poiLabelLayer,
+  poiLabelLayerUnlit,
+  unlitLayer,
+} from './poiLayer'
 
 /** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
 export const HK_CENTER: [number, number] = [114.1772, 22.3027]
@@ -28,29 +37,8 @@ export const EXTRUSION_MIN_PITCH = 30
 /** 點擊命中的最大距離（米）。與 Android 版 TAP_TOLERANCE_M 一致。 */
 export const TAP_TOLERANCE_M = 60
 
-/** 配色 —— 對應 Android 版 core:ui/Theme.kt 與 Components.kt。 */
-export const PALETTE = {
-  /** 主色：已點亮的暖金。 */
-  litGold: '#E8A33D',
-  /** 次色：使用者位置（青綠）。 */
-  userGreen: '#2F6F62',
-  /** 未點亮的 POI：冷灰。 */
-  unlitGrey: '#9AA0A8',
-  /** 紙張底色。 */
-  paperInk: '#FAF7F2',
-  /** 深墨底色。 */
-  deepInk: '#14161A',
-} as const
-
-/** POI 六分類色 —— 與 Android 版 `PoiCategory.color()` 一致。 */
-export const CATEGORY_COLORS: Record<string, string> = {
-  landmark: '#D08B3E',
-  temple: '#C05A5A',
-  market: '#8B7BC4',
-  food: '#5FA36B',
-  view: '#4A8FBF',
-  trail: '#7A9A4E',
-}
+// 色票（PALETTE / CATEGORY_COLORS）定義於 palette.ts，此處轉出以維持既有呼叫端。
+export { PALETTE, CATEGORY_COLORS } from './palette'
 
 /**
  * 資料來源設定。
@@ -146,6 +134,15 @@ export function buildStyle(
         type: 'vector',
         url: `pmtiles://${sources.buildings}`,
         attribution: '資料來源：香港特區政府地政總署',
+      },
+      // POI 資料由 usePoiLayer 動態寫入（打卡狀態變化時只更新資料）
+      [POI_UNLIT_SOURCE]: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
+      [POI_LIT_SOURCE]: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
       },
     },
     layers: [
@@ -283,6 +280,12 @@ export function buildStyle(
           'text-halo-width': 1.2,
         },
       },
+      // --- POI 圖層（S2）---
+      // 必須置於底圖與地名之上，否則會被 3D 建築遮擋。
+      poiLabelLayerUnlit(),
+      unlitLayer(),
+      poiLabelLayer(),
+      litLayer(),
     ],
   }
 
