@@ -1,15 +1,22 @@
+import { useState } from 'react'
+import type { Map as MapLibreMap } from 'maplibre-gl'
+import { GuideMap, ViewToggle } from './features/map/GuideMap'
+
 /**
- * 應用入口（佔位實現）。
+ * 應用入口。
  *
- * S0 階段僅驗證構建鏈路與 React 掛載可用。
- * S1 階段將在此接入 MapLibre 地圖底座（矢量底圖 + 建築拉伸 + 地形）。
+ * S1 階段：地圖底座（矢量底圖 + 3D 建築 + 地形）。
+ * 後續階段在此之上疊加 POI 圖層、探索度面板、檢索與路線規劃。
  */
 export function App() {
+  const [map, setMap] = useState<MapLibreMap | null>(null)
+
   return (
-    <main style={{ padding: 24, fontFamily: 'system-ui, sans-serif' }}>
-      <h1>香港萬遊指南</h1>
-      <p>把香港變成一張可以一點點點亮的地圖。</p>
-      <p style={{ opacity: 0.6 }}>S0 · 測試基線構建中</p>
+    <main className="app-shell">
+      <GuideMap onReady={setMap} exposeAs="__wanyouMap" />
+      <div className="map-overlay view-toggle-wrap">
+        <ViewToggle map={map} />
+      </div>
     </main>
   )
 }

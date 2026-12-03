@@ -1,0 +1,35 @@
+/* 應用全域樣式 */
+
+:root {
+  --paper-ink: #faf7f2;
+  --deep-ink: #14161a;
+  --lit-gold: #e8a33d;
+  --user-green: #2f6f62;
+
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC',
+    'Microsoft JhengHei', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+  background: var(--paper-ink);
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}

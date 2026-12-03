@@ -1,0 +1,84 @@
+/* 地圖底座樣式 —— 地圖容器與控件的基本佈局。 */
+
+.guide-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 地圖載入前的骨架，避免白屏閃爍 */
+.guide-map::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #faf7f2;
+  pointer-events: none;
+}
+
+/* MapLibre 控件與地圖底色的協調 */
+.maplibregl-ctrl-group {
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgb(20 22 26 / 18%);
+}
+
+.maplibregl-ctrl-attrib {
+  font-size: 11px;
+  color: #5c5c56;
+  background: rgb(250 247 242 / 88%);
+}
+
+/* 地圖之上的圖層容器（探索度面板、檢索框等） */
+.map-overlay {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.map-overlay > * {
+  pointer-events: auto;
+}
+
+/* 3D / 2D 視角切換按鈕 */
+.view-toggle-wrap {
+  right: 12px;
+  bottom: 32px;
+}
+
+.view-toggle {
+  min-width: 44px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgb(20 22 26 / 12%);
+  border-radius: 10px;
+  background: rgb(250 247 242 / 92%);
+  color: #14161a;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(20 22 26 / 18%);
+  backdrop-filter: blur(6px);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.view-toggle:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.view-toggle:active {
+  transform: translateY(0);
+}
+
+.view-toggle[aria-pressed='true'] {
+  background: #e8a33d;
+  border-color: #e8a33d;
+  color: #14161a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-toggle {
+    transition: none;
+  }
+}

@@ -1,0 +1,309 @@
+/**
+ * 地圖樣式與圖層配置（純資料，無 DOM 依賴，可單獨測試）。
+ *
+ * 設計原則：
+ * 1. 樣式以「Protomaps Basemap v4 圖層」為基礎 —— 圖層名固定為
+ *    `earth` / `landcover` / `landuse` / `water` / `roads` / `buildings` /
+ *    `places` / `pois` / `transit` / `boundaries`。
+ * 2. 3D 建築不依賴底圖的 `buildings` 圖層（那層無高度資料），
+ *    而是另接 `hk-buildings` PMTiles（地政總署 CSDI，含真實高度）。
+ * 3. 風格色板沿用 Android 版「城市夜色 + 點亮」：未探索冷灰、已探索暖金。
+ */
+
+/** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
+export const HK_CENTER: [number, number] = [114.1772, 22.3027]
+
+/** 初始縮放級別。 */
+export const START_ZOOM = 11
+
+/** 3D 俯仰視角的預設角度。 */
+export const DEFAULT_PITCH = 55
+
+/** 建築拉伸啟用的最小縮放級別。低於此級不渲染，避免低端裝置卡頓。 */
+export const EXTRUSION_MIN_ZOOM = 13
+
+/** 建築拉伸啟用的最小俯仰角度。低於此角度視覺收益低，徒增耗電。 */
+export const EXTRUSION_MIN_PITCH = 30
+
+/** 點擊命中的最大距離（米）。與 Android 版 TAP_TOLERANCE_M 一致。 */
+export const TAP_TOLERANCE_M = 60
+
+/** 配色 —— 對應 Android 版 core:ui/Theme.kt 與 Components.kt。 */
+export const PALETTE = {
+  /** 主色：已點亮的暖金。 */
+  litGold: '#E8A33D',
+  /** 次色：使用者位置（青綠）。 */
+  userGreen: '#2F6F62',
+  /** 未點亮的 POI：冷灰。 */
+  unlitGrey: '#9AA0A8',
+  /** 紙張底色。 */
+  paperInk: '#FAF7F2',
+  /** 深墨底色。 */
+  deepInk: '#14161A',
+} as const
+
+/** POI 六分類色 —— 與 Android 版 `PoiCategory.color()` 一致。 */
+export const CATEGORY_COLORS: Record<string, string> = {
+  landmark: '#D08B3E',
+  temple: '#C05A5A',
+  market: '#8B7BC4',
+  food: '#5FA36B',
+  view: '#4A8FBF',
+  trail: '#7A9A4E',
+}
+
+/**
+ * 資料來源設定。
+ *
+ * 全部為免費、可署名來源；不含任何需要 API key 的商業服務。
+ *
+ * 底圖選型說明：
+ * - OpenFreeMap：免 key、無請求限制、無註冊，資料源為 OSM（ODbL）。
+ *   maxzoom = 14，適合城市尺度瀏覽與路網閱讀。
+ * - Protomaps daily build 雖更完整，但單檔 130 GiB 且官方明言
+ *   「hotlinking is discouraged」，不適合純前端直連，故不採用。
+ */
+export interface MapSources {
+  /** 底圖 TileJSON（向量）。 */
+  basemap: string
+  /** 香港建築 3D PMTiles（含真實高度，地政總署 CSDI 資料）。 */
+  buildings: string
+  /** 地形 DEM 瓦片（Terrarium 格式）。 */
+  terrain: string
+  /** 底圖最大縮放級別。 */
+  basemapMaxZoom: number
+}
+
+/**
+ * 預設資料來源 —— 全部公開可取，無需 key。
+ *
+ * buildings 走 HuggingFace 的 `resolve` 直鏈：該路徑回應帶
+ * `access-control-allow-origin: *`，而 `/buckets/...` 路徑會 302 到
+ * Xet CDN 後丟失 CORS 標頭，瀏覽器會直接攔截。
+ *
+ * terrain 說明：
+ * - Mapterhorn 僅覆蓋到 z12（z13+ 回 404），只適合全域低 zoom 檢視。
+ * - AWS elevation-tiles（Nextzen 公開 Terrarium 資料集）覆蓋到 z15，
+ *   適合城市尺度。
+ * - 兩者皆為 30m 全球資料；香港官方 5m DTM（地政總署）需離線切片，
+ *   屬後續構建階段（見 agent-project/PLAN-S0-測試基線.md §6.1）。
+ */
+export const DEFAULT_SOURCES: MapSources = {
+  basemap: 'https://tiles.openfreemap.org/planet',
+  buildings:
+    'https://huggingface.co/buckets/milleleaf/hk-buildings/resolve/buildings.pmtiles?download=true',
+  terrain: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
+  basemapMaxZoom: 14,
+}
+
+/** 署名文字 —— 必須顯示，不可隱藏（OSM ODbL + 政府資料條款）。 */
+export const ATTRIBUTION = [
+  '© OpenStreetMap 貢獻者',
+  '資料來源：香港特區政府地政總署',
+  '地形：Nextzen Elevation Tiles',
+] as const
+
+/** 底圖基礎層 —— OpenFreeMap 用 OpenMapTiles 圖層命名。 */
+export const BASEMAP_LAYERS = {
+  landcover: 'landcover',
+  landuse: 'landuse',
+  water: 'water',
+  road: 'transportation',
+  roadMajor: 'transportation',
+  building: 'building',
+  place: 'place',
+  poi: 'poi',
+  park: 'park',
+  boundary: 'boundary',
+  mountainPeak: 'mountain_peak',
+  waterName: 'water_name',
+  waterway: 'waterway',
+} as const
+
+/** hk-buildings 的圖層名。 */
+export const BUILDINGS_LAYER = 'buildings'
+
+/**
+ * 建立 MapLibre style 物件。
+ *
+ * @param sources 資料來源設定
+ * @param terrain 是否載入地形（可依效能需求關閉）
+ */
+export function buildStyle(
+  sources: MapSources = DEFAULT_SOURCES,
+  terrain = true,
+): Record<string, unknown> {
+  const style: Record<string, unknown> = {
+    version: 8,
+    glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    sources: {
+      basemap: {
+        type: 'vector',
+        url: sources.basemap,
+        attribution: ATTRIBUTION.join(' · '),
+      },
+      buildings: {
+        type: 'vector',
+        url: `pmtiles://${sources.buildings}`,
+        attribution: '資料來源：香港特區政府地政總署',
+      },
+    },
+    layers: [
+      // --- 底圖基礎層 ---
+      { id: 'background', type: 'background', paint: { 'background-color': PALETTE.paperInk } },
+      {
+        id: 'landcover',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.landcover,
+        paint: { 'fill-color': '#F0EDE4', 'fill-opacity': 0.6 },
+      },
+      {
+        id: 'landuse',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.landuse,
+        paint: { 'fill-color': '#EAE7DC', 'fill-opacity': 0.5 },
+      },
+      {
+        id: 'park',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.park,
+        paint: { 'fill-color': '#DDEBD5', 'fill-opacity': 0.7 },
+      },
+      {
+        id: 'water',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.water,
+        paint: { 'fill-color': '#A8CBDE' },
+      },
+      {
+        id: 'waterway',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.waterway,
+        paint: { 'line-color': '#A8CBDE', 'line-width': 1 },
+      },
+      {
+        id: 'roads-casing',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.road,
+        paint: {
+          'line-color': '#D8D2C4',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 12, 1.5, 16, 6],
+        },
+      },
+      {
+        id: 'roads',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.road,
+        paint: {
+          'line-color': '#FFFFFF',
+          'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.3, 12, 1.1, 16, 4.5],
+        },
+      },
+      {
+        id: 'buildings-flat',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.building,
+        minzoom: 13,
+        paint: { 'fill-color': '#E4E0D5', 'fill-outline-color': '#D5D0C2' },
+      },
+      // --- 3D 建築拉伸 ---
+      // 高度讀自 hk-buildings 的 height_m 欄位（TopHeight - BaseHeight）。
+      {
+        id: 'buildings-3d',
+        type: 'fill-extrusion',
+        source: 'buildings',
+        'source-layer': BUILDINGS_LAYER,
+        minzoom: EXTRUSION_MIN_ZOOM,
+        paint: {
+          'fill-extrusion-color': '#DCD6C8',
+          'fill-extrusion-height': ['coalesce', ['get', 'height_m'], 0],
+          'fill-extrusion-base': ['coalesce', ['get', 'base_height_m'], 0],
+          'fill-extrusion-opacity': 0.92,
+        },
+      },
+      // --- 地名與 POI ---
+      {
+        id: 'places',
+        type: 'symbol',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.place,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 14, 15],
+          'text-max-width': 8,
+        },
+        paint: {
+          'text-color': '#4A4A46',
+          'text-halo-color': '#FFFFFF',
+          'text-halo-width': 1.4,
+        },
+      },
+      {
+        id: 'pois',
+        type: 'symbol',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.poi,
+        minzoom: 14,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 11,
+          'text-offset': [0, 0.9],
+          'text-anchor': 'top',
+          'text-max-width': 9,
+        },
+        paint: {
+          'text-color': '#5C5C56',
+          'text-halo-color': '#FFFFFF',
+          'text-halo-width': 1.2,
+        },
+      },
+      {
+        id: 'mountain-peaks',
+        type: 'symbol',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.mountainPeak,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 11,
+        },
+        paint: {
+          'text-color': '#7A6A50',
+          'text-halo-color': '#FFFFFF',
+          'text-halo-width': 1.2,
+        },
+      },
+    ],
+  }
+
+  if (terrain) {
+    ;(style.sources as Record<string, unknown>).terrain = {
+      type: 'raster-dem',
+      tiles: [sources.terrain],
+      tileSize: 256,
+      encoding: 'terrarium',
+      attribution: '地形：Nextzen Elevation Tiles',
+    }
+  }
+
+  return style
+}
+
+/**
+ * 判斷當前視角是否應啟用建築拉伸。
+ *
+ * 效能策略：低 zoom 或低 pitch 不渲染 3D，減少 fill-extrusion 的 GPU 負擔。
+ */
+export function shouldExtrude(zoom: number, pitch: number): boolean {
+  return zoom >= EXTRUSION_MIN_ZOOM && pitch >= EXTRUSION_MIN_PITCH
+}

@@ -1,0 +1,172 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl'
+import { Protocol } from 'pmtiles'
+import {
+  DEFAULT_SOURCES,
+  HK_CENTER,
+  START_ZOOM,
+  buildStyle,
+  shouldExtrude,
+  type MapSources,
+} from './mapStyle'
+
+/** PMTiles 協議註冊須為全域單例，重複註冊會拋錯。 */
+let protocolRegistered = false
+
+function ensureProtocol(): void {
+  if (protocolRegistered) return
+  const protocol = new Protocol()
+  maplibregl.addProtocol('pmtiles', protocol.tile)
+  protocolRegistered = true
+}
+
+export interface GuideMapProps {
+  /** 資料來源；不傳則用預設（全部免費公開源）。 */
+  sources?: MapSources
+  /** 是否載入地形。 */
+  terrain?: boolean
+  /** 是否啟用 3D 建築拉伸。 */
+  buildings3d?: boolean
+  /** 初始中心點。 */
+  center?: [number, number]
+  /** 初始縮放。 */
+  zoom?: number
+  /** 初始俯仰角。 */
+  pitch?: number
+  /** 地圖就緒後的回呼。 */
+  onReady?: (map: MapLibreMap) => void
+  /** 視角變化時回呼（供外部 UI 同步 3D 按鈕狀態）。 */
+  onViewChange?: (view: { zoom: number; pitch: number; bearing: number }) => void
+  /**
+   * 掛載到 window 的屬性名，供除錯與自動化測試取用 map 實例。
+   * 不傳則不掛載（生產環境可保持乾淨）。
+   */
+  exposeAs?: string
+}
+
+/**
+ * 地圖底座（S1）。
+ *
+ * 職責：MapLibre 實例生命週期、PMTiles 協議註冊、樣式套用、3D 建築
+ * 按視角動態啟用（效能分級）。
+ *
+ * 本元件不含 POI 圖層、打卡、檢索 —— 那些屬 S2 及以後。
+ */
+export function GuideMap({
+  sources = DEFAULT_SOURCES,
+  terrain = true,
+  buildings3d = true,
+  center = HK_CENTER,
+  zoom = START_ZOOM,
+  pitch = 0,
+  onReady,
+  onViewChange,
+  exposeAs,
+}: GuideMapProps) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const mapRef = useRef<MapLibreMap | null>(null)
+
+  useEffect(() => {
+    if (!containerRef.current) return
+
+    ensureProtocol()
+
+    const map = new maplibregl.Map({
+      container: containerRef.current,
+      style: buildStyle(sources, terrain) as never,
+      center,
+      zoom,
+      pitch,
+      attributionControl: { compact: true },
+      // 保持畫布在裝置像素比下清晰
+      canvasContextAttributes: { antialias: true },
+    })
+
+    mapRef.current = map
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
+    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left')
+
+    map.on('load', () => {
+      if (terrain) {
+        map.setTerrain({ source: 'terrain' })
+      }
+      if (onReady) onReady(map)
+    })
+
+    // 視角變化時按效能分級切換 3D 建築，並回報視角狀態
+    const updateExtrusion = () => {
+      if (!map.getLayer('buildings-3d')) return
+      const visible = buildings3d && shouldExtrude(map.getZoom(), map.getPitch())
+      map.setLayoutProperty('buildings-3d', 'visibility', visible ? 'visible' : 'none')
+    }
+
+    const reportView = () => {
+      updateExtrusion()
+      if (onViewChange) {
+        onViewChange({
+          zoom: map.getZoom(),
+          pitch: map.getPitch(),
+          bearing: map.getBearing(),
+        })
+      }
+    }
+
+    map.on('zoom', reportView)
+    map.on('pitch', reportView)
+    map.on('move', reportView)
+
+    if (exposeAs) {
+      ;(window as unknown as Record<string, unknown>)[exposeAs] = map
+    }
+
+    return () => {
+      map.remove()
+      mapRef.current = null
+      if (exposeAs) {
+        delete (window as unknown as Record<string, unknown>)[exposeAs]
+      }
+    }
+    // sources / terrain 為物件，建立時刻意只初始化一次
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  return <div ref={containerRef} className="guide-map" data-testid="guide-map" />
+}
+
+/**
+ * 3D / 2D 視角切換控制。
+ *
+ * 桌面端與移動端共用：點擊後鏡頭以動畫轉到 3D 視角（中環一帶的俯視角度）。
+ */
+export function ViewToggle({
+  map,
+  className,
+}: {
+  map: MapLibreMap | null
+  className?: string
+}) {
+  const [is3d, setIs3d] = useState(false)
+
+  const toggle = useCallback(() => {
+    if (!map) return
+    if (is3d) {
+      map.easeTo({ pitch: 0, bearing: 0, duration: 600 })
+      setIs3d(false)
+    } else {
+      map.easeTo({ pitch: 55, bearing: -20, zoom: Math.max(map.getZoom(), 15), duration: 800 })
+      setIs3d(true)
+    }
+  }, [map, is3d])
+
+  return (
+    <button
+      type="button"
+      className={className ?? 'view-toggle'}
+      onClick={toggle}
+      aria-pressed={is3d}
+      title={is3d ? '切換回 2D' : '切換到 3D'}
+    >
+      {is3d ? '2D' : '3D'}
+    </button>
+  )
+}

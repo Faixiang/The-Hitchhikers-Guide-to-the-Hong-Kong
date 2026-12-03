@@ -1,0 +1,26 @@
+[     276ms] [INFO] %cDownload the React DevTools for a better development experience: https://reactjs.org/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/chunk-NGODP64W.js?v=fda4759a:21551
+[   17359ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/13/6694/3574.webp:1
+[   17360ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/13/6693/3574.webp:1
+[   17360ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/13/6694/3575.webp:1
+[   17361ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/13/6693/3575.webp:1
+[   17365ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/14/13388/7151.webp:1
+[   17390ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/14/13388/7150.webp:1
+[   17394ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/14/13387/7150.webp:1
+[   20887ms] [WARNING] cannot calculate elevation if elevation maxzoom > source.maxzoom @ http://localhost:5173/node_modules/.vite/deps/maplibre-gl.js?v=b2b8b08f:316
+[  427317ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/14/13387/7150.webp:1
+[  427763ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/15/26776/14300.webp:1
+[  427768ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/15/26777/14301.webp:1
+[  427770ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/15/26776/14301.webp:1
+[  427770ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/15/26777/14300.webp:1
+[  428724ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/16/53552/28601.webp:1
+[  428724ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/16/53553/28601.webp:1
+[  429392ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107106/57202.webp:1
+[  429523ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107106/57203.webp:1
+[  429580ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107107/57202.webp:1
+[  429680ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107107/57203.webp:1
+[  440927ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/16/53552/28601.webp:1
+[  440987ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107106/57203.webp:1
+[  441002ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107107/57203.webp:1
+[  441518ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/16/53553/28600.webp:1
+[  441519ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/16/53552/28600.webp:1
+[  441633ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://tiles.mapterhorn.com/17/107105/57202.webp:1

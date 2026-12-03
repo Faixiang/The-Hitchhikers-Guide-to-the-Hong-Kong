@@ -1,0 +1,13 @@
+- main [ref=f2e3]:
+  - generic [ref=f2e4]:
+    - region "Map" [ref=f2e5]
+    - generic:
+      - generic [ref=f2e6]:
+        - button "Zoom in" [ref=f2e7] [cursor=pointer]
+        - button "Zoom out" [ref=f2e9] [cursor=pointer]
+        - button "Drag to rotate map, click to reset north" [ref=f2e11]
+      - generic: 3 km
+      - group [ref=f2e14]:
+        - generic "Toggle attribution" [ref=f2e15] [cursor=pointer]
+        - generic [ref=f2e16]: © OpenStreetMap 貢獻者 · 資料來源：香港特區政府地政總署 · 地形：Mapterhorn
+  - button "3D" [ref=f2e17] [cursor=pointer]
