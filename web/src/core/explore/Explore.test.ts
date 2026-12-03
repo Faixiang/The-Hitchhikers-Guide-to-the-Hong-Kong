@@ -214,7 +214,7 @@ describe('CheckInEngine', () => {
   })
 
   it('candidate distance reflects actual haversine distance', () => {
-    // 向东偏移约 60m（半径 100m 之内），验证 distanceM 反映真实距离。
+    // 向東偏移約 60m（半徑 100m 之內），驗證 distanceM 反映真實距離。
     const here = { lat: 22.2952, lng: 114.1699 }
     const candidates = engine.candidates(fix(here.lat, here.lng), [clockTower])
     expect(candidates).toHaveLength(1)
@@ -228,7 +228,7 @@ describe('CheckInEngine', () => {
   })
 
   it('candidate on radius boundary is included (inclusive radius)', () => {
-    // 以 POI 为圆心向东偏移，使距离恰为 radiusM；边界应算命中。
+    // 以 POI 為圓心向東偏移，使距離恰為 radiusM；邊界應算命中。
     const radius = clockTower.radiusM
     const metersPerDegLng = 111_320 * Math.cos((clockTower.lat * Math.PI) / 180)
     const boundaryLng = clockTower.lng + radius / metersPerDegLng

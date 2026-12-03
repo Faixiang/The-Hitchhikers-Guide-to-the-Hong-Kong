@@ -1,73 +1,81 @@
-# 项目规则：香港萬遊指南（Beta）
+# 項目規則：香港萬遊指南（Beta）
 
-> 本文件由 agent 维护，覆盖本目录范围内的默认工作方式。全局规则见 `~/.pi/agent/AGENTS.md`，冲突时以本文件为准。
+> 本文件由 agent 維護，覆蓋本目錄範圍內的默認工作方式。全域規則見 `U:\AGENTS.md`（技術環境）與 `U:\AGENT_CONTRACT.md`（協作契約），衝突時以本文件為準。
+> 機器級全域規則見 `~/.pi/agent/AGENTS.md`。
 
-## 1. 这是什么
+## 1. 這是什麼
 
-`香港萬遊指南`（Beta）—— 以**香港城市地图（2D+3D）**为核心的响应式网页，叠加打卡与探索度系统。
+`香港萬遊指南`（Beta）—— 以**香港城市地圖（2D+3D）**為核心的響應式網頁，疊加打卡與探索度系統。
 
-主线是地图本身：自由缩放浏览、3D 建筑与地形、地点检索、驾车/步行/公共交通路线规划。
-打卡是叠加在地图上的收集层：到达打卡 → 探索度进度 → 点亮地图。
+主線是地圖本身：自由縮放瀏覽、3D 建築與地形、地點檢索、駕車/步行/公共交通路線規劃。
+打卡是疊加在地圖上的收集層：到達打卡 → 探索度進度 → 點亮地圖。
 
-> 形态已于 v0.2 从 Android App 转为 Web。旧 Android 工程已归档进 git（`8c1f77b`），磁盘上已删除。
+> 形態已於 v0.2 從 Android App 轉為 Web。舊 Android 工程已歸檔進 git（`8c1f77b`），磁盤上已刪除。
 
-## 2. 目录职责
+## 2. 目錄職責
 
-| 路径 | 职责 | 是否可改 |
+| 路徑 | 職責 | 是否可改 |
 |---|---|---|
-| `agent-project/` | **agent 自己的专案档**：项目定义、状态、脚本、日志 | ✅ 只由 agent 维护 |
-| `docs/` | 产品策划书、参考拆解文档 | ✅ |
-| `web/` | **Web 工程源码（唯一真源）** | ✅ |
-| `decompiled/` | MG Aide 的 apktool 反编译产物（参考资料） | ❌ 只读 |
-| `MG_Aide_8.6.001.apk` / `hNqaaElq_*.apk.1(1).1` | 参考 APK | ❌ 只读，不得修改 |
+| `agent-project/` | **agent 自己的專案檔**：項目定義、狀態、腳本、日誌 | ✅ 只由 agent 維護 |
+| `docs/` | 產品策劃書、參考拆解文檔 | ✅ |
+| `web/` | **Web 工程源碼（唯一真源）** | ✅ |
+| `decompiled/` | MG Aide 的 apktool 反編譯產物（參考資料） | ❌ 只讀 |
+| `MG_Aide_8.6.001.apk` / `hNqaaElq_*.apk.1(1).1` | 參考 APK | ❌ 只讀，不得修改 |
 
-## 3. 构建与验证
+## 3. 構建與驗證
 
 ```
 cd U:\香港萬游指南-Beta\web
-npm run verify     # typecheck + 单测 + build
-npm run dev        # 本地开发
+npm run verify     # typecheck + 單測 + build
+npm run dev        # 本地開發
 ```
 
 - Node `P:\Program Files\nodejs` · npm 走 `registry.npmmirror.com`
-- 驱动命令前先设 PATH：`C:\Windows\system32;C:\Windows;P:\Program Files\nodejs;P:\npm-global`
-- `node_modules` 与 `dist` 不入库（`web/.gitignore`）
+- 驅動命令前先設 PATH：`C:\Windows\system32;C:\Windows;P:\Program Files\nodejs;P:\npm-global`
+- `node_modules` 與 `dist` 不入庫（`web/.gitignore`）
 
-## 4. 硬性边界
+## 4. 硬性邊界
 
-1. **不复制 MG Aide 的代码、素材、POI 数据或私有接口**（`api-mgaide.mgtown.cn`、猫耳FM 相关域名一律不接）。
-2. POI 与文案必须自建；坐标必须实地核对，误差 > 50m 不入库。
-3. 地图底座固定 **MapLibre GL JS + 矢量瓦片**；香港坐标不做 GCJ-02 偏移。
-4. 地图数据只用**免费且可署名**来源：OSM/Protomaps（ODbL，须署名）、地政总署 CSDI 建筑数据、运输署 GTFS。**不接需要 API key 的商业地图服务**。
-5. 路线规划用 **Valhalla WASM 在浏览器内计算**，不引入后端服务。
-6. 存储保持**本地优先**（localStorage + JSON 导入导出），不做账号体系与云同步。
-7. 探索度口径（分母 = 本地清单中 `enabled = true` 的 POI）**不得改动**；改口径需同步策划书与单测。
-8. 新增定位权限必须在页面明示用途；不做持续后台定位。
-9. 删除文件走回收站；不动 `C:\Windows`、`C:\Program Files`、`C:\ProgramData`。
-10. 装包/下载一律落 P 盘；C 盘空间紧张，不得堆积缓存。
+1. **不複製 MG Aide 的代碼、素材、POI 數據或私有接口**（`api-mgaide.mgtown.cn`、貓耳FM 相關域名一律不接）。
+2. POI 與文案必須自建；座標必須實地核對，誤差 > 50m 不入庫。
+3. 地圖底座固定 **MapLibre GL JS + 向量瓦片**；香港座標不做 GCJ-02 偏移。
+4. 地圖數據只用**免費且可署名**來源：OSM/Protomaps（ODbL，須署名）、地政總署 CSDI 建築數據、運輸署 GTFS。**不接需要 API key 的商業地圖服務**。
+5. 路線規劃用 **Valhalla WASM 在瀏覽器內計算**，不引入後端服務。
+6. 存儲保持**本地優先**（localStorage + JSON 導入導出），不做賬號體系與雲同步。
+7. 探索度口徑（分母 = 本地清單中 `enabled = true` 的 POI）**不得改動**；改口徑需同步策劃書與單測。
+8. 新增定位權限必須在頁面明示用途；不做持續後台定位。
+9. 刪除文件走回收站；不動 `C:\Windows`、`C:\Program Files`、`C:\ProgramData`。
+10. 裝包/下載一律落 P 盤；C 盤空間緊張，不得堆積緩存。
 
-## 5. 验收标准
+## 5. 回答與文案語言
 
-任何改动后必须：
+**一律繁體中文。** 理由：產品面向香港（UI 文案、地名、POI 描述本就是繁體），且全域 `U:\AGENTS.md` §9.3 要求繁體。
 
-1. `cd web; npm run verify` 通过（typecheck + 单测 + build）
-2. **核心逻辑单测数不得低于 46**（Android 版基线，Web 版逐条等价移植）
-3. 涉及探索度/打卡判定的改动，必须同时更新 `src/core/explore` 单测
-4. 移动端与桌面端布局均需实际验证，不得只做「能编译」
+- 技術標識符、路徑、命令保留原文（MapLibre、PMTiles、Valhalla、`npm run verify` 等）
+- 介面文案、POI 名稱、策劃書正文一律繁體
 
-## 6. 路线图
+## 6. 驗收標準
 
-分 6 个阶段，详见 `docs/产品策划书.md` §6.0：
+任何改動後必須：
+
+1. `cd web; npm run verify` 通過（typecheck + 單測 + build），**退出碼 0**
+2. **核心邏輯單測數不得低於 46**（Android 版基線，Web 版逐條等價移植）
+3. 涉及探索度/打卡判定的改動，必須同時更新 `src/core/explore` 單測
+4. 移動端與桌面端佈局均需實際驗證，不得只做「能編譯」
+
+## 7. 路線圖
+
+分 6 個階段，詳見 `docs/產品策劃書.md` §6.0：
 
 ```
-S1  地图底座 + 3D 建筑 + 地形
-S2  POI 图层 + 探索度面板
-S3  检索 + 驾车/步行路线
-S4  公共交通路线 + 移动端打卡
-S5  桌面 PLANNED 通道 + 设置 + PWA
-S6  响应式双布局
+S1  地圖底座 + 3D 建築 + 地形
+S2  POI 圖層 + 探索度面板
+S3  檢索 + 駕車/步行路線
+S4  公共交通路線 + 移動端打卡
+S5  桌面 PLANNED 通道 + 設置 + PWA
+S6  響應式雙佈局
 ```
 
-## 7. 与参考工程的关系
+## 8. 與參考工程的關係
 
-MG Aide 仅作**机制参考**。拆解结论见 `docs/MG-Aide-探索度机制拆解.md`，其中第 6 节列出 7 处刻意不照搬的设计。修改本工程时不要向它「对齐」。
+MG Aide 僅作**機制參考**。拆解結論見 `docs/MG-Aide-探索度機制拆解.md`，其中第 6 節列出 7 處刻意不照搬的設計。修改本工程時不要向它「對齊」。

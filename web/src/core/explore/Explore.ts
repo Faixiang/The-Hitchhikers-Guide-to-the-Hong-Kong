@@ -9,7 +9,7 @@ import {
   type PoiPoint,
 } from '../model/Model'
 
-/** 打卡判定参数，与产品策划书 4.4 一致。 */
+/** 打卡判定參數，與產品策劃書 4.4 一致。 */
 export interface CheckInConfig {
   accuracyThresholdM: number
   cooldownMs: number
@@ -20,27 +20,27 @@ export const DEFAULT_CHECK_IN_CONFIG: CheckInConfig = {
   cooldownMs: 10 * 60 * 1000,
 }
 
-/** 打卡候选。Auto 表示定位可信、可一键确认；Manual 表示定位弱，只能手动补登。 */
+/** 打卡候選。Auto 表示定位可信、可一鍵確認；Manual 表示定位弱，只能手動補登。 */
 export type CheckInCandidate =
   | { kind: 'auto'; poi: PoiPoint; distanceM: number }
   | { kind: 'manual'; poi: PoiPoint; distanceM: number; reason: ManualReason }
 
 export enum ManualReason {
-  /** 定位精度不足，无法确认是否真的到达。 */
+  /** 定位精度不足，無法確認是否真的到達。 */
   WEAK_ACCURACY = 'WEAK_ACCURACY',
-  /** 用户主动在半径外补登。 */
+  /** 用户主動在半徑外補登。 */
   OUT_OF_RADIUS = 'OUT_OF_RADIUS',
 }
 
 /**
- * 打卡判定引擎。纯函数，不持有状态，便于单元测试。
+ * 打卡判定引擎。純函數，不持有狀態，便於單元測試。
  *
- * 规则：
- * 1. 只考虑 `enabled = true` 的 POI；
- * 2. 距离 ≤ POI 半径 且 定位精度 ≤ 门限 → auto 候选；
- * 3. 距离 ≤ POI 半径 但 精度不足 → manual 候选（WEAK_ACCURACY）；
- * 4. 距离 > 半径 → 不出现在自动候选中，用户可在详情页长按补登；
- * 5. 同一 POI 冷却期内不重复提议。
+ * 規則：
+ * 1. 只考慮 `enabled = true` 的 POI；
+ * 2. 距離 ≤ POI 半徑 且 定位精度 ≤ 門限 → auto 候選；
+ * 3. 距離 ≤ POI 半徑 但 精度不足 → manual 候選（WEAK_ACCURACY）；
+ * 4. 距離 > 半徑 → 不出現在自動候選中，用户可在詳情頁長按補登；
+ * 5. 同一 POI 冷卻期內不重複提議。
  */
 export class CheckInEngine {
   constructor(private readonly config: CheckInConfig = DEFAULT_CHECK_IN_CONFIG) {}
@@ -63,14 +63,14 @@ export class CheckInEngine {
         result.push({ kind: 'manual', poi, distanceM, reason: ManualReason.WEAK_ACCURACY })
       }
     }
-    // 稳定排序：距离升序，同距按 id 升序，保证结果可复现。
+    // 穩定排序：距離升序，同距按 id 升序，保證結果可復現。
     result.sort((a, b) => a.distanceM - b.distanceM || a.poi.id.localeCompare(b.poi.id))
     return result
   }
 
   /**
-   * 手动补登是否允许。半径内直接允许；半径外要求 force = true
-   * （UI 层表现为长按 2 秒确认）。
+   * 手動補登是否允許。半徑內直接允許；半徑外要求 force = true
+   * （UI 層表現為長按 2 秒確認）。
    */
   manualCheckInAllowed(poi: PoiPoint, fix: GeoFix, force: boolean): ManualDecision {
     const distanceM = GeoMath.distanceMeters(
@@ -105,7 +105,7 @@ export enum ManualRejection {
   NEEDS_LONG_PRESS = 'NEEDS_LONG_PRESS',
 }
 
-/** 探索度计算。分母 = 范围内 enabled 的 POI 数。 */
+/** 探索度計算。分母 = 範圍內 enabled 的 POI 數。 */
 export const ExploreCalculator = {
   global(dataset: PoiDataset, checkedInPoiIds: ReadonlySet<string>): ExploreProgress {
     return progressFor(enabledPoints(dataset), checkedInPoiIds, null)
@@ -133,13 +133,13 @@ function progressFor(
   checkedInPoiIds: ReadonlySet<string>,
   regionId: string | null,
 ): ExploreProgress {
-  // 分子只统计「范围内、且启用」的已打卡点，避免分母收缩后出现 > 100%。
+  // 分子只統計「範圍內、且啓用」的已打卡點，避免分母收縮後出現 > 100%。
   const visited = points.reduce((acc, p) => (checkedInPoiIds.has(p.id) ? acc + 1 : acc), 0)
   return makeExploreProgress(regionId, visited, points.length)
 }
 
 /**
- * 生成/更新打卡记录：同一 POI 只保留一条，重复到访仅推进 lastSeenAt。
+ * 生成/更新打卡記錄：同一 POI 只保留一條，重複到訪僅推進 lastSeenAt。
  */
 export const CheckInWriter = {
   record(
@@ -162,7 +162,7 @@ export const CheckInWriter = {
     return {
       ...existing,
       lastSeenAt: Math.max(existing.lastSeenAt, fix.timestampMs),
-      // 若先前是手动补登，之后又真正到达，升级为 AUTO，保留 firstAt。
+      // 若先前是手動補登，之後又真正到達，升級為 AUTO，保留 firstAt。
       method:
         existing.method === CheckInMethod.MANUAL && method === CheckInMethod.AUTO
           ? CheckInMethod.AUTO

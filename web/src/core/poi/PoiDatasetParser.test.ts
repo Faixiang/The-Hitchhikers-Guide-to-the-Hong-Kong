@@ -3,7 +3,7 @@ import { PoiCategory } from '../model/Model'
 import { PoiDatasetError, PoiDatasetParser } from './PoiDatasetParser'
 
 describe('PoiDatasetParser', () => {
-  /** 基准数据集。用对象构造变体，避免依赖 JSON 字符串的空格格式。 */
+  /** 基準數據集。用對象構造變體，避免依賴 JSON 字符串的空格格式。 */
   function baseDataset() {
     return {
       version: 1,
@@ -29,7 +29,7 @@ describe('PoiDatasetParser', () => {
 
   type Dataset = ReturnType<typeof baseDataset>
 
-  /** 深拷贝并施加变更，再序列化为 JSON 字符串。 */
+  /** 深拷貝並施加變更，再序列化為 JSON 字符串。 */
   function withChange(mutate: (d: Dataset) => void): string {
     const draft = baseDataset()
     mutate(draft)
@@ -38,7 +38,7 @@ describe('PoiDatasetParser', () => {
 
   const validJson = JSON.stringify(baseDataset())
 
-  /** 捕获解析抛出的 PoiDatasetError；未抛出则测试失败。 */
+  /** 捕獲解析拋出的 PoiDatasetError；未拋出則測試失敗。 */
   function expectParseError(raw: string): PoiDatasetError {
     let caught: unknown
     try {
@@ -82,7 +82,7 @@ describe('PoiDatasetParser', () => {
       ],
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('POI id 重复'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('POI id 重複'))).toBe(true)
   })
 
   it('unknown region reference is rejected', () => {
@@ -90,7 +90,7 @@ describe('PoiDatasetParser', () => {
       d.points[0]!.region_id = 'mars'
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('不存在的区域'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('不存在的區域'))).toBe(true)
   })
 
   it('latitude out of range is rejected', () => {
@@ -114,7 +114,7 @@ describe('PoiDatasetParser', () => {
       Object.assign(d.points[0]!, { radius_m: 0 })
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('radiusM 必须大于 0'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('radiusM 必須大於 0'))).toBe(true)
   })
 
   it('oversized radius is rejected', () => {
@@ -122,7 +122,7 @@ describe('PoiDatasetParser', () => {
       Object.assign(d.points[0]!, { radius_m: 5000 })
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('radiusM 过大'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('radiusM 過大'))).toBe(true)
   })
 
   it('blank name is rejected', () => {
@@ -130,7 +130,7 @@ describe('PoiDatasetParser', () => {
       d.points[0]!.name = '  '
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('name 为空'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('name 為空'))).toBe(true)
   })
 
   it('zero version is rejected', () => {
@@ -143,7 +143,7 @@ describe('PoiDatasetParser', () => {
 
   it('malformed json produces a single readable issue', () => {
     const error = expectParseError('{ not json')
-    expect(error.issues[0]).toContain('JSON 解析失败')
+    expect(error.issues[0]).toContain('JSON 解析失敗')
   })
 
   it('empty points array is rejected', () => {
@@ -153,7 +153,7 @@ describe('PoiDatasetParser', () => {
       points: [],
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('points 不能为空'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('points 不能為空'))).toBe(true)
   })
 
   it('empty regions array is rejected', () => {
@@ -165,7 +165,7 @@ describe('PoiDatasetParser', () => {
       ],
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('regions 不能为空'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('regions 不能為空'))).toBe(true)
   })
 
   it('duplicate region id is rejected', () => {
@@ -180,10 +180,10 @@ describe('PoiDatasetParser', () => {
       ],
     })
     const error = expectParseError(bad)
-    expect(error.issues.some((i) => i.includes('区域 id 重复'))).toBe(true)
+    expect(error.issues.some((i) => i.includes('區域 id 重複'))).toBe(true)
   })
 
-  // --- 以下为 Web 版增量用例，不计入 Android 版 12 条基线 ---
+  // --- 以下為 Web 版增量用例，不計入 Android 版 12 條基線 ---
 
   it('unknown keys are ignored', () => {
     const raw = JSON.stringify({

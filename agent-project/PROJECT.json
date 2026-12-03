@@ -5,28 +5,28 @@
   "owner": "agent",
   "createdAt": "2026-11-07",
   "status": "web-scaffold",
-  "oneLiner": "把香港变成一张可以一点点点亮的地图。",
+  "oneLiner": "把香港變成一張可以一點點點亮的地圖。",
   "platform": "web",
   "platformChangedAt": "2026-11-12",
-  "platformChangeNote": "v0.2 由 Android App 转向响应式网页；Android 工程归档于 git 8c1f77b，磁盘已删除。",
+  "platformChangeNote": "v0.2 由 Android App 轉向響應式網頁；Android 工程歸檔於 git 8c1f77b，磁盤已刪除。",
 
   "workspace": {
-    "root": "U:\\香港萬游指南-Beta",
-    "agentProject": "U:\\香港萬游指南-Beta\\agent-project",
+    "root": "U:\\香港萬遊指南-Beta",
+    "agentProject": "U:\\香港萬遊指南-Beta\\agent-project",
     "sources": {
-      "web": "U:\\香港萬游指南-Beta\\web",
-      "docs": "U:\\香港萬游指南-Beta\\docs"
+      "web": "U:\\香港萬遊指南-Beta\\web",
+      "docs": "U:\\香港萬遊指南-Beta\\docs"
     },
     "readOnly": {
-      "referenceApk": "U:\\香港萬游指南-Beta\\MG_Aide_8.6.001.apk",
-      "referenceDecompiled": "U:\\香港萬游指南-Beta\\decompiled"
+      "referenceApk": "U:\\香港萬遊指南-Beta\\MG_Aide_8.6.001.apk",
+      "referenceDecompiled": "U:\\香港萬遊指南-Beta\\decompiled"
     },
     "archived": {
       "androidApp": {
         "gitCommit": "8c1f77b",
         "files": 57,
         "status": "deleted-from-disk, recoverable via git",
-        "note": "Android 版基线：46 单测 / 0 失败，assembleDebug 通过"
+        "note": "Android 版基線：46 單測 / 0 失敗，assembleDebug 通過"
       }
     }
   },
@@ -35,31 +35,31 @@
     "framework": "React 18 + Vite 5 + TypeScript 5.6",
     "mapEngine": "MapLibre GL JS 5",
     "basemap": "Protomaps Basemap PMTiles (vector)",
-    "buildings3d": "hk-buildings PMTiles (34.2万栋, 地政总署 CSDI)",
+    "buildings3d": "hk-buildings PMTiles (34.2萬棟, 地政總署 CSDI)",
     "terrain": "MapLibre Terrain / DEM",
     "routing": "Valhalla WASM (browser-side, auto/pedestrian/transit)",
-    "transitData": "运输署 GTFS + MTR API",
-    "storage": "localStorage (本地优先, 无后端)",
-    "cost": "纯免费",
-    "deployment": "纯静态站点",
-    "search": "矢量瓦片地名图层 + 自建 POI 索引"
+    "transitData": "運輸署 GTFS + MTR API",
+    "storage": "localStorage (本地優先, 無後端)",
+    "cost": "純免費",
+    "deployment": "純靜態站點",
+    "search": "矢量瓦片地名圖層 + 自建 POI 索引"
   },
 
   "modules": [
-    { "path": "src/core/model", "type": "pure-ts", "role": "数据契约 (ExploreProgress / PoiPoint / CheckIn)" },
-    { "path": "src/core/geo", "type": "pure-ts", "role": "Haversine / 半径 / geo URI" },
-    { "path": "src/core/explore", "type": "pure-ts", "role": "打卡判定 + 探索度计算" },
-    { "path": "src/core/poi", "type": "pure-ts", "role": "POI 数据集解析与校验" },
-    { "path": "src/core/data", "type": "pure-ts", "role": "localStorage 持久化 + 导入导出", "status": "待建" },
-    { "path": "src/features/map", "type": "react", "role": "MapLibre 实例 / 样式 / 图层 / 3D / 地形", "status": "待建" },
-    { "path": "src/features/route", "type": "react", "role": "路线规划 (Valhalla WASM 封装)", "status": "待建" },
-    { "path": "src/features/search", "type": "react", "role": "检索索引与交互", "status": "待建" },
-    { "path": "src/features/checkin", "type": "react", "role": "到达确认卡 / 附近地点列", "status": "待建" },
+    { "path": "src/core/model", "type": "pure-ts", "role": "數據契約 (ExploreProgress / PoiPoint / CheckIn)" },
+    { "path": "src/core/geo", "type": "pure-ts", "role": "Haversine / 半徑 / geo URI" },
+    { "path": "src/core/explore", "type": "pure-ts", "role": "打卡判定 + 探索度計算" },
+    { "path": "src/core/poi", "type": "pure-ts", "role": "POI 數據集解析與校驗" },
+    { "path": "src/core/data", "type": "pure-ts", "role": "localStorage 持久化 + 導入導出", "status": "待建" },
+    { "path": "src/features/map", "type": "react", "role": "MapLibre 實例 / 樣式 / 圖層 / 3D / 地形", "status": "待建" },
+    { "path": "src/features/route", "type": "react", "role": "路線規劃 (Valhalla WASM 封裝)", "status": "待建" },
+    { "path": "src/features/search", "type": "react", "role": "檢索索引與交互", "status": "待建" },
+    { "path": "src/features/checkin", "type": "react", "role": "到達確認卡 / 附近地點列", "status": "待建" },
     { "path": "src/features/progress", "type": "react", "role": "探索度面板", "status": "待建" },
-    { "path": "src/features/list", "type": "react", "role": "地点清单", "status": "待建" },
-    { "path": "src/features/settings", "type": "react", "role": "设置页", "status": "待建" },
-    { "path": "src/ui", "type": "react", "role": "主题与通用组件", "status": "待建" },
-    { "path": "src/state", "type": "react", "role": "应用状态 (Context + useReducer)", "status": "待建" }
+    { "path": "src/features/list", "type": "react", "role": "地點清單", "status": "待建" },
+    { "path": "src/features/settings", "type": "react", "role": "設置頁", "status": "待建" },
+    { "path": "src/ui", "type": "react", "role": "主題與通用組件", "status": "待建" },
+    { "path": "src/state", "type": "react", "role": "應用狀態 (Context + useReducer)", "status": "待建" }
   ],
 
   "toolchain": {
@@ -83,7 +83,7 @@
   "artifacts": {
     "poiSeed": "web/public/poi/hk_v1.json",
     "poiSeedCount": 28,
-    "poiSeedSource": "app-src/app/src/main/assets/poi/hk_v1.json (已随 Android 工程删除，需从 git 8c1f77b 恢复)"
+    "poiSeedSource": "app-src/app/src/main/assets/poi/hk_v1.json (已隨 Android 工程刪除，需從 git 8c1f77b 恢復)"
   },
 
   "verification": {
@@ -107,39 +107,39 @@
         "CheckInEngineTest": 11,
         "CheckInWriterTest": 4
       },
-      "note": "Android 版基线，已由 Web 版逐条等价移植并超越（54 > 46）"
+      "note": "Android 版基線，已由 Web 版逐條等價移植並超越（54 > 46）"
     },
-    "exitCodeCheck": "注入类型错误 → typecheck/build/verify 均 EXIT=2；注入失败测试 → test/verify 均 EXIT=1"
+    "exitCodeCheck": "注入類型錯誤 → typecheck/build/verify 均 EXIT=2；注入失敗測試 → test/verify 均 EXIT=1"
   },
 
   "roadmap": [
-    { "id": "S1", "name": "地图底座 + 3D 建筑 + 地形", "status": "未开始" },
-    { "id": "S2", "name": "POI 图层 + 探索度面板", "status": "未开始" },
-    { "id": "S3", "name": "检索 + 驾车/步行路线", "status": "未开始" },
-    { "id": "S4", "name": "公共交通路线 + 移动端打卡", "status": "未开始" },
-    { "id": "S5", "name": "桌面 PLANNED 通道 + 设置 + PWA", "status": "未开始" },
-    { "id": "S6", "name": "响应式双布局", "status": "未开始" }
+    { "id": "S1", "name": "地圖底座 + 3D 建築 + 地形", "status": "未開始" },
+    { "id": "S2", "name": "POI 圖層 + 探索度面板", "status": "未開始" },
+    { "id": "S3", "name": "檢索 + 駕車/步行路線", "status": "未開始" },
+    { "id": "S4", "name": "公共交通路線 + 移動端打卡", "status": "未開始" },
+    { "id": "S5", "name": "桌面 PLANNED 通道 + 設置 + PWA", "status": "未開始" },
+    { "id": "S6", "name": "響應式雙佈局", "status": "未開始" }
   ],
 
   "lockedDecisions": [
-    { "id": "core-focus", "value": "城市地图（2D+3D）为主，打卡系统叠加其上", "changable": false },
-    { "id": "platform", "value": "响应式网页，移动与桌面均不阉割", "changable": false },
+    { "id": "core-focus", "value": "城市地圖（2D+3D）為主，打卡系統疊加其上", "changable": false },
+    { "id": "platform", "value": "響應式網頁，移動與桌面均不閹割", "changable": false },
     { "id": "explore-metric", "value": "global + per-region, denominator = local enabled POI", "changable": false },
     { "id": "checkin-rule", "value": "GPS auto (radius, accuracy<=threshold) + manual fallback + desktop PLANNED channel", "changable": false },
     { "id": "map-stack", "value": "MapLibre GL JS + 矢量瓦片, WGS84 only, no GCJ-02 offset", "changable": false },
-    { "id": "3d-approach", "value": "建筑拉伸 (2.5D) + 地形 + 俯仰视角；无城市级公开 3D 模型数据", "changable": false },
-    { "id": "data-sources", "value": "仅免费可署名源：OSM/Protomaps + 地政总署 CSDI + 运输署 GTFS", "changable": false },
-    { "id": "routing", "value": "Valhalla WASM 浏览器内计算，无后端", "changable": false },
-    { "id": "cost", "value": "纯免费", "changable": false },
-    { "id": "storage", "value": "localStorage 本地优先，无账号无云同步", "changable": false },
-    { "id": "tech-stack", "value": "React 18 + Vite 5 + TypeScript 5.6, 无 UI 组件库", "changable": false }
+    { "id": "3d-approach", "value": "建築拉伸 (2.5D) + 地形 + 俯仰視角；無城市級公開 3D 模型數據", "changable": false },
+    { "id": "data-sources", "value": "僅免費可署名源：OSM/Protomaps + 地政總署 CSDI + 運輸署 GTFS", "changable": false },
+    { "id": "routing", "value": "Valhalla WASM 瀏覽器內計算，無後端", "changable": false },
+    { "id": "cost", "value": "純免費", "changable": false },
+    { "id": "storage", "value": "localStorage 本地優先，無賬號無雲同步", "changable": false },
+    { "id": "tech-stack", "value": "React 18 + Vite 5 + TypeScript 5.6, 無 UI 組件庫", "changable": false }
   ],
 
   "knownRisks": [
-    "Valhalla WASM + 运输署 GTFS 构建链复杂，公共交通路线可能延期（S4 独立阶段）",
-    "routing tiles 体积大，首屏加载风险 —— 需懒加载",
-    "建筑拉伸在低端设备可能卡顿 —— 需按 zoom/pitch 分级渲染",
-    "OSM / 政府数据署名要求为硬性合规项，署名不可隐藏",
-    "地政总署 DTM 切片方案已写但未构建，S1 期间用 Mapterhorn 过渡"
+    "Valhalla WASM + 運輸署 GTFS 構建鏈複雜，公共交通路線可能延期（S4 獨立階段）",
+    "routing tiles 體積大，首屏加載風險 —— 需懶加載",
+    "建築拉伸在低端設備可能卡頓 —— 需按 zoom/pitch 分級渲染",
+    "OSM / 政府數據署名要求為硬性合規項，署名不可隱藏",
+    "地政總署 DTM 切片方案已寫但未構建，S1 期間用 Mapterhorn 過渡"
   ]
 }

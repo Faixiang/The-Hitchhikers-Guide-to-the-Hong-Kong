@@ -8,7 +8,7 @@ describe('GeoMath', () => {
   })
 
   it('distance between clock tower and avenue of stars is roughly 500m', () => {
-    // 尖沙咀鐘樓 -> 星光大道，实际约 500m 量级
+    // 尖沙咀鐘樓 -> 星光大道，實際約 500m 量級
     const a: LatLng = { lat: 22.2952, lng: 114.1694 }
     const b: LatLng = { lat: 22.293, lng: 114.174 }
     const d = GeoMath.distanceMeters(a, b)
@@ -27,7 +27,7 @@ describe('GeoMath', () => {
 
   it('radius boundary is inclusive', () => {
     const a: LatLng = { lat: 22.2952, lng: 114.1694 }
-    const b: LatLng = { lat: 22.2952, lng: 114.1704 } // 约 103m 东移
+    const b: LatLng = { lat: 22.2952, lng: 114.1704 } // 約 103m 東移
     const d = GeoMath.distanceMeters(a, b)
     const radius = Math.ceil(d)
     expect(GeoMath.isWithinRadius(a, b, radius)).toBe(true)
