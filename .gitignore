@@ -1,10 +1,10 @@
-# --- 只读参考资料（不入库，体积大且非本项目产出） ---
+# --- 只讀參考資料（不入庫，體積大且非本項目產出） ---
 decompiled/
 MG_Aide_8.6.001.apk
 hNqaaElq_*.apk*
 desktop.ini
 
-# --- 构建产物 ---
+# --- 構建產物 ---
 build/
 .gradle/
 .kotlin/
@@ -21,7 +21,7 @@ captures/
 *.iml
 *.hprof
 
-# --- 本机/凭据（绝不入库） ---
+# --- 本機/憑據（絕不入庫） ---
 local.properties
 keystore.properties
 *.jks
@@ -30,3 +30,7 @@ keystore.properties
 # --- OS ---
 Thumbs.db
 .DS_Store
+
+# --- 工具產生的除錯產物 ---
+# Playwright MCP 的 session log / page snapshot（每次瀏覽器測試都會新增）
+.playwright-mcp/

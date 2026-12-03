@@ -1,9 +1,0 @@
-- main [ref=e3]:
-  - generic [ref=e4]:
-    - region "Map" [ref=e5]
-    - generic:
-      - generic [ref=e6]:
-        - button "Zoom in" [ref=e7] [cursor=pointer]
-        - button "Zoom out" [ref=e9] [cursor=pointer]
-        - button "Drag to rotate map, click to reset north" [ref=e11]
-      - generic: 3 km
