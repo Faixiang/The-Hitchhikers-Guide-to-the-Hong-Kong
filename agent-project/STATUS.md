@@ -9,8 +9,8 @@
 | 里程碑 | 內容 | 狀態 |
 |---|---|---|
 | W0 | 方向重定 + 策劃書 v0.2 | ✅ 完成 |
-| W1 | Web 工程骨架 + **測試基線修復** | ✅ `verify` 綠，54 單測 0 失敗 |
-| S1 | 地圖底座 + 3D 建築 + 地形 | ⬜ 未開始 |
+| W1 | Web 工程骨架 + **測試基線修復** | ✅ `verify` 綠 |
+| S1 | 地圖底座 + 3D 建築 + 地形 | ✅ **已在真實瀏覽器驗證**（截圖見 `logs/s1-*.png`） |
 | S2 | POI 圖層 + 探索度面板 | ⬜ 未開始 |
 | S3 | 檢索 + 駕車/步行路線 | ⬜ 未開始 |
 | S4 | 公共交通路線 + 打卡系統 | ⬜ 未開始 |
@@ -24,7 +24,8 @@
 | 核心 | **城市地圖（2D+3D）為主**，打卡系統疊加 | 用户決策；與 v0.1 相反 |
 | 3D 方案 | 建築拉伸（2.5D）+ 地形 + 俯仰視角 | 香港無城市級公開 3D 模型數據 |
 | 建築數據 | `hk-buildings` PMTiles（34.2 萬棟含高度） | 地政總署 CSDI 數據，免費可署名 |
-| 底圖 | Protomaps Basemap PMTiles | 免費、無需 API key、單文件 |
+| 底圖 | OpenFreeMap `planet`（免 key、無限制、OSM/ODbL） | 实测可用；Protomaps daily build 為 130 GiB 且官方不建議熱鏈 |
+| 地形 | Nextzen elevation-tiles（Terrarium，tileSize 256） | 实测覆盖到 z15；Mapterhorn 僅到 z12 |
 | 路線規劃 | Valhalla WASM，瀏覽器內計算 | 支持公共交通 costing，無需後端 |
 | 成本 | 純免費 | 用户約束 |
 | 部署 | 純靜態站點 | 用户約束 |
@@ -55,22 +56,46 @@ git checkout 8c1f77b -- app-src/
 ## 驗證基線
 
 ```
-npm run verify           EXIT 0（typecheck + 单测 + build）
-unit tests              54 / 0 failures
+npm run verify           EXIT 0（typecheck + 單測 + build）
+unit tests              71 / 0 failures
   GeoMathTest            9
-  ExploreTest           29（ExploreCalculator 11 + CheckInEngine 13 + CheckInWriter 4 + 增量 1）
+  ExploreTest           29
   PoiDatasetParserTest  16
-dist 产物                index.html + react chunk 140.78 kB（gzip 45.24 kB）
-                        maplibre chunk 47 B 空壳（S1 前无地图代码，符合预期）
+  mapStyleTest          17（S1 新增）
+dist 產物                index.html 0.69 kB
+                        react chunk 140.78 kB（gzip 45.24 kB）
+                        maplibre chunk 1,054.95 kB（gzip 285.31 kB）
+                        css 71.45 kB（gzip 10.57 kB）
 ```
+
+### S1 實測驗證（非僅編譯）
+
+以 Playwright + 真實瀏覽器驗證，截圖存 `logs/s1-*.png`：
+
+| 項目 | 結果 |
+|---|---|
+| 3D 視角 | 中環／金鐘天際線按 CSDI 真實高度拉伸 ✅ |
+| 2D 視角 | 旺角／太子路網清晰 ✅ |
+| 地形 | 獅子山、飛鵝山起伏可見，隧道以虛線呈現 ✅ |
+| 繁體地名 | 正常（京士柏、金鐘、灣仔、跑馬地）✅ |
+| console 錯誤 | 0 ✅ |
+| 資料源實際載入 | OpenFreeMap 瓦片 / hk-buildings PMTiles（206 Range）/ Nextzen 地形 / 字體 全 200 ✅ |
+
+### 資料源選型記錄（實測踩坑）
+
+| 資料 | 採用 | 棄用方案與原因 |
+|---|---|---|
+| 底圖 | OpenFreeMap `planet` | Protomaps daily build 為 130 GiB 全球檔，官方明言不建議熱鏈 |
+| 3D 建築 | `hk-buildings` PMTiles（`/resolve/?download=true`） | `/buckets/` 路徑 302 後丟失 CORS 標頭，瀏覽器攔截 |
+| 地形 | Nextzen elevation-tiles（tileSize 256） | Mapterhorn 僅覆蓋 z12，z13+ 全 404；tileSize 512 亦不相容 |
 
 ### 失敗可感知（重要）
 
 已實測驗證，三條命令在出錯時均返回非 0 退出碼：
 
 ```
-注入类型错误  → typecheck EXIT=2 · build EXIT=2 · verify EXIT=2
-注入失败测试  → test EXIT=1 · verify EXIT=1
+注入類型錯誤  → typecheck EXIT=2 · build EXIT=2 · verify EXIT=2
+注入失敗測試  → test EXIT=1 · verify EXIT=1
 ```
 
 > 修復前 `npm run typecheck` 與 `npm run build` **報錯但返回 0**，CI 會假綠。此項已修復並專項驗收。
@@ -79,9 +104,9 @@ dist 产物                index.html + react chunk 140.78 kB（gzip 45.24 kB）
 
 ### P0 · 下一步
 
-1. **S1 地圖底座** —— MapLibre + Protomaps PMTiles + `hk-buildings` 拉伸 + 地形
+1. **S2 POI 圖層 + 探索度面板** —— 把自建 28 個 POI 疊上地圖（未打卡空心灰點 / 已打卡實心分類色），並做探索度圓環與區域進度條
 2. **地政總署 DTM 切片方案** —— 見 `agent-project/PLAN-S0-測試基線.md` §6.1，本次只寫方案未構建
-3. **POI 數據來源決策落地** —— 底圖 pois 層做顯示，自建清單做打卡/搜索，中文名從運輸署 CSV 補
+3. **POI 數據來源決策落地** —— 底圖 pois 層做顯示，自建清單做打卡/檢索，中文名從運輸署 CSV 補
 
 ### P1
 
@@ -98,13 +123,13 @@ dist 产物                index.html + react chunk 140.78 kB（gzip 45.24 kB）
 
 ## 阻塞 / 風險
 
-| 項 | 説明 |
+| 項 | 說明 |
 |---|---|
 | Valhalla + GTFS 構建鏈 | 香港 routing tiles 需離線構建，流程未驗證 |
 | routing tiles 體積 | 首屏體積風險，需懶加載 |
-| 建築拉伸性能 | 低端設備可能卡頓，需按 zoom/pitch 分級 |
+| 建築拉伸性能 | 低端設備可能卡頓，需按 zoom/pitch 分級（S1 已實現分級切換） |
 | 探索度口徑 | **鎖定**，任何改動須同步策劃書與單測 |
-| DTM 未構建 | 地形方案已寫但未執行，S1 期間可先用 Mapterhorn 過渡 |
+| DTM 未構建 | 地形方案已寫但未執行；S1 先用 Nextzen 30m 過渡 |
 
 ## 下次開工第一件事
 

@@ -11,8 +11,11 @@ npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 
-# TypeScript 编译产物（禁止污染 src/）
+# TypeScript 編譯產物（禁止污染 src/）
 *.tsbuildinfo
 src/**/*.js
 src/**/*.js.map
 !src/**/*.d.ts
+
+# Playwright MCP 的除錯產物（session log / snapshot）
+.playwright-mcp/
