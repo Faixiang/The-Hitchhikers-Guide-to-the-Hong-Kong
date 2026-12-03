@@ -1,56 +1,46 @@
 # agent-project · 我的专案档
 
-这是本工作空间里**属于 agent 自己的部分**：项目定义、工具链契约、状态、脚本、日志。
-`docs/` 和 `app-src/` 是交付物，这里是我维护它们的方式。
+这是本工作空间里**属于 agent 自己的部分**：项目定义、工具链契约、状态、日志。
+`docs/` 和 `web/` 是交付物，这里是我维护它们的方式。
 
 ## 文件
 
 | 文件 | 作用 |
 |---|---|
 | `PROJECT.json` | 机器可读的工程定义：模块表、工具链路径、锁定决策、验证基线、已知风险 |
-| `toolchain.md` | **专用安卓开发套件的需求契约** —— 你配置套件时照这份清单对齐即可 |
+| `toolchain.md` | **Web 开发套件的需求契约** —— 换机器或怀疑环境被动过时照这份对齐 |
 | `STATUS.md` | 当前进度、待办、阻塞项 |
-| `scripts/check-toolchain.ps1` | 自检：JDK / SDK / Gradle / 联结 / 包 / 设备，缺什么报什么 |
-| `scripts/build.ps1` | 构建与验证：`-Task build` / `-Task verify` |
-| `logs/` | 每次自检与构建的落盘记录 |
+| `logs/` | 每次验证的落盘记录 |
 
 ## 三条常用命令
 
 ```powershell
-# 1. 环境自检（首次接入 / 换机器 / 怀疑套件被动过）
-U:\香港萬游指南-Beta\agent-project\scripts\check-toolchain.ps1
+# 1. 类型检查
+cd U:\香港萬游指南-Beta\web; npm run typecheck
 
-# 2. 只构建
-U:\香港萬游指南-Beta\agent-project\scripts\build.ps1
+# 2. 单元测试
+cd U:\香港萬游指南-Beta\web; npm run test
 
-# 3. 完整验证（clean + assembleDebug + 三个 JVM 模块单测）
-U:\香港萬游指南-Beta\agent-project\scripts\build.ps1 -Task verify
-
-# 备用：强制走本机 Gradle（不用 wrapper）
-U:\香港萬游指南-Beta\agent-project\scripts\build.ps1 -NoWrapper
+# 3. 完整验证（typecheck + 单测 + build）
+cd U:\香港萬游指南-Beta\web; npm run verify
 ```
 
 ## 不变的约定
 
-1. **源码真源在 `app-src/`，构建路径在 `P:\wanyou-guide`（ASCII 联结）。**
-   AGP 拒绝非 ASCII 项目路径，这个联结是承重的，删了要重建：
-   ```powershell
-   cmd /c mklink /J "P:\wanyou-guide" "U:\香港萬游指南-Beta\app-src"
-   ```
-2. **构建自包含**：项目自带 Gradle Wrapper（8.11.1），不依赖 `P:\Tools\gradle-8.11.1`。已实测把该目录整个移开后仍能 `BUILD SUCCESSFUL`。
-3. **验证基线是硬门槛**：46 个单测 / 0 失败。任何改动后单测数不得下降。
-4. **锁定决策不可回退**（见 `PROJECT.json` 的 `lockedDecisions`）：探索度口径、打卡规则、地图底座、Hilt 装配边界。
-5. **参考 APK 与 `decompiled/` 只读**，不参与构建、不复制其内容。
+1. **源码真源在 `web/`。** 纯静态站点，无后端，无构建路径绕行（Vite 不像 AGP 那样拒绝非 ASCII 路径）。
+2. **核心逻辑在 `src/core/`，无 DOM 依赖**，可直接用 Vitest 跑等价单测。基线 46 条（源自 Android 版）。
+3. **地图数据只用免费可署名源**：OSM/Protomaps（ODbL）、地政总署 CSDI（建筑高度）、运输署 GTFS（公共交通）。署名不可隐藏。
+4. **路线规划在浏览器内用 Valhalla WASM 完成**，不引入后端服务。
+5. **探索度口径锁定**：分母 = 本地清单中 `enabled = true` 的 POI。改口径需同步 `docs/产品策划书.md` 与 `src/core/explore` 单测。
 
-## 你配置专用套件时，我需要什么
+## 历史
 
-最小可用（当前已在 P 盘满足）：
+Android App 版已于 v0.2 转向 Web 版：
 
-- JDK 21（Temurin）
-- Android SDK：`platform-tools` + `platforms;android-35` + `build-tools;35.0.0`
-- Gradle 8.11.1
-- ASCII 构建路径
-
-想要「专用套件」更强，请追加：`emulator` + `system-images;android-35;google_apis;x86_64`，这样我能真跑 UI 与模拟位置打卡，而不只是编译 + 单测。
-
-详细清单与验收方式见 `toolchain.md`。
+- 源码完整保留在 git `8c1f77b`（57 个文件），磁盘已删除，可随时恢复：
+  ```powershell
+  cd U:\香港萬游指南-Beta
+  git checkout 8c1f77b -- app-src/
+  ```
+- 该版基线：46 单测 / 0 失败，`assembleDebug` 通过，APK 59.31 MB
+- 其 `toolchain.md`（Android SDK / Gradle / 目录联结契约）已被本文档取代

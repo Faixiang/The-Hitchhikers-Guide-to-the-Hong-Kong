@@ -127,7 +127,7 @@ public final List<XiamenMarkedStore> applyDeletes(
 
 ### 3.1 关键差异（不可照搬之处）
 
-| 维度 | MG Aide | 香港萬游指南 |
+| 维度 | MG Aide | 香港萬遊指南 |
 |---|---|---|
 | 内容来源 | 私有服务端 JSON（`api-mgaide.mgtown.cn`） | 自建 `assets/poi/hk_vN.json` |
 | 坐标 | 隐含在 `navLinks` 里 | 显式 `lat`/`lng`（WGS84） |

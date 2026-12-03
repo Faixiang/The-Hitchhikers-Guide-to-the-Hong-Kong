@@ -1,86 +1,65 @@
-# 专用安卓开发套件 · 需求契约
+# Web 开发套件 · 需求契约
 
-> 你配置套件时按这份清单对齐；配置完跑 `scripts\check-toolchain.ps1`，输出全 `PASS` 即接管成功。
-> 所有路径均可改——改完只需同步 `PROJECT.json` 的 `toolchain` 段与两个脚本顶部常量。
+> Web 版的工具链契约。Android 时代的套件契约已随工程删除（git `8c1f77b` 可回溯）。
 
-## 1. 已验证可用的当前布局（M0 基线）
+## 1. 已验证可用的当前布局
 
-| 组件 | 路径 | 状态 |
+| 组件 | 路径 / 版本 | 状态 |
 |---|---|---|
-| JDK | `C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot` | ✅ Temurin 21.0.12.1，含 `jdk.compiler` |
-| Android SDK | `P:\Android\Sdk` | ✅ cmdline-tools 11076708 |
-| sdkmanager | `P:\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat` | ✅ 8 项 license 已接受 |
-| platform-tools | `P:\Android\Sdk\platform-tools` | ✅ `adb.exe` |
-| platforms | `P:\Android\Sdk\platforms\android-35` | ✅ `android.jar` |
-| build-tools | `P:\Android\Sdk\build-tools\35.0.0` | ✅ `aapt2.exe` |
-| `gradle\wrapper\gradle-wrapper.jar` / `gradlew.bat` / `gradlew` | ✅ 自包含，不依赖 `P:\Tools` |
-| Gradle | `P:\Tools\gradle-8.11.1\bin\gradle.bat` | ⚠️ 仅兜底（wrapper 优先） |
-| Gradle 缓存 | `P:\gradle-home` | ✅ 依赖已缓存 |
-| ASCII 构建路径 | `P:\wanyou-guide` → `U:\香港萬游指南-Beta\app-src` | ✅ 目录联结 |
+| Node | `P:\Program Files\nodejs` · v24.18.0 | ✅ |
+| npm | 11.16.0（走 `registry.npmmirror.com`） | ✅ |
+| pnpm | 12.15.0 | ✅ 可用 |
+| Git | 2.56.1（`P:\Program Files\Git\cmd`） | ✅ 不在默认 PATH，需显式加 |
+| 构建工具 | Vite 5.4.21 | ✅ 已装于 `web/node_modules` |
+| 测试 | Vitest 2.x | ✅ |
+| 地图库 | MapLibre GL JS 5 | ✅ 已装 |
+| esbuild 原生二进制 | `node_modules/@esbuild/win32-x64` | ✅ 已验证可用 |
 
-M0 已跑通：`clean assembleDebug` + 46 单测全绿 + `aapt2 dump badging` 正常。
+## 2. 驱动命令前必须设 PATH
 
-## 2. 套件需要提供的环境变量
-
-脚本会自己设，但如果你想让套件全局生效，请配置为系统/用户级环境变量：
-
-```powershell
-JAVA_HOME         = C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot
-ANDROID_HOME      = P:\Android\Sdk
-ANDROID_SDK_ROOT  = P:\Android\Sdk
-GRADLE_USER_HOME  = P:\gradle-home
-PATH             += P:\Android\Sdk\platform-tools;P:\Android\Sdk\cmdline-tools\latest\bin;P:\Tools\gradle-8.11.1\bin
+```bash
+export PATH="C:\Windows\system32;C:\Windows;P:\Program Files\nodejs;P:\npm-global:$PATH"
 ```
 
-## 3. 版本约束（不要升级，会破坏基线）
+否则会话内 `node` 可能来自别处注入的版本。
+
+## 3. 常用命令
+
+```powershell
+cd U:\香港萬游指南-Beta\web
+
+npm run dev        # 本地开发服务器
+npm run typecheck  # 类型检查
+npm run test       # 单元测试
+npm run build      # 生产构建
+npm run verify     # typecheck + test + build（改动后必跑）
+```
+
+## 4. 版本约束
 
 | 组件 | 版本 | 原因 |
 |---|---|---|
-| Gradle | **8.11.1** | 已生成 wrapper，版本锁定在 `gradle-wrapper.properties` |
-| AGP | **8.7.3** | compileSdk 35 的最高支持线；升 36 需连带升 AGP+Gradle，会破坏已验证基线 |
-| Kotlin | **2.1.0** | 与 KSP `2.1.0-1.0.29` 配套 |
-| JDK | **21** | Kotlin/AGP 均支持；`jdk.compiler` 也是 REA 的 jadx 后端要求 |
+| Node | **24.x** | Vite 5 与 Vitest 2 均已验证 |
+| TypeScript | **5.6.x** | `tsconfig` 已按 5.6 写死 strict 选项 |
+| React | **18.3.x** | 不升 19，避免破坏类型与生态兼容 |
+| Vite | **5.4.x** | 已验证 esbuild 0.21.5 二进制可用 |
 
-## 4. 可选增强（想要我真跑 UI 与打卡流程就装这些）
+## 5. 地图数据资产（全部免费，可署名）
 
-```powershell
-& "P:\Android\Sdk\cmdline-tools\latest\bin\sdkmanager.bat" --sdk_root="P:\Android\Sdk" `
-    "emulator" "system-images;android-35;google_apis;x86_64"
-```
+| 资产 | 来源 | 托管 |
+|---|---|---|
+| 矢量底图 | Protomaps Basemap PMTiles（OSM / ODbL） | 待定（HF / GitHub Releases / CF Pages） |
+| 3D 建筑 | `hk-buildings` PMTiles（地政总署 CSDI，34.2 万栋含高度） | Hugging Face Bucket |
+| 公共交通 | 运输署 GTFS（双周更新）+ MTR 实时 API | 待下载 |
+| 路线引擎 | Valhalla WASM | npm（`valhalla-wasm` / `routewasm`） |
 
-装完后我能做：
+**routing tiles 需离线构建**（Geofabrik 香港 OSM extract + 运输署 GTFS → `valhalla_build_tiles`），不在运行时生成。
 
-- `emulator -avd <name>` 启动 → `adb install app-debug.apk` → 截图验收 UI
-- `adb emu geo fix <lng> <lat>` 注入模拟位置 → 验证「进入半径 → 弹确认卡 → 探索度 +1」
-- 用 REA 的 `list_adb_devices` / `capture_adb_screen` 直接观察运行时
+## 6. 验收清单
 
-注意：模拟器需开启 WHPX/Hyper-V，且再占约 8GB P 盘空间。
+- [ ] `npm run verify` 全绿（typecheck 无错误、单测全过、build 成功）
+- [ ] 核心逻辑单测数 **≥ 46**（Android 版基线，逐条等价移植）
+- [ ] 移动端与桌面端布局均已实际验证
+- [ ] OSM / 地政总署 / 运输署署名在关于页与设置页可见
 
-## 5. 逆向分析侧（可选，已就绪）
-
-做 MG Aide 参考分析时用 REA MCP，它需要两个外部件（已装好，勿删）：
-
-| 组件 | 路径 |
-|---|---|
-| jadx-headless-mcp 0.7.1 JAR | `P:\Tools\rea\jadx-headless-mcp-0.7.1-all.jar`（sha256 已对上 REA 审计值） |
-| apktool launcher | `P:\Tools\rea\apktool.cmd`（apktool 3.0.3） |
-
-`mcp.json` 里已加对应 `env`；若被 `pi update` 重置，回滚命令：
-
-```powershell
-Copy-Item -LiteralPath "P:\AgentHub\pi-backup\20261106-232300\mcp.json" `
-          -Destination "C:\Users\faixi\.pi\agent\mcp.json" -Force
-```
-
-## 6. 接管验收清单
-
-配置完成后逐条确认：
-
-- [ ] `check-toolchain.ps1` 输出 17 项全部 `PASS`（2 项 `WARN` 属正常：无设备、无模拟器）
-- [ ] `build.ps1` 输出 `BUILD SUCCESSFUL`（会自动优先用 `gradlew.bat`）
-- [ ] `build.ps1 -Task verify` 输出 `tests=46 failures=0`
-- [ ] `P:\wanyou-guide\app\build\outputs\apk\debug\app-debug.apk` 存在且 > 50MB
-- [ ] （可选）`adb devices` 能看到设备 / 模拟器
-- [ ] （可选）`adb install` 后 App 能启动并显示地图
-
-任何一项 `FAIL`，把 `logs\` 下最新一份记录发我，我按报错定位。
+任何一项不通过，先看 `git status` 与最近一次 `npm run verify` 输出再改。
