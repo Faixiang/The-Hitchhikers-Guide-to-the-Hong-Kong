@@ -2,13 +2,18 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import {
   ACCURACY_MAX_M,
   ACCURACY_MIN_M,
+  BACKUP_FORMAT_VERSION,
   DEFAULT_SETTINGS,
   clearCheckIns,
   clearCustomDataset,
+  exportBackup,
   exportCheckInsJson,
   loadCheckIns,
   loadCustomDataset,
+  loadCustomDatasetRaw,
   loadSettings,
+  mergeCheckIns,
+  parseBackup,
   parseImportedCheckIns,
   removeCheckIn,
   saveCustomDataset,
@@ -227,5 +232,182 @@ describe('storage / import export', () => {
     const parsed = parseImportedCheckIns(json)
     expect(parsed!).toHaveLength(1)
     expect(parsed![0]!.poiId).toBe('hki-peak')
+  })
+})
+
+const customDatasetRaw = JSON.stringify({
+  version: 1,
+  regions: [{ id: 'a', name: 'A' }],
+  points: [{ id: 'p', name: 'P', lat: 22.3, lng: 114.1, region_id: 'a', category: 'view' }],
+})
+
+describe('storage / full backup', () => {
+  beforeEach(() => {
+    installLocalStorage()
+  })
+
+  it('export includes all three data kinds', () => {
+    const json = exportBackup(
+      [sample],
+      { accuracyThresholdM: 80, manualModeOnly: true },
+      customDatasetRaw,
+      555,
+    )
+    const parsed = parseBackup(json)
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(parsed.backup.formatVersion).toBe(BACKUP_FORMAT_VERSION)
+    expect(parsed.backup.exportedAt).toBe(555)
+    expect(parsed.backup.checkIns).toHaveLength(1)
+    expect(parsed.backup.settings.accuracyThresholdM).toBe(80)
+    expect(parsed.backup.settings.manualModeOnly).toBe(true)
+    expect(parsed.backup.customDataset).toBe(customDatasetRaw)
+  })
+
+  it('round trip preserves data', () => {
+    const original: CheckIn[] = [
+      sample,
+      { ...sample, poiId: 'kln-clock-tower', method: CheckInMethod.MANUAL },
+    ]
+    const json = exportBackup(original, DEFAULT_SETTINGS, null)
+    const parsed = parseBackup(json)
+    expect(parsed.ok).toBe(true)
+    if (!parsed.ok) return
+    expect(parsed.backup.checkIns).toHaveLength(2)
+    expect(parsed.backup.customDataset).toBeNull()
+  })
+
+  it('malformed json is rejected with message', () => {
+    const r = parseBackup('{ not json')
+    expect(r.ok).toBe(false)
+    expect(r.ok === false && r.error).toContain('JSON')
+  })
+
+  it('array root is rejected', () => {
+    expect(parseBackup('[1,2,3]').ok).toBe(false)
+  })
+
+  it('missing formatVersion is rejected', () => {
+    const r = parseBackup(JSON.stringify({ checkIns: [] }))
+    expect(r.ok).toBe(false)
+    expect(r.ok === false && r.error).toContain('formatVersion')
+  })
+
+  it('newer format version is rejected with clear message', () => {
+    const r = parseBackup(JSON.stringify({ formatVersion: 99, checkIns: [] }))
+    expect(r.ok).toBe(false)
+    expect(r.ok === false && r.error).toContain('v99')
+  })
+
+  it('missing checkIns is rejected', () => {
+    const r = parseBackup(JSON.stringify({ formatVersion: 1 }))
+    expect(r.ok).toBe(false)
+    expect(r.ok === false && r.error).toContain('checkIns')
+  })
+
+  it('missing settings falls back to defaults', () => {
+    const r = parseBackup(JSON.stringify({ formatVersion: 1, checkIns: [] }))
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.backup.settings).toEqual(DEFAULT_SETTINGS)
+  })
+
+  it('out of range settings are clamped', () => {
+    const r = parseBackup(
+      JSON.stringify({ formatVersion: 1, checkIns: [], settings: { accuracyThresholdM: 99999 } }),
+    )
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.backup.settings.accuracyThresholdM).toBe(ACCURACY_MAX_M)
+  })
+
+  it('invalid custom dataset is dropped but checkins survive', () => {
+    const r = parseBackup(
+      JSON.stringify({ formatVersion: 1, checkIns: [sample], customDataset: '{ broken' }),
+    )
+    expect(r.ok).toBe(true)
+    if (!r.ok) return
+    expect(r.backup.checkIns).toHaveLength(1)
+    expect(r.backup.customDataset).toBeNull()
+  })
+
+  it('loadCustomDatasetRaw returns null when absent', () => {
+    expect(loadCustomDatasetRaw()).toBeNull()
+  })
+
+  it('loadCustomDatasetRaw returns stored raw string', () => {
+    saveCustomDataset(customDatasetRaw)
+    expect(loadCustomDatasetRaw()).toBe(customDatasetRaw)
+  })
+})
+
+describe('storage / mergeCheckIns', () => {
+  const base: CheckIn = {
+    poiId: 'p1',
+    firstAt: 1000,
+    lastSeenAt: 1000,
+    lat: 22.3,
+    lng: 114.17,
+    accuracyM: 10,
+    method: CheckInMethod.MANUAL,
+  }
+
+  it('new poi is added', () => {
+    const merged = mergeCheckIns([], [base])
+    expect(merged).toHaveLength(1)
+    expect(merged[0]!.poiId).toBe('p1')
+  })
+
+  it('keeps earliest firstAt', () => {
+    const merged = mergeCheckIns([base], [{ ...base, firstAt: 500, lastSeenAt: 2000 }])
+    expect(merged[0]!.firstAt).toBe(500)
+  })
+
+  it('keeps latest lastSeenAt', () => {
+    const merged = mergeCheckIns([base], [{ ...base, firstAt: 2000, lastSeenAt: 3000 }])
+    expect(merged[0]!.lastSeenAt).toBe(3000)
+  })
+
+  it('upgrades manual to auto', () => {
+    const merged = mergeCheckIns([base], [{ ...base, method: CheckInMethod.AUTO, lastSeenAt: 2000 }])
+    expect(merged[0]!.method).toBe(CheckInMethod.AUTO)
+  })
+
+  it('never downgrades auto to manual', () => {
+    const existing = { ...base, method: CheckInMethod.AUTO }
+    const merged = mergeCheckIns([existing], [{ ...base, method: CheckInMethod.MANUAL, lastSeenAt: 2000 }])
+    expect(merged[0]!.method).toBe(CheckInMethod.AUTO)
+  })
+
+  it('takes coordinates from the later record', () => {
+    const merged = mergeCheckIns([base], [{ ...base, lat: 22.4, lng: 114.2, lastSeenAt: 5000 }])
+    expect(merged[0]!.lat).toBe(22.4)
+    expect(merged[0]!.lng).toBe(114.2)
+  })
+
+  it('keeps existing coordinates when existing is later', () => {
+    const merged = mergeCheckIns([base], [{ ...base, lat: 22.4, lng: 114.2, lastSeenAt: 500 }])
+    expect(merged[0]!.lat).toBe(22.3)
+  })
+
+  it('merges multiple pois without duplication', () => {
+    const merged = mergeCheckIns([base], [
+      { ...base, poiId: 'p1', lastSeenAt: 2000 },
+      { ...base, poiId: 'p2' },
+    ])
+    expect(merged).toHaveLength(2)
+    expect(merged.map((c) => c.poiId).sort()).toEqual(['p1', 'p2'])
+  })
+
+  it('empty inputs yield empty result', () => {
+    expect(mergeCheckIns([], [])).toEqual([])
+  })
+
+  it('does not mutate inputs', () => {
+    const existing = [base]
+    const incoming = [{ ...base, lastSeenAt: 9999 }]
+    mergeCheckIns(existing, incoming)
+    expect(existing[0]!.lastSeenAt).toBe(1000)
+    expect(incoming[0]!.lastSeenAt).toBe(9999)
   })
 })

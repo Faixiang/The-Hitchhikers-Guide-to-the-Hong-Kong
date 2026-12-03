@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ExploreCalculator } from '../core/explore/Explore'
 import {
+  clearCheckIns,
   loadBundledDataset,
   loadCheckIns,
   loadCustomDataset,
-  upsertCheckIn,
   removeCheckIn,
+  saveCheckIns,
+  upsertCheckIn,
 } from '../core/data/storage'
 import {
   enabledPoints,
@@ -44,6 +46,12 @@ export interface AppActions {
   checkIn: (checkIn: CheckIn) => void
   /** 取消某個 POI 的打卡。 */
   undoCheckIn: (poiId: string) => void
+  /** 清空全部打卡記錄。 */
+  clearAllCheckIns: () => void
+  /** 整批替換打卡記錄（匯入備份時用；已先寫入 localStorage）。 */
+  replaceCheckIns: (checkIns: CheckIn[]) => void
+  /** 重新載入 POI 清單（還原為內建清單時用）。 */
+  reloadDataset: () => void
 }
 
 const EMPTY_PROGRESS: ExploreProgress = {
@@ -78,6 +86,8 @@ export function useAppState(): AppState & AppActions {
   const [datasetError, setDatasetError] = useState<string | null>(null)
   const [checkIns, setCheckIns] = useState<CheckIn[]>(() => loadCheckIns())
   const [loading, setLoading] = useState(true)
+  /** 重新載入資料集的觸發計數。 */
+  const [datasetReloadKey, setDatasetReloadKey] = useState(0)
 
   useEffect(() => {
     let cancelled = false
@@ -86,16 +96,19 @@ export function useAppState(): AppState & AppActions {
     const custom = loadCustomDataset()
     if (custom) {
       setDataset(custom)
+      setDatasetError(null)
       setLoading(false)
       return
     }
 
+    setLoading(true)
     loadBundledDataset().then((ds) => {
       if (cancelled) return
       if (ds) {
         setDataset(ds)
         setDatasetError(null)
       } else {
+        setDataset(null)
         setDatasetError('無法載入地點清單')
       }
       setLoading(false)
@@ -104,7 +117,7 @@ export function useAppState(): AppState & AppActions {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [datasetReloadKey])
 
   const checkedInIds = useMemo(() => new Set(checkIns.map((c) => c.poiId)), [checkIns])
 
@@ -126,6 +139,21 @@ export function useAppState(): AppState & AppActions {
     setCheckIns(removeCheckIn(poiId))
   }, [])
 
+  const clearAllCheckIns = useCallback(() => {
+    clearCheckIns()
+    setCheckIns([])
+  }, [])
+
+  const replaceCheckIns = useCallback((next: CheckIn[]) => {
+    // 呼叫端已寫入 localStorage；此處只同步 React 狀態
+    saveCheckIns(next)
+    setCheckIns(next)
+  }, [])
+
+  const reloadDataset = useCallback(() => {
+    setDatasetReloadKey((k) => k + 1)
+  }, [])
+
   return {
     dataset,
     datasetError,
@@ -136,6 +164,9 @@ export function useAppState(): AppState & AppActions {
     loading,
     checkIn,
     undoCheckIn,
+    clearAllCheckIns,
+    replaceCheckIns,
+    reloadDataset,
   }
 }
 

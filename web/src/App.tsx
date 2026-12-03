@@ -6,27 +6,40 @@ import { useUserLocationLayer } from './features/map/userLayer'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
 import { SearchPanel } from './features/search/SearchPanel'
+import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
 import { useAutoCheckIn } from './features/checkin/useAutoCheckIn'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
 import { CheckInWriter, type CheckInCandidate } from './core/explore/Explore'
-import { loadSettings } from './core/data/storage'
+import {
+  clearCustomDataset,
+  exportBackup,
+  loadCustomDatasetRaw,
+  loadSettings,
+  mergeCheckIns,
+  parseBackup,
+  saveCheckIns,
+  saveSettings,
+  type GuideSettings,
+} from './core/data/storage'
 
 /**
- * 應用入口（S4）。
+ * 應用入口（S5）。
  *
  * S1：地圖底座（矢量底圖 + 3D 建築 + 地形）
  * S2：POI 圖層 + 探索度面板 + 打卡互動
  * S3：地點檢索
- * S4：GPS 自動打卡（進入半徑 + 精度達標 → 確認卡）
+ * S4：GPS 自動打卡
+ * S5：設定與資料管理（匯出/匯入備份）
  */
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const [selected, setSelected] = useState<PoiPoint | null>(null)
   const [panelOpen, setPanelOpen] = useState(true)
-  const [accuracyThresholdM] = useState(() => loadSettings().accuracyThresholdM)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
 
   const {
     dataset,
@@ -37,6 +50,9 @@ export function App() {
     regionProgress,
     checkIn,
     undoCheckIn,
+    clearAllCheckIns,
+    replaceCheckIns,
+    reloadDataset,
   } = useAppState()
 
   const points = useEnabledPoints(dataset)
@@ -53,12 +69,11 @@ export function App() {
     fix: location.fix,
     points,
     checkIns,
-    accuracyThresholdM,
-    manualModeOnly: false,
+    accuracyThresholdM: settings.accuracyThresholdM,
+    manualModeOnly: settings.manualModeOnly,
     enabled: tracking,
   })
 
-  /** 確認打卡：依候選種類記為 AUTO 或 MANUAL。 */
   const handleConfirmCandidate = useCallback(
     (c: CheckInCandidate) => {
       const fix = location.fix
@@ -99,7 +114,7 @@ export function App() {
 
   const selectedChecked = selected !== null && checkedInIds.has(selected.id)
 
-  /** 手動打卡（點 POI → 打卡按鈕）。 */
+  /** 手動打卡。 */
   const handleToggleCheckIn = useCallback(() => {
     if (!selected) return
     if (selectedChecked) {
@@ -117,19 +132,64 @@ export function App() {
     )
   }, [selected, selectedChecked, checkIn, undoCheckIn])
 
-  /** 首次打卡提示（策劃書 §3.5）。 */
   const showFirstCheckInTip = useMemo(
     () => checkIns.length === 1 && globalProgress.visited === 1,
     [checkIns.length, globalProgress.visited],
   )
 
   const handleToggleTracking = useCallback(() => {
-    if (tracking) {
-      stopLocation()
-    } else {
-      startLocation()
-    }
+    if (tracking) stopLocation()
+    else startLocation()
   }, [tracking, startLocation, stopLocation])
+
+  // --- S5：設定與資料管理 ---
+
+  const handleSettingsChange = useCallback((next: GuideSettings) => {
+    setSettings(next)
+    saveSettings(next)
+  }, [])
+
+  /** 匯出完整備份（瀏覽器直接下載，不經伺服器）。 */
+  const handleExportBackup = useCallback(() => {
+    const json = exportBackup(checkIns, settings, loadCustomDatasetRaw())
+    downloadJson(json, backupFileName())
+  }, [checkIns, settings])
+
+  /** 匯入備份：打卡記錄合併、設置與清單覆蓋。 */
+  const handleImportBackup = useCallback(
+    (raw: string): { ok: boolean; message: string } => {
+      const parsed = parseBackup(raw)
+      if (!parsed.ok) {
+        return { ok: false, message: parsed.error }
+      }
+      const { backup } = parsed
+
+      // 打卡記錄：合併（不覆蓋）
+      const merged = mergeCheckIns(checkIns, backup.checkIns)
+      saveCheckIns(merged)
+      replaceCheckIns(merged)
+
+      // 設置：覆蓋
+      setSettings(backup.settings)
+      saveSettings(backup.settings)
+
+      const added = merged.length - checkIns.length
+      const parts = [`已匯入 ${backup.checkIns.length} 筆打卡記錄`]
+      if (added > 0) parts.push(`新增 ${added} 個地點`)
+      if (backup.customDataset) parts.push('已套用自訂地點清單')
+      return { ok: true, message: parts.join('，') }
+    },
+    [checkIns, replaceCheckIns],
+  )
+
+  const handleClearCheckIns = useCallback(() => {
+    clearAllCheckIns()
+  }, [clearAllCheckIns])
+
+  const handleResetDataset = useCallback(() => {
+    clearCustomDataset()
+    reloadDataset()
+  }, [reloadDataset])
 
   return (
     <main className="app-shell">
@@ -158,9 +218,16 @@ export function App() {
         >
           {panelOpen ? '隱藏探索度' : `探索度 ${globalProgress.percentLabel}`}
         </button>
+        <button
+          type="button"
+          className="panel-toggle"
+          onClick={() => setSettingsOpen((v) => !v)}
+          aria-expanded={settingsOpen}
+        >
+          設定
+        </button>
       </div>
 
-      {/* 定位開關（S4）：明示用途，不自動請求權限 */}
       <div className="map-overlay location-toggle-wrap">
         <button
           type="button"
@@ -178,7 +245,7 @@ export function App() {
         )}
       </div>
 
-      {panelOpen && (
+      {panelOpen && !settingsOpen && (
         <div className="map-overlay progress-panel-wrap">
           <ProgressPanel
             global={globalProgress}
@@ -188,7 +255,24 @@ export function App() {
         </div>
       )}
 
-      {/* 到達確認卡（S4）：優先於 POI 卡片 */}
+      {settingsOpen && (
+        <div className="map-overlay settings-panel-wrap">
+          <SettingsPanel
+            settings={settings}
+            checkInCount={checkIns.length}
+            poiCount={points.length}
+            datasetVersion={dataset?.version ?? 0}
+            usingCustomDataset={loadCustomDatasetRaw() !== null}
+            onSettingsChange={handleSettingsChange}
+            onExportBackup={handleExportBackup}
+            onImportBackup={handleImportBackup}
+            onClearCheckIns={handleClearCheckIns}
+            onResetDataset={handleResetDataset}
+            onClose={() => setSettingsOpen(false)}
+          />
+        </div>
+      )}
+
       {candidate ? (
         <div className="map-overlay checkin-card-wrap">
           <CheckInPromptCard
@@ -215,9 +299,7 @@ export function App() {
                   ✕
                 </button>
               </header>
-              {selected.description && (
-                <p className="poi-card-desc">{selected.description}</p>
-              )}
+              {selected.description && <p className="poi-card-desc">{selected.description}</p>}
               <button
                 type="button"
                 className={selectedChecked ? 'poi-action poi-action-undo' : 'poi-action'}

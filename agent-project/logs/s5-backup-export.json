@@ -1,0 +1,30 @@
+{
+  "formatVersion": 1,
+  "exportedAt": 1796329657221,
+  "appVersion": "0.2.0-beta",
+  "checkIns": [
+    {
+      "poiId": "hki-peak",
+      "firstAt": 1733059200000,
+      "lastSeenAt": 1733059200000,
+      "lat": 22.2711,
+      "lng": 114.1502,
+      "accuracyM": 12,
+      "method": "AUTO"
+    },
+    {
+      "poiId": "kln-clock-tower",
+      "firstAt": 1733059300000,
+      "lastSeenAt": 1733059300000,
+      "lat": 22.2952,
+      "lng": 114.1694,
+      "accuracyM": 8,
+      "method": "MANUAL"
+    }
+  ],
+  "settings": {
+    "accuracyThresholdM": 150,
+    "manualModeOnly": false
+  },
+  "customDataset": null
+}

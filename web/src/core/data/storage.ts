@@ -198,6 +198,203 @@ export function exportCheckInsJson(checkIns: readonly CheckIn[], nowMs = Date.no
   )
 }
 
+/** 完整備份的格式版本。 */
+export const BACKUP_FORMAT_VERSION = 1
+
+/** 完整備份檔的內容。 */
+export interface BackupFile {
+  /** 格式版本；用於日後相容性判斷。 */
+  formatVersion: number
+  /** 匯出時間（毫秒）。 */
+  exportedAt: number
+  /** 應用版本，供人工識別。 */
+  appVersion: string
+  checkIns: CheckIn[]
+  settings: GuideSettings
+  /** 自定義 POI 清單的原始 JSON；未自定義時為 null。 */
+  customDataset: string | null
+}
+
+/**
+ * 匯出完整備份（含打卡記錄、設置、自定義清單）。
+ *
+ * 純遊客模式下這是唯一的跨裝置與備份手段，故必須完整。
+ */
+export function exportBackup(
+  checkIns: readonly CheckIn[],
+  settings: GuideSettings,
+  customDatasetRaw: string | null,
+  nowMs = Date.now(),
+): string {
+  const payload: BackupFile = {
+    formatVersion: BACKUP_FORMAT_VERSION,
+    exportedAt: nowMs,
+    appVersion: '0.2.0-beta',
+    checkIns: [...checkIns],
+    settings,
+    customDataset: customDatasetRaw,
+  }
+  return JSON.stringify(payload, null, 2)
+}
+
+/** 解析備份檔的結果。 */
+export type BackupParseResult =
+  | { ok: true; backup: BackupFile }
+  | { ok: false; error: string }
+
+/**
+ * 解析完整備份檔。
+ *
+ * 不修改任何現有資料；由呼叫端決定如何套用。
+ * 格式不符或版本過新時回傳錯誤，不做部分解析（避免半套用）。
+ */
+export function parseBackup(raw: string): BackupParseResult {
+  let parsed: unknown
+  try {
+    parsed = JSON.parse(raw)
+  } catch {
+    return { ok: false, error: '檔案不是合法的 JSON' }
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    return { ok: false, error: '檔案格式不符（根節點應為物件）' }
+  }
+
+  const obj = parsed as Record<string, unknown>
+
+  // 格式版本檢查
+  const version = obj.formatVersion
+  if (typeof version !== 'number') {
+    return { ok: false, error: '缺少 formatVersion 欄位' }
+  }
+  if (version > BACKUP_FORMAT_VERSION) {
+    return {
+      ok: false,
+      error: `備份檔版本（v${version}）比目前支援的（v${BACKUP_FORMAT_VERSION}）新，請更新應用`,
+    }
+  }
+
+  // 打卡記錄
+  if (!Array.isArray(obj.checkIns)) {
+    return { ok: false, error: '缺少 checkIns 欄位或格式不符' }
+  }
+  const checkIns: CheckIn[] = []
+  for (const r of obj.checkIns) {
+    if (typeof r !== 'object' || r === null) continue
+    const c = r as Record<string, unknown>
+    if (
+      typeof c.poiId === 'string' &&
+      typeof c.firstAt === 'number' &&
+      typeof c.lastSeenAt === 'number' &&
+      typeof c.lat === 'number' &&
+      typeof c.lng === 'number' &&
+      typeof c.accuracyM === 'number' &&
+      (c.method === CheckInMethod.AUTO || c.method === CheckInMethod.MANUAL)
+    ) {
+      checkIns.push({
+        poiId: c.poiId,
+        firstAt: c.firstAt,
+        lastSeenAt: c.lastSeenAt,
+        lat: c.lat,
+        lng: c.lng,
+        accuracyM: c.accuracyM,
+        method: c.method,
+      })
+    }
+  }
+
+  // 設置（缺省時用預設值，容忍舊版備份）
+  const rawSettings = (obj.settings ?? {}) as Record<string, unknown>
+  const settings: GuideSettings = {
+    accuracyThresholdM:
+      typeof rawSettings.accuracyThresholdM === 'number' &&
+      Number.isFinite(rawSettings.accuracyThresholdM)
+        ? Math.min(
+            ACCURACY_MAX_M,
+            Math.max(ACCURACY_MIN_M, Math.trunc(rawSettings.accuracyThresholdM)),
+          )
+        : DEFAULT_SETTINGS.accuracyThresholdM,
+    manualModeOnly: rawSettings.manualModeOnly === true,
+  }
+
+  // 自定義清單（選用）
+  let customDataset: string | null = null
+  if (typeof obj.customDataset === 'string') {
+    // 匯入前先校驗；不合格的清單視為未提供（不阻止打卡記錄的匯入）
+    try {
+      PoiDatasetParser.parse(obj.customDataset)
+      customDataset = obj.customDataset
+    } catch {
+      customDataset = null
+    }
+  }
+
+  return {
+    ok: true,
+    backup: {
+      formatVersion: version,
+      exportedAt: typeof obj.exportedAt === 'number' ? obj.exportedAt : 0,
+      appVersion: typeof obj.appVersion === 'string' ? obj.appVersion : 'unknown',
+      checkIns,
+      settings,
+      customDataset,
+    },
+  }
+}
+
+/**
+ * 合併匯入的打卡記錄與現有記錄。
+ *
+ * 規則與 CheckInWriter.record() 一致：
+ * - firstAt 取較早（首次打卡不變）
+ * - lastSeenAt 取較晚
+ * - method 只能由 MANUAL 升級為 AUTO，不可降級
+ * - 座標與精度取 lastSeenAt 較晚者那筆
+ *
+ * 回傳合併後的完整清單（不修改 localStorage，由呼叫端決定）。
+ */
+export function mergeCheckIns(
+  existing: readonly CheckIn[],
+  incoming: readonly CheckIn[],
+): CheckIn[] {
+  const byPoi = new Map<string, CheckIn>()
+  for (const c of existing) {
+    byPoi.set(c.poiId, c)
+  }
+
+  for (const inc of incoming) {
+    const cur = byPoi.get(inc.poiId)
+    if (!cur) {
+      byPoi.set(inc.poiId, inc)
+      continue
+    }
+    // 以 lastSeenAt 較晚者為基準
+    const later = inc.lastSeenAt >= cur.lastSeenAt ? inc : cur
+    byPoi.set(inc.poiId, {
+      poiId: cur.poiId,
+      firstAt: Math.min(cur.firstAt, inc.firstAt),
+      lastSeenAt: Math.max(cur.lastSeenAt, inc.lastSeenAt),
+      lat: later.lat,
+      lng: later.lng,
+      accuracyM: later.accuracyM,
+      // MANUAL → AUTO 可升級，不可降級
+      method:
+        cur.method === CheckInMethod.MANUAL && inc.method === CheckInMethod.AUTO
+          ? CheckInMethod.AUTO
+          : cur.method === CheckInMethod.AUTO
+            ? CheckInMethod.AUTO
+            : inc.method,
+    })
+  }
+
+  return [...byPoi.values()]
+}
+
+/** 讀取自定義清單的原始 JSON 字串（供匯出使用）。 */
+export function loadCustomDatasetRaw(): string | null {
+  const raw = readJson<string>(STORAGE_KEYS.dataset)
+  return typeof raw === 'string' ? raw : null
+}
+
 /**
  * 從匯入的 JSON 解析打卡記錄。
  *
