@@ -1,5 +1,5 @@
 /**
- * 打卡方式。AUTO = 進入半徑後由系統自動提議、用户確認；MANUAL = 用户手動補登。
+ * 打卡方式。AUTO = 進入半徑後由系統自動提議、用戶確認；MANUAL = 用戶手動補登。
  */
 export enum CheckInMethod {
   AUTO = 'AUTO',

@@ -28,7 +28,7 @@ export type CheckInCandidate =
 export enum ManualReason {
   /** 定位精度不足，無法確認是否真的到達。 */
   WEAK_ACCURACY = 'WEAK_ACCURACY',
-  /** 用户主動在半徑外補登。 */
+  /** 用戶主動在半徑外補登。 */
   OUT_OF_RADIUS = 'OUT_OF_RADIUS',
 }
 
@@ -39,7 +39,7 @@ export enum ManualReason {
  * 1. 只考慮 `enabled = true` 的 POI；
  * 2. 距離 ≤ POI 半徑 且 定位精度 ≤ 門限 → auto 候選；
  * 3. 距離 ≤ POI 半徑 但 精度不足 → manual 候選（WEAK_ACCURACY）；
- * 4. 距離 > 半徑 → 不出現在自動候選中，用户可在詳情頁長按補登；
+ * 4. 距離 > 半徑 → 不出現在自動候選中，用戶可在詳情頁長按補登；
  * 5. 同一 POI 冷卻期內不重複提議。
  */
 export class CheckInEngine {
