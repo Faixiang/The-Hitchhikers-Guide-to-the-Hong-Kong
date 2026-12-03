@@ -4,16 +4,17 @@ import { GuideMap, ViewToggle } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
+import { SearchPanel } from './features/search/SearchPanel'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
 import { CheckInWriter } from './core/explore/Explore'
 
 /**
- * 應用入口（S2）。
+ * 應用入口（S3）。
  *
  * S1：地圖底座（矢量底圖 + 3D 建築 + 地形）
  * S2：POI 圖層 + 探索度面板 + 打卡互動
- * 後續：檢索、路線規劃
+ * S3：地點檢索（路線規劃待 routing tiles 就緒）
  */
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
@@ -89,6 +90,10 @@ export function App() {
           {datasetError}
         </div>
       )}
+
+      <div className="map-overlay search-panel-wrap">
+        <SearchPanel dataset={dataset} map={map} onSelect={setSelected} />
+      </div>
 
       <div className="map-overlay view-toggle-wrap">
         <ViewToggle map={map} />

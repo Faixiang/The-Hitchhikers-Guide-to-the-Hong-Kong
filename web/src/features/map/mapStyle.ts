@@ -294,6 +294,9 @@ export function buildStyle(
       type: 'raster-dem',
       tiles: [sources.terrain],
       tileSize: 256,
+      // Nextzen 地形覆蓋到 z15；超過會回 404（實測確認）。
+      // 限制 maxzoom 後 MapLibre 會放大 z15 瓦片而非請求不存在的層級。
+      maxzoom: 15,
       encoding: 'terrarium',
       attribution: '地形：Nextzen Elevation Tiles',
     }
