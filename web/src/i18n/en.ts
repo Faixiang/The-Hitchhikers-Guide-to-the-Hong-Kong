@@ -102,6 +102,11 @@ export const en: Messages = {
   'settings.show3d': '3D buildings',
   'settings.showDining': 'Dining labels',
   'settings.showShopping': 'Shopping labels',
+  'settings.hideVillage': 'Hide village houses',
+  'settings.hideVillageHint': 'Hide unnamed detached houses of 3 storeys or fewer; named buildings are kept',
+  'settings.showAllBuildings': 'Show all buildings',
+  'settings.showDistricts': 'Colour the 18 districts',
+  'settings.showDistrictsHint': 'Fill each district with its own colour and draw the boundary lines',
 
   'settings.theme': 'Theme',
   'settings.themeAuto': 'Auto (by time)',

@@ -110,6 +110,11 @@ export const zhHant = {
   'settings.show3d': '3D 建築',
   'settings.showDining': '餐飲標註',
   'settings.showShopping': '購物標註',
+  'settings.hideVillage': '隱藏村屋',
+  'settings.hideVillageHint': '隱藏無名且三層以下的獨立房屋，保留具名建築',
+  'settings.showAllBuildings': '顯示所有建築',
+  'settings.showDistricts': '十八區上色',
+  'settings.showDistrictsHint': '按區域以不同顏色填色並描邊界線',
 
   'settings.theme': '主題',
   'settings.themeAuto': '自動（依時間）',

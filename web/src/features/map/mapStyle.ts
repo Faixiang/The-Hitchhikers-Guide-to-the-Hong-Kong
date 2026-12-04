@@ -23,6 +23,12 @@ import {
   unlitLayer,
 } from './poiLayer'
 import { labelGroupLayer } from './labelGroups'
+import { buildingFilter, type BuildingFilterMode } from './buildingFilter'
+import {
+  DISTRICT_CODES,
+  districtColor,
+  districtLineColor,
+} from './districts'
 import {
   USER_SOURCE,
   userAccuracyLayer,
@@ -123,6 +129,28 @@ export const BASEMAP_LAYERS = {
 export const BUILDINGS_LAYER = 'buildings'
 
 /**
+ * 展開十八區的填色對照表（MapLibre `match` 運算式參數）。
+ */
+function districtColorPairs(theme: ThemeName): Array<string> {
+  const pairs: Array<string> = []
+  for (const code of DISTRICT_CODES) {
+    pairs.push(code, districtColor(code, theme))
+  }
+  return pairs
+}
+
+/**
+ * 展開十八區的邊界線對照表。
+ */
+function districtLinePairs(theme: ThemeName): Array<string> {
+  const pairs: Array<string> = []
+  for (const code of DISTRICT_CODES) {
+    pairs.push(code, districtLineColor(code, theme))
+  }
+  return pairs
+}
+
+/**
  * 建立 MapLibre style 物件。
  *
  * @param sources 資料來源設定
@@ -135,9 +163,11 @@ export function buildStyle(
   terrain = true,
   theme: ThemeName = 'light',
   lang: Lang = 'zh-Hant',
+  buildingFilterMode: BuildingFilterMode = 'hide-village',
 ): Record<string, unknown> {
   const c: MapThemeColors = MAP_THEMES[theme]
   const labelField = labelExpression(lang)
+  const village = buildingFilter(buildingFilterMode)
 
   const style: Record<string, unknown> = {
     version: 8,
@@ -164,6 +194,11 @@ export function buildStyle(
       },
       // 使用者位置（S4）：由 useUserLocationLayer 動態寫入
       [USER_SOURCE]: userSource(),
+      // 十八區邊界（S8）：由 useDistrictsLayer 動態寫入
+      districts: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
     },
     layers: [
       // --- 底圖基礎層 ---
@@ -203,6 +238,39 @@ export function buildStyle(
         'source-layer': BASEMAP_LAYERS.waterway,
         paint: { 'line-color': c.waterway, 'line-width': 1 },
       },
+      // --- 十八區（S8）---
+      // 填色 + 邊界線；顏色按 DC_CODE 對應（見 districts.ts）。
+      // 位置：底圖地表層之上、道路之下。
+      // 必須在 POI 與 3D 建築之下，否則會遮住建築。
+      {
+        id: 'districts-fill',
+        type: 'fill',
+        source: 'districts',
+        paint: {
+          'fill-color': [
+            'match',
+            ['get', 'DC_CODE'],
+            ...districtColorPairs(theme),
+            'transparent',
+          ],
+          'fill-opacity': theme === 'dark' ? 0.4 : 0.34,
+        },
+      },
+      {
+        id: 'districts-line',
+        type: 'line',
+        source: 'districts',
+        paint: {
+          'line-color': [
+            'match',
+            ['get', 'DC_CODE'],
+            ...districtLinePairs(theme),
+            'transparent',
+          ],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.2, 12, 2, 16, 3],
+          'line-opacity': 0.9,
+        },
+      },
       {
         id: 'roads-casing',
         type: 'line',
@@ -233,12 +301,14 @@ export function buildStyle(
       },
       // --- 3D 建築拉伸 ---
       // 高度讀自 hk-buildings 的 height_m 欄位（TopHeight - BaseHeight）。
+      // filter：隱藏無名且低層的村屋（見 buildingFilter.ts）。
       {
         id: 'buildings-3d',
         type: 'fill-extrusion',
         source: 'buildings',
         'source-layer': BUILDINGS_LAYER,
         minzoom: EXTRUSION_MIN_ZOOM,
+        ...(village ? { filter: village } : {}),
         paint: {
           'fill-extrusion-color': c.building3d,
           'fill-extrusion-height': ['coalesce', ['get', 'height_m'], 0],

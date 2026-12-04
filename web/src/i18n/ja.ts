@@ -107,6 +107,11 @@ export const ja: Messages = {
   'settings.show3d': '3D 建物',
   'settings.showDining': '飲食ラベル',
   'settings.showShopping': '買い物ラベル',
+  'settings.hideVillage': '村屋を非表示',
+  'settings.hideVillageHint': '名称のない3階以下の独立した建物を非表示にし、名称のある建物は残す',
+  'settings.showAllBuildings': 'すべての建物を表示',
+  'settings.showDistricts': '18区を色分け',
+  'settings.showDistrictsHint': '各区を固有色で塗り、境界線を描く',
 
   'settings.theme': 'テーマ',
   'settings.themeAuto': '自動（時刻による）',

@@ -13,6 +13,7 @@ import {
 } from './features/map/useMapDisplay'
 import { nextLabelMode, type LabelMode } from './features/map/labelGroups'
 import { labelModeSettingsChange } from './features/map/useMapDisplay'
+import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
 import { SearchPanel } from './features/search/SearchPanel'
@@ -125,6 +126,7 @@ export function App() {
   use3dBuildings(map, settings.show3dBuildings)
   const labelGroups = useLabelGroups(labelMode, settings.showDiningLabels, settings.showShoppingLabels)
   useLabelVisibility(map, labelGroups, is3dView)
+  const districts = useDistrictsLayer(map, settings.showDistricts)
 
   const {
     dataset,
@@ -309,7 +311,14 @@ export function App() {
         exposeAs="__wanyouMap"
         theme={theme}
         lang={lang}
+        buildingFilter={settings.buildingFilter}
       />
+
+      {districts.error && (
+        <div className="map-overlay toast toast-error" role="alert">
+          {districts.error}
+        </div>
+      )}
 
       {datasetError && (
         <div className="map-overlay toast toast-error" role="alert">

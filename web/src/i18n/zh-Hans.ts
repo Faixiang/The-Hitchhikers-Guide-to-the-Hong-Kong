@@ -98,6 +98,11 @@ export const zhHans: Messages = {
   'settings.show3d': '3D 建筑',
   'settings.showDining': '餐饮标注',
   'settings.showShopping': '购物标注',
+  'settings.hideVillage': '隐藏村屋',
+  'settings.hideVillageHint': '隐藏无名且三层以下的独立房屋，保留具名建筑',
+  'settings.showAllBuildings': '显示所有建筑',
+  'settings.showDistricts': '十八区上色',
+  'settings.showDistrictsHint': '按区域以不同颜色填色并描边界线',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

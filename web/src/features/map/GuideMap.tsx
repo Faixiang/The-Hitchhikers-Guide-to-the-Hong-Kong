@@ -3,6 +3,7 @@ import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 import type { ThemeName } from '../../design/tokens'
 import { t, type Lang } from '../../i18n'
+import type { BuildingFilterMode } from './buildingFilter'
 import {
   DEFAULT_SOURCES,
   HK_CENTER,
@@ -48,6 +49,8 @@ export interface GuideMapProps {
   theme?: ThemeName
   /** 初始語言（之後由 useMapLanguage 動態改 text-field）。 */
   lang?: Lang
+  /** 3D 建築過濾模式（隱藏村屋）。 */
+  buildingFilter?: BuildingFilterMode
 }
 
 /**
@@ -71,6 +74,7 @@ export function GuideMap({
   exposeAs,
   theme = 'light',
   lang = 'zh-Hant',
+  buildingFilter = 'hide-village',
 }: GuideMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
@@ -82,7 +86,7 @@ export function GuideMap({
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: buildStyle(sources, terrain, theme, lang) as never,
+      style: buildStyle(sources, terrain, theme, lang, buildingFilter) as never,
       center,
       zoom,
       pitch,

@@ -104,6 +104,9 @@ export type ThemeMode = 'auto' | 'light' | 'dark'
 /** 支援的顯示語言。 */
 export type Lang = 'zh-Hant' | 'zh-Hans' | 'en' | 'ja'
 
+/** 3D 建築過濾模式。 */
+export type BuildingFilterMode = 'all' | 'hide-village'
+
 /** 用戶可調設置。預設值即產品策劃書 4.4 的參數。 */
 export interface GuideSettings {
   /** 定位精度門限（米）。超過此精度只允許手動打卡。 */
@@ -126,6 +129,10 @@ export interface GuideSettings {
   showDiningLabels: boolean
   /** 是否顯示購物標註。 */
   showShoppingLabels: boolean
+  /** 3D 建築過濾：隱藏無名且低層的村屋。 */
+  buildingFilter: BuildingFilterMode
+  /** 是否顯示十八區分區上色。 */
+  showDistricts: boolean
 
   // --- 語言（設計規格 §6）---
   /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
@@ -141,6 +148,8 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   show3dBuildings: true,
   showDiningLabels: false,
   showShoppingLabels: false,
+  buildingFilter: 'hide-village',
+  showDistricts: true,
   lang: null,
 }
 
@@ -154,6 +163,7 @@ export const HOUR_MAX = 23
 
 const THEME_MODES: readonly ThemeMode[] = ['auto', 'light', 'dark']
 const LANGS: readonly Lang[] = ['zh-Hant', 'zh-Hans', 'en', 'ja']
+const BUILDING_FILTERS: readonly BuildingFilterMode[] = ['hide-village', 'all']
 
 function isThemeMode(v: unknown): v is ThemeMode {
   return typeof v === 'string' && (THEME_MODES as readonly string[]).includes(v)
@@ -161,6 +171,10 @@ function isThemeMode(v: unknown): v is ThemeMode {
 
 function isLang(v: unknown): v is Lang {
   return typeof v === 'string' && (LANGS as readonly string[]).includes(v)
+}
+
+function isBuildingFilterMode(v: unknown): v is BuildingFilterMode {
+  return typeof v === 'string' && (BUILDING_FILTERS as readonly string[]).includes(v)
 }
 
 function clampInt(v: unknown, min: number, max: number, fallback: number): number {
@@ -205,6 +219,11 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       typeof raw.showShoppingLabels === 'boolean'
         ? raw.showShoppingLabels
         : DEFAULT_SETTINGS.showShoppingLabels,
+    buildingFilter: isBuildingFilterMode(raw.buildingFilter)
+      ? raw.buildingFilter
+      : DEFAULT_SETTINGS.buildingFilter,
+    showDistricts:
+      typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
   }

@@ -280,6 +280,33 @@ export function SettingsPanel({
               }
             />
           </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.hideVillage', lang)}</span>
+              <span className="settings-hint">{t('settings.hideVillageHint', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.buildingFilter === 'hide-village'}
+              onChange={(e) =>
+                onSettingsChange({
+                  ...settings,
+                  buildingFilter: e.target.checked ? 'hide-village' : 'all',
+                })
+              }
+            />
+          </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.showDistricts', lang)}</span>
+              <span className="settings-hint">{t('settings.showDistrictsHint', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showDistricts}
+              onChange={(e) => onSettingsChange({ ...settings, showDistricts: e.target.checked })}
+            />
+          </label>
         </section>
 
         {/* 備份 */}
