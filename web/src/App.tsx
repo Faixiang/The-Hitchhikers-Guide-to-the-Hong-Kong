@@ -14,6 +14,7 @@ import {
 import { nextLabelMode, type LabelMode } from './features/map/labelGroups'
 import { labelModeSettingsChange } from './features/map/useMapDisplay'
 import { useDistrictsLayer } from './features/map/useDistrictsLayer'
+import { useOutsideMask } from './features/map/useOutsideMask'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
 import { SearchPanel } from './features/search/SearchPanel'
@@ -127,6 +128,7 @@ export function App() {
   const labelGroups = useLabelGroups(labelMode, settings.showDiningLabels, settings.showShoppingLabels)
   useLabelVisibility(map, labelGroups, is3dView)
   const districts = useDistrictsLayer(map, settings.showDistricts)
+  const outsideMask = useOutsideMask(map, settings.dimOutside)
 
   const {
     dataset,
@@ -317,6 +319,12 @@ export function App() {
       {districts.error && (
         <div className="map-overlay toast toast-error" role="alert">
           {districts.error}
+        </div>
+      )}
+
+      {outsideMask.error && (
+        <div className="map-overlay toast toast-error" role="alert">
+          {outsideMask.error}
         </div>
       )}
 

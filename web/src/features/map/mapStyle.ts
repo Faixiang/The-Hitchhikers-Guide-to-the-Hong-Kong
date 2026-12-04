@@ -199,6 +199,11 @@ export function buildStyle(
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
+      // 香港境外遮罩（S9）：由 useOutsideMask 動態寫入
+      'hk-outside-mask': {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
     },
     layers: [
       // --- 底圖基礎層 ---
@@ -269,6 +274,18 @@ export function buildStyle(
           ],
           'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.2, 12, 2, 16, 3],
           'line-opacity': 0.9,
+        },
+      },
+      // --- 境外淡化遮罩（S9）---
+      // 反向遮罩：世界矩形挖掉香港管轄範圍，境外覆蓋半透明深色。
+      // 位置：分區之上、POI 與 3D 建築之下。
+      {
+        id: 'hk-outside-mask-layer',
+        type: 'fill',
+        source: 'hk-outside-mask',
+        paint: {
+          'fill-color': theme === 'dark' ? '#05070A' : '#FFFFFF',
+          'fill-opacity': theme === 'dark' ? 0.55 : 0.62,
         },
       },
       {

@@ -307,6 +307,17 @@ export function SettingsPanel({
               onChange={(e) => onSettingsChange({ ...settings, showDistricts: e.target.checked })}
             />
           </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.dimOutside', lang)}</span>
+              <span className="settings-hint">{t('settings.dimOutsideHint', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.dimOutside}
+              onChange={(e) => onSettingsChange({ ...settings, dimOutside: e.target.checked })}
+            />
+          </label>
         </section>
 
         {/* 備份 */}

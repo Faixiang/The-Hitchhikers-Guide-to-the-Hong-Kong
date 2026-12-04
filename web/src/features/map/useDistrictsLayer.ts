@@ -23,56 +23,93 @@ export type DistrictsStatus = 'idle' | 'loading' | 'ready' | 'error'
  * @param map 地圖實例
  * @param enabled 是否顯示（可由設定開關）
  */
+/**
+ * 模組層級的載入快取。
+ *
+ * 兩個原因需要快取：
+ * 1. **React StrictMode 會 double-invoke effect** —— 若用 instance 級的
+ *    「載入中」旗標，第二次執行會直接返回，而第一次的請求已被 cleanup 中止，
+ *    導致資料永遠不會寫入 source。
+ * 2. 同一頁面可能有多個 hook 實例（切換面板時），不應重複下載。
+ *
+ * 模組層級的 Promise 快取可同時解決兩者，且天然去重。
+ */
+let districtsPromise: Promise<unknown> | null = null
+
+function fetchDistricts(): Promise<unknown> {
+  if (!districtsPromise) {
+    districtsPromise = fetch(DISTRICTS_URL)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.json()
+      })
+      .catch((e: unknown) => {
+        // 失敗時清除快取，讓下次重試
+        districtsPromise = null
+        throw e
+      })
+  }
+  return districtsPromise
+}
+
+/**
+ * 載入十八區邊界並寫入地圖。
+ *
+ * @param map 地圖實例
+ * @param enabled 是否顯示（可由設定開關）
+ */
 export function useDistrictsLayer(
   map: MapLibreMap | null,
   enabled: boolean,
 ): { status: DistrictsStatus; error: string | null } {
   const [status, setStatus] = useState<DistrictsStatus>('idle')
   const [error, setError] = useState<string | null>(null)
-  /**
-   * 載入狀態用 ref 而非 state：
-   * React StrictMode 會重複執行 effect，用 state 判斷會讓第二次執行誤以為
-   * 「已在載入中」而直接返回，導致資料永遠沒寫入 source。
-   */
-  const loadingRef = useRef(false)
-  const loadedRef = useRef(false)
+  const appliedRef = useRef(false)
 
   useEffect(() => {
     if (!map) return
-    if (loadingRef.current || loadedRef.current) return
-
-    loadingRef.current = true
-    setStatus('loading')
+    if (appliedRef.current) return
 
     const apply = (geojson: unknown) => {
       const src = map.getSource(DISTRICTS_SOURCE) as GeoJSONSource | undefined
       if (!src) return false
       src.setData(geojson as never)
-      loadedRef.current = true
-      loadingRef.current = false
+      appliedRef.current = true
       setStatus('ready')
       setError(null)
       return true
     }
 
-    fetch(DISTRICTS_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`)
-        return res.json()
-      })
-      .then((geojson) => {
-        if (!apply(geojson)) {
-          // source 尚未就緒，等 load 後再試
-          map.once('load', () => {
-            apply(geojson)
-          })
-        }
-      })
-      .catch((e: unknown) => {
-        loadingRef.current = false
-        setStatus('error')
-        setError(e instanceof Error ? e.message : '無法載入區域邊界')
-      })
+    const load = () => {
+      fetchDistricts()
+        .then((geojson) => {
+          if (!apply(geojson)) {
+            // source 尚未就緒，稍後重試
+            setTimeout(() => {
+              apply(geojson)
+            }, 500)
+          }
+        })
+        .catch((e: unknown) => {
+          setStatus('error')
+          setError(e instanceof Error ? e.message : '無法載入區域邊界')
+        })
+    }
+
+    /**
+     * 延遲載入：等一段時間後再下載。
+     *
+     * 不用 map 的 'load' 事件：動態載入 maplibre 後，風格可能已進入 loaded 狀態，
+     * 導致 once('load') 永遠不觸發。改用固定延遲 + 冪等重試。
+     */
+    const schedule = () => {
+      setTimeout(() => {
+        load()
+      }, 300)
+    }
+
+    // 直接排程；冪等性由 appliedRef 與模組層級快取保證
+    schedule()
   }, [map])
 
   // 顯示 / 隱藏

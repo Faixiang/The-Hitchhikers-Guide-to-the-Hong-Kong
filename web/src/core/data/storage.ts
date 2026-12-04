@@ -133,6 +133,8 @@ export interface GuideSettings {
   buildingFilter: BuildingFilterMode
   /** 是否顯示十八區分區上色。 */
   showDistricts: boolean
+  /** 是否淡化香港以外的地區。 */
+  dimOutside: boolean
 
   // --- 語言（設計規格 §6）---
   /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
@@ -150,6 +152,7 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   showShoppingLabels: false,
   buildingFilter: 'hide-village',
   showDistricts: true,
+  dimOutside: true,
   lang: null,
 }
 
@@ -224,6 +227,8 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       : DEFAULT_SETTINGS.buildingFilter,
     showDistricts:
       typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
+    dimOutside:
+      typeof raw.dimOutside === 'boolean' ? raw.dimOutside : DEFAULT_SETTINGS.dimOutside,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
   }

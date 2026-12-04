@@ -107,6 +107,8 @@ export const en: Messages = {
   'settings.showAllBuildings': 'Show all buildings',
   'settings.showDistricts': 'Colour the 18 districts',
   'settings.showDistrictsHint': 'Fill each district with its own colour and draw the boundary lines',
+  'settings.dimOutside': 'Dim outside Hong Kong',
+  'settings.dimOutsideHint': 'Dim areas beyond the Hong Kong jurisdiction to keep focus on the city',
 
   'settings.theme': 'Theme',
   'settings.themeAuto': 'Auto (by time)',

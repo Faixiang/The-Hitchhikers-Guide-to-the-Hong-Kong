@@ -115,6 +115,8 @@ export const zhHant = {
   'settings.showAllBuildings': '顯示所有建築',
   'settings.showDistricts': '十八區上色',
   'settings.showDistrictsHint': '按區域以不同顏色填色並描邊界線',
+  'settings.dimOutside': '淡化香港以外',
+  'settings.dimOutsideHint': '將香港管轄範圍以外的地區淡化，聚焦香港',
 
   'settings.theme': '主題',
   'settings.themeAuto': '自動（依時間）',

@@ -93,3 +93,22 @@
     transition: none;
   }
 }
+
+/* 地圖載入失敗的降級提示 */
+.guide-map-wrap {
+  position: absolute;
+  inset: 0;
+}
+
+.guide-map-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--surface-map);
+  color: var(--ink-secondary);
+  font-size: 14px;
+  text-align: center;
+}

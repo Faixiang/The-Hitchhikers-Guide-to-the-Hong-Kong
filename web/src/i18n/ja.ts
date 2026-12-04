@@ -112,6 +112,8 @@ export const ja: Messages = {
   'settings.showAllBuildings': 'すべての建物を表示',
   'settings.showDistricts': '18区を色分け',
   'settings.showDistrictsHint': '各区を固有色で塗り、境界線を描く',
+  'settings.dimOutside': '香港以外を淡くする',
+  'settings.dimOutsideHint': '香港管轄域の外側を淡くし、香港に焦点を当てる',
 
   'settings.theme': 'テーマ',
   'settings.themeAuto': '自動（時刻による）',

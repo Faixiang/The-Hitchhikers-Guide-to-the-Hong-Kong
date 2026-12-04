@@ -46,11 +46,16 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    // MapLibre GL JS 體積較大，拆成獨立 chunk 以便長期快取。
+    /**
+     * 不強制把 maplibre 分成獨立 chunk。
+     *
+     * 原因：`manualChunks` 會讓 Vite 在 HTML 加上 `<link rel="modulepreload">`，
+     * 等於仍然阻塞首屏下載。讓 GuideMap 用動態 `import()` 自行切分，
+     * maplibre 才會真正延後載入（主 bundle 僅 34 KB gzip）。
+     */
     rollupOptions: {
       output: {
         manualChunks: {
-          maplibre: ['maplibre-gl'],
           react: ['react', 'react-dom'],
         },
       },

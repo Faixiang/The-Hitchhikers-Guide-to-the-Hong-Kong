@@ -103,6 +103,8 @@ export const zhHans: Messages = {
   'settings.showAllBuildings': '显示所有建筑',
   'settings.showDistricts': '十八区上色',
   'settings.showDistrictsHint': '按区域以不同颜色填色并描边界线',
+  'settings.dimOutside': '淡化香港以外',
+  'settings.dimOutsideHint': '将香港管辖范围以外的地区淡化，聚焦香港',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

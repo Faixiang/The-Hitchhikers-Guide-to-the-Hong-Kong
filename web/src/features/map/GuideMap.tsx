@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl'
+import type { Map as MapLibreMap } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
 import type { ThemeName } from '../../design/tokens'
 import { t, type Lang } from '../../i18n'
@@ -16,7 +16,7 @@ import {
 /** PMTiles 協議註冊須為全域單例，重複註冊會拋錯。 */
 let protocolRegistered = false
 
-function ensureProtocol(): void {
+function ensureProtocol(maplibregl: typeof import('maplibre-gl')): void {
   if (protocolRegistered) return
   const protocol = new Protocol()
   maplibregl.addProtocol('pmtiles', protocol.tile)
@@ -78,62 +78,85 @@ export function GuideMap({
 }: GuideMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
+  /** 地圖引擎載入失敗（動態 import 失敗）。 */
+  const [loadFailed, setLoadFailed] = useState(false)
 
   useEffect(() => {
     if (!containerRef.current) return
 
-    ensureProtocol()
+    let cancelled = false
+    let map: MapLibreMap | null = null
 
-    const map = new maplibregl.Map({
-      container: containerRef.current,
-      style: buildStyle(sources, terrain, theme, lang, buildingFilter) as never,
-      center,
-      zoom,
-      pitch,
-      attributionControl: { compact: true },
-      // 保持畫布在裝置像素比下清晰
-      canvasContextAttributes: { antialias: true },
-    })
+    /**
+     * 動態載入 maplibre。
+     *
+     * 理由：maplibre-gl 是 278 KB（gzip）的渲染引擎，static import 會阻塞
+     * 首屏的 HTML/JS/CSS 下載。改為動態載入後，主 bundle 降到 ~32 KB，
+     * 介面可先渲染出來，地圖引擎在之後並行載入。
+     */
+    import('maplibre-gl')
+      .then((mod) => {
+        if (cancelled || !containerRef.current) return
+        const maplibregl = mod.default ?? mod
+        ensureProtocol(maplibregl)
 
-    mapRef.current = map
-    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
-    map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left')
-
-    map.on('load', () => {
-      if (terrain) {
-        map.setTerrain({ source: 'terrain' })
-      }
-      if (onReady) onReady(map)
-    })
-
-    // 視角變化時按效能分級切換 3D 建築，並回報視角狀態
-    const updateExtrusion = () => {
-      if (!map.getLayer('buildings-3d')) return
-      const visible = buildings3d && shouldExtrude(map.getZoom(), map.getPitch())
-      map.setLayoutProperty('buildings-3d', 'visibility', visible ? 'visible' : 'none')
-    }
-
-    const reportView = () => {
-      updateExtrusion()
-      if (onViewChange) {
-        onViewChange({
-          zoom: map.getZoom(),
-          pitch: map.getPitch(),
-          bearing: map.getBearing(),
+        map = new maplibregl.Map({
+          container: containerRef.current,
+          style: buildStyle(sources, terrain, theme, lang, buildingFilter) as never,
+          center,
+          zoom,
+          pitch,
+          attributionControl: { compact: true },
+          // 保持畫布在裝置像素比下清晰
+          canvasContextAttributes: { antialias: true },
         })
-      }
-    }
 
-    map.on('zoom', reportView)
-    map.on('pitch', reportView)
-    map.on('move', reportView)
+        mapRef.current = map
+        map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right')
+        map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left')
 
-    if (exposeAs) {
-      ;(window as unknown as Record<string, unknown>)[exposeAs] = map
-    }
+        map.on('load', () => {
+          if (terrain) {
+            map!.setTerrain({ source: 'terrain' })
+          }
+          if (onReady) onReady(map!)
+        })
+
+        // 視角變化時按效能分級切換 3D 建築，並回報視角狀態
+        const updateExtrusion = () => {
+          if (!map!.getLayer('buildings-3d')) return
+          const visible = buildings3d && shouldExtrude(map!.getZoom(), map!.getPitch())
+          map!.setLayoutProperty('buildings-3d', 'visibility', visible ? 'visible' : 'none')
+        }
+
+        const reportView = () => {
+          updateExtrusion()
+          if (onViewChange) {
+            onViewChange({
+              zoom: map!.getZoom(),
+              pitch: map!.getPitch(),
+              bearing: map!.getBearing(),
+            })
+          }
+        }
+
+        map.on('zoom', reportView)
+        map.on('pitch', reportView)
+        map.on('move', reportView)
+
+        // 除錯與自動化測試用的實例掛載
+        if (exposeAs) {
+          ;(window as unknown as Record<string, unknown>)[exposeAs] = map
+        }
+      })
+      .catch(() => {
+        // 載入失敗時不應讓整個應用崩潰；地圖保持空白
+        if (!cancelled) setLoadFailed(true)
+      })
 
     return () => {
-      map.remove()
+      cancelled = true
+      map?.remove()
       mapRef.current = null
       if (exposeAs) {
         delete (window as unknown as Record<string, unknown>)[exposeAs]
@@ -143,7 +166,16 @@ export function GuideMap({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  return <div ref={containerRef} className="guide-map" data-testid="guide-map" />
+  return (
+    <div className="guide-map-wrap">
+      <div ref={containerRef} className="guide-map" data-testid="guide-map" />
+      {loadFailed && (
+        <div className="guide-map-fallback" role="alert">
+          地圖載入失敗，請檢查網路連線後重新整理。
+        </div>
+      )}
+    </div>
+  )
 }
 
 /**
