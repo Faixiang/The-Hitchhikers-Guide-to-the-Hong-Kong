@@ -55,6 +55,7 @@ npm run dev        # 本地開發
 16. **地圖 filter 處理缺失屬性**時必須用 `coalesce` —— MapLibre 的 `['==', ['get', 'X'], '']` 在屬性不存在時不匹配。
 17. **大型依賴不得用 `manualChunks` 強制分塊**（會產生 modulepreload 而阻塞首屏）；改用動態 `import()`。
 18. **useEffect 的非同步載入須用模組層級 Promise 快取** —— React StrictMode 會 double-invoke，instance 級旗標會導致資料永不寫入。
+19. **中文名索引只涵蓋「會被顯示的」類別** —— 全部 POI 的缺口有 22,420 筆，但只顯示 important 類別時僅 1,250 筆。
 
 ## 5. 回答與文案語言
 
@@ -97,6 +98,7 @@ S6  響應式雙佈局                         ✅ 完成
 S7  設計系統 + 多語言                      ✅ 完成
 S8  十八區上色 + 村屋過濾                  ✅ 完成
 S9  境外淡化 + 網站負擔優化                ✅ 完成
+S10 官方中文名索引                         ✅ 完成
 S6  響應式雙佈局
 ```
 

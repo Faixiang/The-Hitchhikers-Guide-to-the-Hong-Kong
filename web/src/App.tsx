@@ -15,6 +15,7 @@ import { nextLabelMode, type LabelMode } from './features/map/labelGroups'
 import { labelModeSettingsChange } from './features/map/useMapDisplay'
 import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
+import { useOfficialNames } from './features/map/useOfficialNames'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
 import { SearchPanel } from './features/search/SearchPanel'
@@ -129,6 +130,8 @@ export function App() {
   useLabelVisibility(map, labelGroups, is3dView)
   const districts = useDistrictsLayer(map, settings.showDistricts)
   const outsideMask = useOutsideMask(map, settings.dimOutside)
+  // 官方中文名索引（S10）：補上底圖缺中文名的 POI
+  useOfficialNames(map)
 
   const {
     dataset,
