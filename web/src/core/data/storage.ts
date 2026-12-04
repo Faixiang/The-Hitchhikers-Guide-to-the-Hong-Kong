@@ -98,34 +98,127 @@ export function clearCheckIns(): void {
 // 用戶設置
 // ---------------------------------------------------------------------------
 
+/** 主題模式。 */
+export type ThemeMode = 'auto' | 'light' | 'dark'
+
+/** 支援的顯示語言。 */
+export type Lang = 'zh-Hant' | 'zh-Hans' | 'en' | 'ja'
+
 /** 用戶可調設置。預設值即產品策劃書 4.4 的參數。 */
 export interface GuideSettings {
   /** 定位精度門限（米）。超過此精度只允許手動打卡。 */
   accuracyThresholdM: number
   /** 僅手動打卡：關閉自動到達偵測。 */
   manualModeOnly: boolean
+
+  // --- 主題（設計規格 §5）---
+  /** 主題模式；auto 依時間在 dayStartHour / nightStartHour 之間切換。 */
+  themeMode: ThemeMode
+  /** 日間開始時間（小時，0–23）。 */
+  dayStartHour: number
+  /** 夜間開始時間（小時，0–23）。 */
+  nightStartHour: number
+
+  // --- 地圖顯示（設計規格 §7）---
+  /** 是否顯示 3D 建築拉伸。 */
+  show3dBuildings: boolean
+  /** 是否顯示餐飲標註。 */
+  showDiningLabels: boolean
+  /** 是否顯示購物標註。 */
+  showShoppingLabels: boolean
+
+  // --- 語言（設計規格 §6）---
+  /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
+  lang: Lang | null
 }
 
 export const DEFAULT_SETTINGS: GuideSettings = {
   accuracyThresholdM: 150,
   manualModeOnly: false,
+  themeMode: 'auto',
+  dayStartHour: 6,
+  nightStartHour: 18,
+  show3dBuildings: true,
+  showDiningLabels: false,
+  showShoppingLabels: false,
+  lang: null,
 }
 
 /** 精度門限的允許範圍（米）。 */
 export const ACCURACY_MIN_M = 20
 export const ACCURACY_MAX_M = 500
 
+/** 小時的允許範圍。 */
+export const HOUR_MIN = 0
+export const HOUR_MAX = 23
+
+const THEME_MODES: readonly ThemeMode[] = ['auto', 'light', 'dark']
+const LANGS: readonly Lang[] = ['zh-Hant', 'zh-Hans', 'en', 'ja']
+
+function isThemeMode(v: unknown): v is ThemeMode {
+  return typeof v === 'string' && (THEME_MODES as readonly string[]).includes(v)
+}
+
+function isLang(v: unknown): v is Lang {
+  return typeof v === 'string' && (LANGS as readonly string[]).includes(v)
+}
+
+function clampInt(v: unknown, min: number, max: number, fallback: number): number {
+  if (typeof v !== 'number' || !Number.isFinite(v)) return fallback
+  return Math.min(max, Math.max(min, Math.trunc(v)))
+}
+
+/**
+ * 把任意輸入正規化為合法設定。
+ *
+ * 單一真源：loadSettings 與 parseBackup 都走這裡，
+ * 避免兩處的夾限與 fallback 邏輯不一致。
+ */
+export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined): GuideSettings {
+  if (raw === null || raw === undefined) return { ...DEFAULT_SETTINGS }
+
+  return {
+    accuracyThresholdM: clampInt(
+      raw.accuracyThresholdM,
+      ACCURACY_MIN_M,
+      ACCURACY_MAX_M,
+      DEFAULT_SETTINGS.accuracyThresholdM,
+    ),
+    manualModeOnly: raw.manualModeOnly === true,
+    themeMode: isThemeMode(raw.themeMode) ? raw.themeMode : DEFAULT_SETTINGS.themeMode,
+    dayStartHour: clampInt(raw.dayStartHour, HOUR_MIN, HOUR_MAX, DEFAULT_SETTINGS.dayStartHour),
+    nightStartHour: clampInt(
+      raw.nightStartHour,
+      HOUR_MIN,
+      HOUR_MAX,
+      DEFAULT_SETTINGS.nightStartHour,
+    ),
+    show3dBuildings:
+      typeof raw.show3dBuildings === 'boolean'
+        ? raw.show3dBuildings
+        : DEFAULT_SETTINGS.show3dBuildings,
+    showDiningLabels:
+      typeof raw.showDiningLabels === 'boolean'
+        ? raw.showDiningLabels
+        : DEFAULT_SETTINGS.showDiningLabels,
+    showShoppingLabels:
+      typeof raw.showShoppingLabels === 'boolean'
+        ? raw.showShoppingLabels
+        : DEFAULT_SETTINGS.showShoppingLabels,
+    // lang 允許 null（自動偵測）；其他非法值一律回退 null
+    lang: isLang(raw.lang) ? raw.lang : null,
+  }
+}
+
+/**
+ * 讀取設置。
+ *
+ * 對缺欄位補預設值 —— 舊用戶的設定不會因為新增欄位而失效。
+ * 非法值一律回退預設，不拋錯。
+ */
 export function loadSettings(): GuideSettings {
   const raw = readJson<Partial<GuideSettings>>(STORAGE_KEYS.settings)
-  if (raw === null) return { ...DEFAULT_SETTINGS }
-  const accuracy =
-    typeof raw.accuracyThresholdM === 'number' && Number.isFinite(raw.accuracyThresholdM)
-      ? Math.min(ACCURACY_MAX_M, Math.max(ACCURACY_MIN_M, Math.trunc(raw.accuracyThresholdM)))
-      : DEFAULT_SETTINGS.accuracyThresholdM
-  return {
-    accuracyThresholdM: accuracy,
-    manualModeOnly: raw.manualModeOnly === true,
-  }
+  return normalizeSettings(raw)
 }
 
 export function saveSettings(settings: GuideSettings): boolean {
@@ -303,18 +396,7 @@ export function parseBackup(raw: string): BackupParseResult {
   }
 
   // 設置（缺省時用預設值，容忍舊版備份）
-  const rawSettings = (obj.settings ?? {}) as Record<string, unknown>
-  const settings: GuideSettings = {
-    accuracyThresholdM:
-      typeof rawSettings.accuracyThresholdM === 'number' &&
-      Number.isFinite(rawSettings.accuracyThresholdM)
-        ? Math.min(
-            ACCURACY_MAX_M,
-            Math.max(ACCURACY_MIN_M, Math.trunc(rawSettings.accuracyThresholdM)),
-          )
-        : DEFAULT_SETTINGS.accuracyThresholdM,
-    manualModeOnly: rawSettings.manualModeOnly === true,
-  }
+  const settings = normalizeSettings(obj.settings as Partial<GuideSettings> | undefined)
 
   // 自定義清單（選用）
   let customDataset: string | null = null

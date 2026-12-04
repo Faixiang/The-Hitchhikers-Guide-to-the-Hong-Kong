@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="香港萬遊指南">
+  <title>香港萬遊指南</title>
+  <!-- 深墨底 -->
+  <rect width="36" height="36" rx="8" fill="#14161A"/>
+  <!-- 光芒：點亮的概念 -->
+  <g stroke="#E8A33D" stroke-width="2" stroke-linecap="round" opacity="0.55">
+    <line x1="18" y1="6"  x2="18" y2="9"/>
+    <line x1="18" y1="27" x2="18" y2="30"/>
+    <line x1="6"  y1="18" x2="9"  y2="18"/>
+    <line x1="27" y1="18" x2="30" y2="18"/>
+  </g>
+  <!-- 被點亮的圓點 -->
+  <circle cx="18" cy="18" r="6" fill="#E8A33D"/>
+</svg>

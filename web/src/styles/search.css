@@ -12,15 +12,15 @@
   height: 44px;
   padding: 0 12px;
   border-radius: 12px;
-  background: rgb(250 247 242 / 96%);
-  box-shadow: 0 2px 12px rgb(20 22 26 / 18%);
+  background: var(--surface-panel);
+  box-shadow: 0 2px 12px var(--shadow);
   backdrop-filter: blur(8px);
 }
 
 .search-icon {
   flex-shrink: 0;
   font-size: 16px;
-  color: rgb(20 22 26 / 50%);
+  color: var(--ink-secondary);
 }
 
 .search-input {
@@ -29,14 +29,14 @@
   height: 100%;
   border: none;
   background: transparent;
-  color: #14161a;
+  color: var(--ink-primary);
   font-size: 15px;
   font-family: inherit;
   outline: none;
 }
 
 .search-input::placeholder {
-  color: rgb(20 22 26 / 45%);
+  color: var(--ink-secondary);
 }
 
 /* 隱藏瀏覽器內建的清除鈕（改用自訂的） */
@@ -51,13 +51,13 @@
   border: none;
   border-radius: 6px;
   background: transparent;
-  color: rgb(20 22 26 / 55%);
+  color: var(--ink-secondary);
   font-size: 12px;
   cursor: pointer;
 }
 
 .search-clear:hover {
-  background: rgb(20 22 26 / 8%);
+  background: var(--border-subtle);
 }
 
 /* --- 結果列表 --- */
@@ -73,8 +73,8 @@
   overflow-y: auto;
   list-style: none;
   border-radius: 12px;
-  background: rgb(250 247 242 / 98%);
-  box-shadow: 0 6px 24px rgb(20 22 26 / 22%);
+  background: var(--surface-panel);
+  box-shadow: 0 6px 24px var(--shadow);
   backdrop-filter: blur(8px);
 }
 
@@ -88,7 +88,7 @@
   border: none;
   border-radius: 8px;
   background: transparent;
-  color: #14161a;
+  color: var(--ink-primary);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -96,7 +96,7 @@
 
 .search-result.is-active,
 .search-result:hover {
-  background: rgb(232 163 61 / 16%);
+  background: color-mix(in srgb, var(--accent-lit) 16%, transparent);
 }
 
 .search-result-main {
@@ -116,7 +116,7 @@
 
 .search-result-en {
   font-size: 11px;
-  color: rgb(20 22 26 / 50%);
+  color: var(--ink-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -128,13 +128,13 @@
   align-items: center;
   gap: 8px;
   font-size: 11px;
-  color: rgb(20 22 26 / 60%);
+  color: var(--ink-tertiary);
 }
 
 .search-result-cat {
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgb(20 22 26 / 7%);
+  background: var(--border-subtle);
 }
 
 .search-result-dist {
@@ -146,7 +146,7 @@
 .search-empty {
   padding: 14px 10px;
   font-size: 13px;
-  color: rgb(20 22 26 / 55%);
+  color: var(--ink-secondary);
   text-align: center;
 }
 

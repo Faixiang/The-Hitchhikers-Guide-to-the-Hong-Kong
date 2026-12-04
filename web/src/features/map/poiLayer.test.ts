@@ -6,6 +6,7 @@ import {
   POI_UNLIT_SOURCE,
   categoryColor,
   litLayer,
+  poiLabelField,
   poiLabelLayer,
   poiLabelLayerUnlit,
   splitPois,
@@ -67,10 +68,15 @@ describe('toFeatureCollection', () => {
     expect(f.geometry.coordinates).toEqual([114.17, 22.3])
   })
 
-  it('carries id name category as properties', () => {
+  it('carries id name nameEn category as properties', () => {
     const f = toFeatureCollection([poi('a', PoiCategory.TEMPLE)])!.features[0]!
     expect(f.id).toBe('a')
-    expect(f.properties).toEqual({ id: 'a', name: '地點-a', category: 'temple' })
+    expect(f.properties).toEqual({
+      id: 'a',
+      name: '地點-a',
+      nameEn: '',
+      category: 'temple',
+    })
   })
 
   it('empty input yields empty features array', () => {
@@ -94,19 +100,21 @@ describe('categoryColor', () => {
 })
 
 describe('layer definitions', () => {
+  const lightColors = { unlitFill: '#FFFFFF', unlitStroke: PALETTE.unlitGrey, label: '#4A4A46', labelHalo: '#FFFFFF' }
+
   it('unlit layer is a hollow circle on the unlit source', () => {
-    const layer = unlitLayer()
+    const layer = unlitLayer(lightColors)
     expect(layer.id).toBe(POI_UNLIT_LAYER)
     expect(layer.type).toBe('circle')
     expect(layer.source).toBe(POI_UNLIT_SOURCE)
-    // 空心：白底 + 灰描邊
+    // 空心：底色與描邊不同
     const paint = layer.paint as Record<string, unknown>
     expect(paint['circle-color']).toBe('#FFFFFF')
     expect(paint['circle-stroke-color']).toBe(PALETTE.unlitGrey)
   })
 
   it('lit layer colours by category via match expression', () => {
-    const layer = litLayer()
+    const layer = litLayer(lightColors)
     expect(layer.id).toBe(POI_LIT_LAYER)
     expect(layer.source).toBe(POI_LIT_SOURCE)
     const color = (layer.paint as Record<string, unknown>)['circle-color'] as unknown[]
@@ -118,12 +126,41 @@ describe('layer definitions', () => {
   })
 
   it('label layers reference their own sources', () => {
-    expect(poiLabelLayer().source).toBe(POI_LIT_SOURCE)
-    expect(poiLabelLayerUnlit().source).toBe(POI_UNLIT_SOURCE)
+    expect(poiLabelLayer('zh-Hant', lightColors).source).toBe(POI_LIT_SOURCE)
+    expect(poiLabelLayerUnlit('zh-Hant', lightColors).source).toBe(POI_UNLIT_SOURCE)
   })
 
   it('labels only appear at higher zoom to avoid clutter', () => {
-    expect(poiLabelLayer().minzoom).toBeGreaterThanOrEqual(12)
-    expect(poiLabelLayerUnlit().minzoom).toBeGreaterThanOrEqual(12)
+    expect(poiLabelLayer('zh-Hant', lightColors).minzoom).toBeGreaterThanOrEqual(12)
+    expect(poiLabelLayerUnlit('zh-Hant', lightColors).minzoom).toBeGreaterThanOrEqual(12)
+  })
+
+  it('label field is single-language for all languages', () => {
+    // 設計變更：取消雙語，只顯示對應語言
+    for (const lang of ['zh-Hant', 'zh-Hans', 'ja', 'en'] as const) {
+      const field = poiLabelField(lang)
+      expect(field[0]).toBe('coalesce')
+      expect(JSON.stringify(field)).not.toContain('concat')
+    }
+  })
+
+  it('english label field prefers nameEn', () => {
+    expect(JSON.stringify(poiLabelField('en'))).toContain('nameEn')
+  })
+
+  it('chinese label field uses name', () => {
+    const s = JSON.stringify(poiLabelField('zh-Hant'))
+    expect(s).toContain('"name"')
+    expect(s).not.toContain('nameEn')
+  })
+
+  it('features carry both name and nameEn', () => {
+    const fc = toFeatureCollection([
+      { ...poi('a'), nameEn: 'Victoria Peak' },
+      { ...poi('b'), nameEn: null },
+    ])
+    expect(fc.features[0]!.properties.nameEn).toBe('Victoria Peak')
+    // 無英文名時填空字串（MapLibre 表達式需要字串）
+    expect(fc.features[1]!.properties.nameEn).toBe('')
   })
 })

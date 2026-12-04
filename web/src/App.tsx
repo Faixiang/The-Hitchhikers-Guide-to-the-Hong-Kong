@@ -3,6 +3,16 @@ import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import { GuideMap, ViewToggle } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
 import { useUserLocationLayer } from './features/map/userLayer'
+import {
+  use3dBuildings,
+  useIs3dView,
+  useLabelGroups,
+  useLabelVisibility,
+  useMapLanguage,
+  useMapTheme,
+} from './features/map/useMapDisplay'
+import { nextLabelMode, type LabelMode } from './features/map/labelGroups'
+import { labelModeSettingsChange } from './features/map/useMapDisplay'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { ProgressPanel } from './features/progress/ProgressPanel'
 import { SearchPanel } from './features/search/SearchPanel'
@@ -24,16 +34,15 @@ import {
   saveSettings,
   type GuideSettings,
 } from './core/data/storage'
+import { applyTheme, currentHour, resolveTheme, watchThemeChange } from './design/theme'
+import type { ThemeName } from './design/tokens'
+import { LANG_NAMES, detectLangFromNavigator, nextLang, resolvePoiName, t, type Lang } from './i18n'
 
 /** 桌面佈局的最小寬度（px）。低於此值視為行動／平板佈局。 */
 export const DESKTOP_MIN_WIDTH = 900
 
-/**
- * 判斷目前是否為桌面佈局。
- *
- * 用 matchMedia 而非 resize 事件，避免每次視窗變化都重繪。
- */
-export function useIsDesktop(): boolean {
+/** 判斷目前是否為桌面佈局。 */
+function useIsDesktop(): boolean {
   const [isDesktop, setIsDesktop] = useState(() =>
     typeof window !== 'undefined' ? window.innerWidth >= DESKTOP_MIN_WIDTH : true,
   )
@@ -52,24 +61,70 @@ export function useIsDesktop(): boolean {
   return isDesktop
 }
 
+/** 依設定解析目前應使用的主題。 */
+function resolveFromSettings(s: GuideSettings): ThemeName {
+  return resolveTheme({
+    mode: s.themeMode,
+    hour: currentHour(),
+    dayStartHour: s.dayStartHour,
+    nightStartHour: s.nightStartHour,
+  })
+}
+
 /**
- * 應用入口（S5）。
+ * 應用入口（S6 + 設計系統）。
  *
  * S1：地圖底座（矢量底圖 + 3D 建築 + 地形）
  * S2：POI 圖層 + 探索度面板 + 打卡互動
  * S3：地點檢索
  * S4：GPS 自動打卡
  * S5：設定與資料管理（匯出/匯入備份）
- * S6：響應式雙佈局（桌面展開面板、行動收合）
+ * S6：響應式雙佈局
+ * 設計：雙主題 + 時間自動切換、四語言、標註分級
  */
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const [selected, setSelected] = useState<PoiPoint | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
+  const [labelMode, setLabelMode] = useState<LabelMode>('minimal')
+
   const isDesktop = useIsDesktop()
   // 桌面預設展開探索度面板；行動預設收合（避免蓋掉地圖）
   const [panelOpen, setPanelOpen] = useState(isDesktop)
-  const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
+
+  // --- 主題（設計規格 §5）---
+  const [theme, setTheme] = useState<ThemeName>(() => resolveFromSettings(loadSettings()))
+
+  // 套用主題到 document（CSS 變數 + data-theme）
+  useEffect(() => {
+    applyTheme(theme)
+  }, [theme])
+
+  // auto 模式：每分鐘檢查是否跨越切換點
+  useEffect(() => {
+    if (settings.themeMode !== 'auto') return
+    return watchThemeChange(
+      () => ({
+        mode: settings.themeMode,
+        hour: currentHour(),
+        dayStartHour: settings.dayStartHour,
+        nightStartHour: settings.nightStartHour,
+      }),
+      setTheme,
+    )
+  }, [settings.themeMode, settings.dayStartHour, settings.nightStartHour])
+
+  // --- 語言（設計規格 §6）---
+  const lang: Lang = settings.lang ?? detectLangFromNavigator()
+
+  // --- 地圖顯示控制 ---
+  useMapTheme(map, theme)
+  useMapLanguage(map, lang)
+  const is3dView = useIs3dView(map)
+  use3dBuildings(map, settings.show3dBuildings)
+  const labelGroups = useLabelGroups(labelMode, settings.showDiningLabels, settings.showShoppingLabels)
+  useLabelVisibility(map, labelGroups, is3dView)
 
   const {
     dataset,
@@ -177,15 +232,15 @@ export function App() {
   const handleSettingsChange = useCallback((next: GuideSettings) => {
     setSettings(next)
     saveSettings(next)
+    // 主題模式或時間變更時立即重新解析
+    setTheme(resolveFromSettings(next))
   }, [])
 
-  /** 匯出完整備份（瀏覽器直接下載，不經伺服器）。 */
   const handleExportBackup = useCallback(() => {
     const json = exportBackup(checkIns, settings, loadCustomDatasetRaw())
     downloadJson(json, backupFileName())
   }, [checkIns, settings])
 
-  /** 匯入備份：打卡記錄合併、設置與清單覆蓋。 */
   const handleImportBackup = useCallback(
     (raw: string): { ok: boolean; message: string } => {
       const parsed = parseBackup(raw)
@@ -194,22 +249,21 @@ export function App() {
       }
       const { backup } = parsed
 
-      // 打卡記錄：合併（不覆蓋）
       const merged = mergeCheckIns(checkIns, backup.checkIns)
       saveCheckIns(merged)
       replaceCheckIns(merged)
 
-      // 設置：覆蓋
       setSettings(backup.settings)
       saveSettings(backup.settings)
+      setTheme(resolveFromSettings(backup.settings))
 
       const added = merged.length - checkIns.length
-      const parts = [`已匯入 ${backup.checkIns.length} 筆打卡記錄`]
-      if (added > 0) parts.push(`新增 ${added} 個地點`)
-      if (backup.customDataset) parts.push('已套用自訂地點清單')
+      const parts = [t('settings.imported', lang, { count: backup.checkIns.length })]
+      if (added > 0) parts.push(t('settings.importedAdded', lang, { count: added }))
+      if (backup.customDataset) parts.push(t('settings.importedDataset', lang))
       return { ok: true, message: parts.join('，') }
     },
-    [checkIns, replaceCheckIns],
+    [checkIns, replaceCheckIns, lang],
   )
 
   const handleClearCheckIns = useCallback(() => {
@@ -221,27 +275,72 @@ export function App() {
     reloadDataset()
   }, [reloadDataset])
 
+  // --- 快速開關 ---
+  // 快速開關是「快捷預設值」：切換時寫入設定頁的餐飲/購物開關。
+  const handleCycleLabelMode = useCallback(() => {
+    const next = nextLabelMode(labelMode)
+    setLabelMode(next)
+    const change = labelModeSettingsChange(next)
+    if (change) {
+      handleSettingsChange({ ...settings, ...change })
+    }
+  }, [labelMode, settings, handleSettingsChange])
+
+  const handleCycleLang = useCallback(() => {
+    handleSettingsChange({ ...settings, lang: nextLang(lang) })
+  }, [settings, lang, handleSettingsChange])
+
   // 佈局切換時同步面板狀態：桌面展開、行動收合
   useEffect(() => {
     setPanelOpen(isDesktop)
   }, [isDesktop])
 
+  const labelModeTitle =
+    labelMode === 'minimal'
+      ? t('map.layersMinimal', lang)
+      : labelMode === 'all'
+        ? t('map.layersAll', lang)
+        : t('map.layersNone', lang)
+
   return (
     <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
-      <GuideMap onReady={setMap} exposeAs="__wanyouMap" />
+      <GuideMap
+        onReady={setMap}
+        exposeAs="__wanyouMap"
+        theme={theme}
+        lang={lang}
+      />
 
       {datasetError && (
         <div className="map-overlay toast toast-error" role="alert">
-          {datasetError}
+          {t('common.datasetLoadFailed', lang)}
         </div>
       )}
 
       <div className="map-overlay search-panel-wrap">
-        <SearchPanel dataset={dataset} map={map} onSelect={setSelected} />
+        <SearchPanel dataset={dataset} map={map} onSelect={setSelected} lang={lang} />
       </div>
 
       <div className="map-overlay view-toggle-wrap">
-        <ViewToggle map={map} />
+        <ViewToggle map={map} lang={lang} />
+        <button
+          type="button"
+          className="view-toggle view-toggle-text"
+          onClick={handleCycleLabelMode}
+          title={labelModeTitle}
+          aria-label={labelModeTitle}
+        >
+          {t('map.layers', lang)}
+        </button>
+        <button
+          type="button"
+          className="view-toggle view-toggle-text"
+          onClick={handleCycleLang}
+          title={`${t('map.language', lang)}: ${LANG_NAMES[lang]}`}
+          aria-label={`${t('map.language', lang)}: ${LANG_NAMES[lang]}`}
+        >
+          {lang === 'zh-Hant' ? '繁' : lang === 'zh-Hans' ? '简' : lang === 'en' ? 'EN' : '日'}
+        </button>
       </div>
 
       <div className="map-overlay panel-toggle-wrap">
@@ -250,9 +349,15 @@ export function App() {
           className={panelOpen ? 'panel-toggle' : 'panel-toggle panel-toggle-prominent'}
           onClick={() => setPanelOpen((v) => !v)}
           aria-expanded={panelOpen}
-          title={panelOpen ? '隱藏探索度面板' : `探索度 ${globalProgress.percentLabel}（點擊展開）`}
+          title={
+            panelOpen
+              ? t('progress.hideHint', lang)
+              : t('progress.expandHint', lang, { percent: globalProgress.percentLabel })
+          }
         >
-          {panelOpen ? '隱藏探索度' : `探索度 ${globalProgress.percentLabel}`}
+          {panelOpen
+            ? t('progress.hide', lang)
+            : t('progress.show', lang, { percent: globalProgress.percentLabel })}
         </button>
         <button
           type="button"
@@ -260,7 +365,7 @@ export function App() {
           onClick={() => setSettingsOpen((v) => !v)}
           aria-expanded={settingsOpen}
         >
-          設定
+          {t('settings.open', lang)}
         </button>
       </div>
 
@@ -270,9 +375,9 @@ export function App() {
           className={tracking ? 'location-toggle is-on' : 'location-toggle'}
           onClick={handleToggleTracking}
           aria-pressed={tracking}
-          title="開啟後，系統會在你到達地點時提示打卡。定位只在你開啟時運作。"
+          title={t('location.hint', lang)}
         >
-          {tracking ? '定位中' : '開啟定位'}
+          {tracking ? t('location.tracking', lang) : t('location.enable', lang)}
         </button>
         {location.error && (
           <p className="location-hint" role="status">
@@ -287,6 +392,7 @@ export function App() {
             global={globalProgress}
             regions={regionProgress}
             onClose={() => setPanelOpen(false)}
+            lang={lang}
           />
         </div>
       )}
@@ -305,6 +411,7 @@ export function App() {
             onClearCheckIns={handleClearCheckIns}
             onResetDataset={handleResetDataset}
             onClose={() => setSettingsOpen(false)}
+            lang={lang}
           />
         </div>
       )}
@@ -315,6 +422,7 @@ export function App() {
             candidate={candidate}
             onConfirm={handleConfirmCandidate}
             onDismiss={dismiss}
+            lang={lang}
           />
         </div>
       ) : (
@@ -323,14 +431,18 @@ export function App() {
             <article className="poi-card">
               <header className="poi-card-head">
                 <div>
-                  <h3 className="poi-card-name">{selected.name}</h3>
-                  {selected.nameEn && <p className="poi-card-en">{selected.nameEn}</p>}
+                  <h3 className="poi-card-name">
+                    {resolvePoiName(selected, lang).primary}
+                  </h3>
+                  {selected.nameEn && lang !== 'en' && (
+                    <p className="poi-card-en">{selected.nameEn}</p>
+                  )}
                 </div>
                 <button
                   type="button"
                   className="panel-close"
                   onClick={() => setSelected(null)}
-                  aria-label="關閉"
+                  aria-label={t('common.close', lang)}
                 >
                   ✕
                 </button>
@@ -341,7 +453,7 @@ export function App() {
                 className={selectedChecked ? 'poi-action poi-action-undo' : 'poi-action'}
                 onClick={handleToggleCheckIn}
               >
-                {selectedChecked ? '取消打卡' : '打卡'}
+                {selectedChecked ? t('checkin.undo', lang) : t('checkin.title', lang)}
               </button>
             </article>
           </div>
@@ -350,7 +462,7 @@ export function App() {
 
       {showFirstCheckInTip && (
         <div className="map-overlay toast toast-gold" role="status">
-          你的香港開始了
+          {t('checkin.firstTip', lang)}
         </div>
       )}
     </main>

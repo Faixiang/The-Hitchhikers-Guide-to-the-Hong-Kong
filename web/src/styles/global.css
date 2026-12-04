@@ -1,12 +1,51 @@
-/* 應用全域樣式 */
+/*
+ * 應用全域樣式。
+ *
+ * 色彩一律使用 design token（CSS 變數，由 design/tokens.ts 生成、
+ * design/theme.ts 套用）。此檔不得出現硬編碼色值。
+ */
 
 :root {
-  --paper-ink: #faf7f2;
-  --deep-ink: #14161a;
-  --lit-gold: #e8a33d;
-  --user-green: #2f6f62;
+  /* 預設為明亮主題；main.tsx 會在掛載前同步套用實際主題 */
+  --surface-map: #f2efe8;
+  --surface-panel: rgba(252, 250, 246, 0.94);
+  --surface-raised: #ffffff;
+  --ink-primary: #14161a;
+  --ink-secondary: #5c5c56;
+  --ink-tertiary: #8a8a84;
+  --accent-lit: #e8a33d;
+  --accent-user: #2f6f62;
+  --border-subtle: rgba(20, 22, 26, 0.1);
+  --danger: #9a2a20;
+  --shadow: rgba(20, 22, 26, 0.18);
 
-  color-scheme: light dark;
+  /* 間距（4px 基數）*/
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+
+  /* 圓角 */
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-chip: 4px;
+
+  /* 字體層級 */
+  --text-display: 32px;
+  --text-title: 22px;
+  --text-heading: 16px;
+  --text-section: 13px;
+  --text-body: 15px;
+  --text-label: 13px;
+  --text-caption: 12px;
+  --text-micro: 11px;
+
+  /* 觸控目標 */
+  --touch-min: 44px;
+
   font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans TC', 'PingFang TC',
     'Microsoft JhengHei', sans-serif;
 }
@@ -25,11 +64,27 @@ body,
 
 body {
   overflow: hidden;
-  background: var(--paper-ink);
+  background: var(--surface-map);
+  color: var(--ink-primary);
+  /* 讓瀏覽器原生控件跟隨主題 */
+  color-scheme: light;
+}
+
+html[data-theme='dark'] body {
+  color-scheme: dark;
 }
 
 .app-shell {
   position: relative;
   width: 100%;
   height: 100%;
+}
+
+/* 數字等寬，避免進度變動時抖動 */
+.explore-ring-percent,
+.explore-ring-count,
+.region-row-value,
+.search-result-dist,
+.settings-stats dd {
+  font-variant-numeric: tabular-nums;
 }

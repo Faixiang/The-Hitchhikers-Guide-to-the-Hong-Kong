@@ -130,19 +130,84 @@ describe('storage / settings', () => {
     expect(DEFAULT_SETTINGS.accuracyThresholdM).toBe(150)
   })
 
+  it('new display fields default correctly', () => {
+    const s = loadSettings()
+    expect(s.themeMode).toBe('auto')
+    expect(s.dayStartHour).toBe(6)
+    expect(s.nightStartHour).toBe(18)
+    expect(s.show3dBuildings).toBe(true)
+    expect(s.showDiningLabels).toBe(false)
+    expect(s.showShoppingLabels).toBe(false)
+    expect(s.lang).toBeNull()
+  })
+
   it('round trips saved settings', () => {
-    saveSettings({ accuracyThresholdM: 80, manualModeOnly: true })
+    saveSettings({ ...DEFAULT_SETTINGS, accuracyThresholdM: 80, manualModeOnly: true })
     const s = loadSettings()
     expect(s.accuracyThresholdM).toBe(80)
     expect(s.manualModeOnly).toBe(true)
   })
 
+  it('round trips new display fields', () => {
+    saveSettings({
+      ...DEFAULT_SETTINGS,
+      themeMode: 'dark',
+      dayStartHour: 7,
+      nightStartHour: 19,
+      show3dBuildings: false,
+      showDiningLabels: true,
+      showShoppingLabels: true,
+      lang: 'ja',
+    })
+    const s = loadSettings()
+    expect(s.themeMode).toBe('dark')
+    expect(s.dayStartHour).toBe(7)
+    expect(s.nightStartHour).toBe(19)
+    expect(s.show3dBuildings).toBe(false)
+    expect(s.showDiningLabels).toBe(true)
+    expect(s.showShoppingLabels).toBe(true)
+    expect(s.lang).toBe('ja')
+  })
+
   it('clamps out of range accuracy', () => {
-    saveSettings({ accuracyThresholdM: 9999, manualModeOnly: false })
+    saveSettings({ ...DEFAULT_SETTINGS, accuracyThresholdM: 9999 })
     expect(loadSettings().accuracyThresholdM).toBe(ACCURACY_MAX_M)
 
-    saveSettings({ accuracyThresholdM: 1, manualModeOnly: false })
+    saveSettings({ ...DEFAULT_SETTINGS, accuracyThresholdM: 1 })
     expect(loadSettings().accuracyThresholdM).toBe(ACCURACY_MIN_M)
+  })
+
+  it('clamps out of range hours', () => {
+    saveSettings({ ...DEFAULT_SETTINGS, dayStartHour: -5, nightStartHour: 99 })
+    const s = loadSettings()
+    expect(s.dayStartHour).toBe(0)
+    expect(s.nightStartHour).toBe(23)
+  })
+
+  it('falls back for invalid theme mode and language', () => {
+    localStorage.setItem(
+      'wanyou.settings.v1',
+      JSON.stringify({ themeMode: 'sepia', lang: 'ko' }),
+    )
+    const s = loadSettings()
+    expect(s.themeMode).toBe('auto')
+    expect(s.lang).toBeNull()
+  })
+
+  it('legacy settings without new fields upgrade seamlessly', () => {
+    // 舊用戶的設定只有兩個欄位
+    localStorage.setItem(
+      'wanyou.settings.v1',
+      JSON.stringify({ accuracyThresholdM: 100, manualModeOnly: true }),
+    )
+    const s = loadSettings()
+    expect(s.accuracyThresholdM).toBe(100)
+    expect(s.manualModeOnly).toBe(true)
+    // 新欄位全部拿到預設值
+    expect(s.themeMode).toBe('auto')
+    expect(s.dayStartHour).toBe(6)
+    expect(s.show3dBuildings).toBe(true)
+    expect(s.lang).toBeNull()
   })
 
   it('ignores non numeric accuracy', () => {
@@ -249,7 +314,7 @@ describe('storage / full backup', () => {
   it('export includes all three data kinds', () => {
     const json = exportBackup(
       [sample],
-      { accuracyThresholdM: 80, manualModeOnly: true },
+      { ...DEFAULT_SETTINGS, accuracyThresholdM: 80, manualModeOnly: true },
       customDatasetRaw,
       555,
     )

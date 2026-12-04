@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { searchPois, type SearchResult } from './searchPois'
+import { t, type Lang } from '../../i18n'
 import { categoryLabel, type PoiDataset } from '../../core/model/Model'
 
 /**
@@ -21,12 +22,20 @@ export interface SearchPanelProps {
   onSelect: (poi: SearchResult['poi']) => void
   /** 使用者位置（選用），用於距離排序。 */
   userLocation?: { lat: number; lng: number } | null
+  /** 顯示語言。 */
+  lang?: Lang
 }
 
 /** 飛行定位時的縮放級別。 */
 const FLY_ZOOM = 16
 
-export function SearchPanel({ dataset, map, onSelect, userLocation = null }: SearchPanelProps) {
+export function SearchPanel({
+  dataset,
+  map,
+  onSelect,
+  userLocation = null,
+  lang = 'zh-Hant',
+}: SearchPanelProps) {
   const [query, setQuery] = useState('')
   const [activeIndex, setActiveIndex] = useState(-1)
   const [open, setOpen] = useState(false)
@@ -77,7 +86,7 @@ export function SearchPanel({ dataset, map, onSelect, userLocation = null }: Sea
   )
 
   return (
-    <section className="search-panel" aria-label="地點檢索">
+    <section className="search-panel" aria-label={t('search.panelLabel', lang)}>
       <div className="search-input-wrap">
         <span className="search-icon" aria-hidden="true">
           ⌕
@@ -87,8 +96,8 @@ export function SearchPanel({ dataset, map, onSelect, userLocation = null }: Sea
           type="search"
           className="search-input"
           value={query}
-          placeholder="搜尋地點、分類或區域"
-          aria-label="搜尋地點"
+          placeholder={t('search.placeholder', lang)}
+          aria-label={t('search.label', lang)}
           aria-expanded={open}
           aria-controls="search-results"
           autoComplete="off"
@@ -109,7 +118,7 @@ export function SearchPanel({ dataset, map, onSelect, userLocation = null }: Sea
               setActiveIndex(-1)
               inputRef.current?.focus()
             }}
-            aria-label="清除搜尋"
+            aria-label={t('search.clear', lang)}
           >
             ✕
           </button>
@@ -120,7 +129,7 @@ export function SearchPanel({ dataset, map, onSelect, userLocation = null }: Sea
         <ul className="search-results" id="search-results" role="listbox">
           {results.length === 0 && (
             <li className="search-empty" role="option" aria-selected={false}>
-              找不到「{query}」
+              {t('search.noResult', lang, { query })}
             </li>
           )}
           {results.map((r, i) => (

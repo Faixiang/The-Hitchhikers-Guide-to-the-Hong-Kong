@@ -12,20 +12,20 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: #faf7f2;
+  background: var(--surface-map);
   pointer-events: none;
 }
 
 /* MapLibre 控件與地圖底色的協調 */
 .maplibregl-ctrl-group {
   border-radius: 8px;
-  box-shadow: 0 1px 4px rgb(20 22 26 / 18%);
+  box-shadow: 0 1px 4px var(--shadow);
 }
 
 .maplibregl-ctrl-attrib {
   font-size: 11px;
-  color: #5c5c56;
-  background: rgb(250 247 242 / 88%);
+  color: var(--ink-secondary);
+  background: var(--surface-panel);
 }
 
 /* 地圖之上的圖層容器（探索度面板、檢索框等） */
@@ -60,21 +60,21 @@
   min-width: 44px;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid rgb(20 22 26 / 12%);
+  border: 1px solid var(--border-subtle);
   border-radius: 10px;
-  background: rgb(250 247 242 / 92%);
-  color: #14161a;
+  background: var(--surface-panel);
+  color: var(--ink-primary);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgb(20 22 26 / 18%);
+  box-shadow: 0 2px 8px var(--shadow);
   backdrop-filter: blur(6px);
   transition: background 0.15s ease, transform 0.15s ease;
 }
 
 .view-toggle:hover {
-  background: #fff;
+  background: var(--surface-raised);
   transform: translateY(-1px);
 }
 
@@ -83,9 +83,9 @@
 }
 
 .view-toggle[aria-pressed='true'] {
-  background: #e8a33d;
-  border-color: #e8a33d;
-  color: #14161a;
+  background: var(--accent-lit);
+  border-color: var(--accent-lit);
+  color: var(--ink-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

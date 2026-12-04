@@ -2,18 +2,22 @@ import { useCallback, useRef, useState } from 'react'
 import {
   ACCURACY_MAX_M,
   ACCURACY_MIN_M,
-  DEFAULT_SETTINGS,
+  HOUR_MAX,
+  HOUR_MIN,
   type GuideSettings,
+  type ThemeMode,
 } from '../../core/data/storage'
+import { LANGS, LANG_NAMES, t, type Lang } from '../../i18n'
 
 /**
- * 設定與資料管理面板（S5）。
+ * 設定與資料管理面板（S5 + 設計規格 §5/§6/§7）。
  *
  * 純遊客模式下的關鍵職責：
  * 1. **明示資料只存本機**的風險（無雲端同步）
  * 2. 提供匯出/匯入作為唯一備份手段
  * 3. 清空打卡記錄需二次確認
- * 4. 署名常駐顯示（OSM ODbL + 政府資料條款要求）
+ * 4. 主題、語言、地圖顯示控制
+ * 5. 署名常駐顯示（OSM ODbL + 政府資料條款要求）
  */
 
 export interface SettingsPanelProps {
@@ -38,7 +42,15 @@ export interface SettingsPanelProps {
   onResetDataset: () => void
   /** 關閉面板。 */
   onClose: () => void
+  /** 顯示語言。 */
+  lang?: Lang
 }
+
+/** 主題模式的選項順序。 */
+const THEME_MODES: readonly ThemeMode[] = ['auto', 'light', 'dark']
+
+/** 小時選項（0–23）。 */
+const HOURS: readonly number[] = Array.from({ length: 24 }, (_, i) => i)
 
 export function SettingsPanel({
   settings,
@@ -52,6 +64,7 @@ export function SettingsPanel({
   onClearCheckIns,
   onResetDataset,
   onClose,
+  lang = 'zh-Hant',
 }: SettingsPanelProps) {
   const [accuracyText, setAccuracyText] = useState(String(settings.accuracyThresholdM))
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
@@ -61,7 +74,7 @@ export function SettingsPanel({
   const handleAccuracySave = useCallback(() => {
     const n = Number.parseInt(accuracyText, 10)
     if (!Number.isFinite(n)) {
-      setMessage({ ok: false, text: '請輸入數字' })
+      setMessage({ ok: false, text: t('settings.notANumber', lang) })
       return
     }
     const clamped = Math.min(ACCURACY_MAX_M, Math.max(ACCURACY_MIN_M, n))
@@ -69,9 +82,16 @@ export function SettingsPanel({
     onSettingsChange({ ...settings, accuracyThresholdM: clamped })
     setMessage({
       ok: true,
-      text: clamped !== n ? `已調整為 ${clamped} 公尺（允許範圍 ${ACCURACY_MIN_M}–${ACCURACY_MAX_M}）` : `已儲存：${clamped} 公尺`,
+      text:
+        clamped !== n
+          ? t('settings.accuracyClamped', lang, {
+              value: clamped,
+              min: ACCURACY_MIN_M,
+              max: ACCURACY_MAX_M,
+            })
+          : t('settings.accuracySaved', lang, { value: clamped }),
     })
-  }, [accuracyText, settings, onSettingsChange])
+  }, [accuracyText, settings, onSettingsChange, lang])
 
   const handleFileChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -85,17 +105,27 @@ export function SettingsPanel({
         const result = onImportBackup(raw)
         setMessage({ ok: result.ok, text: result.message })
       } catch {
-        setMessage({ ok: false, text: '無法讀取檔案' })
+        setMessage({ ok: false, text: t('settings.cannotReadFile', lang) })
       }
     },
-    [onImportBackup],
+    [onImportBackup, lang],
   )
 
+  const handleExport = useCallback(() => {
+    onExportBackup()
+    setMessage({ ok: true, text: t('settings.export', lang) })
+  }, [onExportBackup, lang])
+
   return (
-    <section className="settings-panel" aria-label="設定">
+    <section className="settings-panel" aria-label={t('settings.title', lang)}>
       <header className="settings-head">
-        <h2>設定</h2>
-        <button type="button" className="panel-close" onClick={onClose} aria-label="關閉">
+        <h2>{t('settings.title', lang)}</h2>
+        <button
+          type="button"
+          className="panel-close"
+          onClick={onClose}
+          aria-label={t('settings.close', lang)}
+        >
           ✕
         </button>
       </header>
@@ -103,41 +133,168 @@ export function SettingsPanel({
       <div className="settings-body">
         {/* 資料儲存說明 —— 純遊客模式最重要的提示 */}
         <section className="settings-section">
-          <h3>資料儲存</h3>
+          <h3>{t('settings.storage', lang)}</h3>
           <p className="settings-note settings-note-warn">
-            資料只儲存在此裝置的瀏覽器中，不會上傳到任何伺服器。
-            <br />
-            清除瀏覽器資料、更換裝置或使用無痕模式，都會遺失打卡記錄。
-            <br />
-            建議定期匯出備份。
+            {t('settings.storageWarn', lang).split('\n').map((line, i) => (
+              <span key={i}>
+                {i > 0 && <br />}
+                {line}
+              </span>
+            ))}
           </p>
           <dl className="settings-stats">
             <div>
-              <dt>打卡記錄</dt>
-              <dd>{checkInCount} 筆</dd>
+              <dt>{t('settings.checkInCount', lang)}</dt>
+              <dd>{t('settings.checkInCountUnit', lang, { count: checkInCount })}</dd>
             </div>
             <div>
-              <dt>地點清單</dt>
+              <dt>{t('settings.dataset', lang)}</dt>
               <dd>
-                v{datasetVersion} · {poiCount} 個
-                {usingCustomDataset && <span className="settings-badge">自訂</span>}
+                v{datasetVersion} · {poiCount}
+                {usingCustomDataset && (
+                  <span className="settings-badge">{t('settings.custom', lang)}</span>
+                )}
               </dd>
             </div>
           </dl>
         </section>
 
+        {/* 主題（設計規格 §5）*/}
         <section className="settings-section">
-          <h3>備份</h3>
+          <h3>{t('settings.theme', lang)}</h3>
+          <div className="settings-segmented" role="radiogroup" aria-label={t('settings.theme', lang)}>
+            {THEME_MODES.map((mode) => (
+              <button
+                key={mode}
+                type="button"
+                role="radio"
+                aria-checked={settings.themeMode === mode}
+                className={
+                  settings.themeMode === mode
+                    ? 'settings-seg is-active'
+                    : 'settings-seg'
+                }
+                onClick={() => onSettingsChange({ ...settings, themeMode: mode })}
+              >
+                {mode === 'auto'
+                  ? t('settings.themeAuto', lang)
+                  : mode === 'light'
+                    ? t('settings.themeLight', lang)
+                    : t('settings.themeDark', lang)}
+              </button>
+            ))}
+          </div>
+
+          {settings.themeMode === 'auto' && (
+            <div className="settings-hours">
+              <label className="settings-hour">
+                <span>{t('settings.dayStart', lang)}</span>
+                <select
+                  value={settings.dayStartHour}
+                  onChange={(e) =>
+                    onSettingsChange({ ...settings, dayStartHour: Number(e.target.value) })
+                  }
+                >
+                  {HOURS.map((h) => (
+                    <option key={h} value={h}>
+                      {t('settings.hourUnit', lang, { hour: String(h).padStart(2, '0') })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="settings-hour">
+                <span>{t('settings.nightStart', lang)}</span>
+                <select
+                  value={settings.nightStartHour}
+                  onChange={(e) =>
+                    onSettingsChange({ ...settings, nightStartHour: Number(e.target.value) })
+                  }
+                >
+                  {HOURS.map((h) => (
+                    <option key={h} value={h}>
+                      {t('settings.hourUnit', lang, { hour: String(h).padStart(2, '0') })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
+        </section>
+
+        {/* 語言（設計規格 §6）*/}
+        <section className="settings-section">
+          <h3>{t('settings.language', lang)}</h3>
+          <div className="settings-segmented" role="radiogroup" aria-label={t('settings.language', lang)}>
+            {LANGS.map((code) => (
+              <button
+                key={code}
+                type="button"
+                role="radio"
+                aria-checked={lang === code}
+                className={lang === code ? 'settings-seg is-active' : 'settings-seg'}
+                onClick={() => onSettingsChange({ ...settings, lang: code })}
+              >
+                {LANG_NAMES[code]}
+              </button>
+            ))}
+          </div>
+          <p className="settings-hint">{t('settings.language', lang)}：{LANG_NAMES[lang]}</p>
+        </section>
+
+        {/* 地圖顯示（設計規格 §7）*/}
+        <section className="settings-section">
+          <h3>{t('settings.mapDisplay', lang)}</h3>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.show3d', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.show3dBuildings}
+              onChange={(e) =>
+                onSettingsChange({ ...settings, show3dBuildings: e.target.checked })
+              }
+            />
+          </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.showDining', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showDiningLabels}
+              onChange={(e) =>
+                onSettingsChange({ ...settings, showDiningLabels: e.target.checked })
+              }
+            />
+          </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.showShopping', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showShoppingLabels}
+              onChange={(e) =>
+                onSettingsChange({ ...settings, showShoppingLabels: e.target.checked })
+              }
+            />
+          </label>
+        </section>
+
+        {/* 備份 */}
+        <section className="settings-section">
+          <h3>{t('settings.backup', lang)}</h3>
           <div className="settings-actions">
-            <button type="button" className="settings-btn" onClick={onExportBackup}>
-              匯出備份
+            <button type="button" className="settings-btn" onClick={handleExport}>
+              {t('settings.export', lang)}
             </button>
             <button
               type="button"
               className="settings-btn"
               onClick={() => fileInputRef.current?.click()}
             >
-              匯入備份
+              {t('settings.import', lang)}
             </button>
             <input
               ref={fileInputRef}
@@ -145,23 +302,26 @@ export function SettingsPanel({
               accept="application/json,.json"
               className="settings-file-input"
               onChange={handleFileChange}
-              aria-label="選擇備份檔"
+              aria-label={t('settings.chooseFile', lang)}
             />
           </div>
-          <p className="settings-hint">
-            匯入會與現有記錄合併，不會覆蓋；同一地點保留較早的首次打卡時間。
-          </p>
+          <p className="settings-hint">{t('settings.importHint', lang)}</p>
           {usingCustomDataset && (
-            <button type="button" className="settings-btn settings-btn-ghost" onClick={onResetDataset}>
-              還原為內建地點清單
+            <button
+              type="button"
+              className="settings-btn settings-btn-ghost"
+              onClick={onResetDataset}
+            >
+              {t('settings.resetDataset', lang)}
             </button>
           )}
         </section>
 
+        {/* 打卡 */}
         <section className="settings-section">
-          <h3>打卡</h3>
+          <h3>{t('settings.checkin', lang)}</h3>
           <label className="settings-field">
-            <span>定位精度門限（公尺）</span>
+            <span>{t('settings.accuracy', lang)}</span>
             <div className="settings-field-row">
               <input
                 type="text"
@@ -169,34 +329,33 @@ export function SettingsPanel({
                 className="settings-input"
                 value={accuracyText}
                 onChange={(e) => setAccuracyText(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
-                aria-label="定位精度門限"
+                aria-label={t('settings.accuracy', lang)}
               />
               <button type="button" className="settings-btn" onClick={handleAccuracySave}>
-                儲存
+                {t('settings.save', lang)}
               </button>
             </div>
             <span className="settings-hint">
-              超過此精度只允許手動打卡。建議 150（允許範圍 {ACCURACY_MIN_M}–{ACCURACY_MAX_M}）。
+              {t('settings.accuracyHint', lang, { min: ACCURACY_MIN_M, max: ACCURACY_MAX_M })}
             </span>
           </label>
 
           <label className="settings-switch">
             <span>
-              <span className="settings-switch-label">僅手動打卡</span>
-              <span className="settings-hint">關閉自動到達偵測</span>
+              <span className="settings-switch-label">{t('settings.manualOnly', lang)}</span>
+              <span className="settings-hint">{t('settings.manualOnlyHint', lang)}</span>
             </span>
             <input
               type="checkbox"
               checked={settings.manualModeOnly}
-              onChange={(e) =>
-                onSettingsChange({ ...settings, manualModeOnly: e.target.checked })
-              }
+              onChange={(e) => onSettingsChange({ ...settings, manualModeOnly: e.target.checked })}
             />
           </label>
         </section>
 
+        {/* 清除資料 */}
         <section className="settings-section">
-          <h3>清除資料</h3>
+          <h3>{t('settings.clear', lang)}</h3>
           {!confirmClear ? (
             <button
               type="button"
@@ -204,12 +363,12 @@ export function SettingsPanel({
               onClick={() => setConfirmClear(true)}
               disabled={checkInCount === 0}
             >
-              清空打卡記錄
+              {t('settings.clearCheckIns', lang)}
             </button>
           ) : (
             <div className="settings-confirm">
               <p className="settings-note settings-note-warn">
-                確定要清空全部 {checkInCount} 筆打卡記錄？此操作無法復原。
+                {t('settings.clearConfirm', lang, { count: checkInCount })}
               </p>
               <div className="settings-actions">
                 <button
@@ -217,7 +376,7 @@ export function SettingsPanel({
                   className="settings-btn"
                   onClick={() => setConfirmClear(false)}
                 >
-                  取消
+                  {t('settings.clearCancel', lang)}
                 </button>
                 <button
                   type="button"
@@ -225,10 +384,10 @@ export function SettingsPanel({
                   onClick={() => {
                     onClearCheckIns()
                     setConfirmClear(false)
-                    setMessage({ ok: true, text: '已清空打卡記錄' })
+                    setMessage({ ok: true, text: t('settings.cleared', lang) })
                   }}
                 >
-                  確定清空
+                  {t('settings.clearConfirmBtn', lang)}
                 </button>
               </div>
             </div>
@@ -244,18 +403,17 @@ export function SettingsPanel({
           </p>
         )}
 
+        {/* 關於 */}
         <section className="settings-section">
-          <h3>關於</h3>
-          <p className="settings-about">香港萬遊指南 Beta · 把香港變成一張可以一點點點亮的地圖。</p>
+          <h3>{t('settings.about', lang)}</h3>
+          <p className="settings-about">{t('settings.aboutLine', lang)}</p>
           <ul className="settings-credits">
-            <li>地圖資料 © OpenStreetMap 貢獻者（ODbL）</li>
-            <li>建築資料來源：香港特區政府地政總署</li>
-            <li>地形：Nextzen Elevation Tiles</li>
-            <li>底圖：OpenFreeMap</li>
+            <li>{t('settings.creditOsm', lang)}</li>
+            <li>{t('settings.creditLands', lang)}</li>
+            <li>{t('settings.creditTerrain', lang)}</li>
+            <li>{t('settings.creditBasemap', lang)}</li>
           </ul>
-          <p className="settings-hint">
-            本應用與 MG Aide 無任何關聯；未使用其程式碼、素材或資料。
-          </p>
+          <p className="settings-hint">{t('settings.disclaimer', lang)}</p>
         </section>
       </div>
     </section>
@@ -296,4 +454,4 @@ export function downloadJson(content: string, filename: string): boolean {
   }
 }
 
-export { DEFAULT_SETTINGS }
+export { HOUR_MIN, HOUR_MAX }

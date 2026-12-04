@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import maplibregl, { type Map as MapLibreMap } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
+import type { ThemeName } from '../../design/tokens'
+import { t, type Lang } from '../../i18n'
 import {
   DEFAULT_SOURCES,
   HK_CENTER,
@@ -42,6 +44,10 @@ export interface GuideMapProps {
    * 不傳則不掛載（生產環境可保持乾淨）。
    */
   exposeAs?: string
+  /** 初始主題（之後由 useMapTheme 動態改 paint）。 */
+  theme?: ThemeName
+  /** 初始語言（之後由 useMapLanguage 動態改 text-field）。 */
+  lang?: Lang
 }
 
 /**
@@ -50,7 +56,8 @@ export interface GuideMapProps {
  * 職責：MapLibre 實例生命週期、PMTiles 協議註冊、樣式套用、3D 建築
  * 按視角動態啟用（效能分級）。
  *
- * 本元件不含 POI 圖層、打卡、檢索 —— 那些屬 S2 及以後。
+ * 主題與語言的**後續**變更由 useMapTheme / useMapLanguage 處理（只改屬性），
+ * 這裡只負責建立時的初始值。
  */
 export function GuideMap({
   sources = DEFAULT_SOURCES,
@@ -62,6 +69,8 @@ export function GuideMap({
   onReady,
   onViewChange,
   exposeAs,
+  theme = 'light',
+  lang = 'zh-Hant',
 }: GuideMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const mapRef = useRef<MapLibreMap | null>(null)
@@ -73,7 +82,7 @@ export function GuideMap({
 
     const map = new maplibregl.Map({
       container: containerRef.current,
-      style: buildStyle(sources, terrain) as never,
+      style: buildStyle(sources, terrain, theme, lang) as never,
       center,
       zoom,
       pitch,
@@ -141,9 +150,11 @@ export function GuideMap({
 export function ViewToggle({
   map,
   className,
+  lang = 'zh-Hant',
 }: {
   map: MapLibreMap | null
   className?: string
+  lang?: Lang
 }) {
   const [is3d, setIs3d] = useState(false)
 
@@ -164,9 +175,9 @@ export function ViewToggle({
       className={className ?? 'view-toggle'}
       onClick={toggle}
       aria-pressed={is3d}
-      title={is3d ? '切換回 2D' : '切換到 3D'}
+      title={is3d ? t('view.to2d', lang) : t('view.to3d', lang)}
     >
-      {is3d ? '2D' : '3D'}
+      {is3d ? t('view.2d', lang) : t('view.3d', lang)}
     </button>
   )
 }

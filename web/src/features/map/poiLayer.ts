@@ -1,4 +1,5 @@
 import { CATEGORY_COLORS, PALETTE } from './palette'
+import type { Lang } from '../../i18n'
 import { PoiCategory, type PoiPoint } from '../../core/model/Model'
 
 /**
@@ -48,14 +49,15 @@ export function splitPois(
 /**
  * 把 POI 轉成 GeoJSON FeatureCollection。
  *
- * 每個 feature 攜帶 `id` / `name` / `category`，供點擊命中後取用。
+ * 每個 feature 攜帶 `id` / `name` / `nameEn` / `category`。
+ * 標註圖層的 text-field 會依語言組合 `name` 與 `nameEn`（設計規格 §6.3 雙語規則）。
  */
 export function toFeatureCollection(points: readonly PoiPoint[]): {
   type: 'FeatureCollection'
   features: Array<{
     type: 'Feature'
     id: string
-    properties: { id: string; name: string; category: string }
+    properties: { id: string; name: string; nameEn: string; category: string }
     geometry: { type: 'Point'; coordinates: [number, number] }
   }>
 } {
@@ -65,30 +67,53 @@ export function toFeatureCollection(points: readonly PoiPoint[]): {
       type: 'Feature' as const,
       // 用 POI id 作為 feature id，供 setFeatureState 與查詢使用
       id: p.id,
-      properties: { id: p.id, name: p.name, category: p.category },
+      properties: {
+        id: p.id,
+        name: p.name,
+        // MapLibre 表達式需要字串；無英文名時填空字串
+        nameEn: p.nameEn ?? '',
+        category: p.category,
+      },
       geometry: { type: 'Point' as const, coordinates: [p.lng, p.lat] as [number, number] },
     })),
   }
 }
 
+/**
+ * 自建 POI 標註的 text-field 表達式（單語）。
+ *
+ * 設計變更：內部測試結論 —— 取消雙語，只顯示對應語言。
+ *
+ * 自建 POI 只有繁體（name）與英文（nameEn）：
+ * - zh-Hant → 繁體名
+ * - zh-Hans / ja → 無對應資料，fallback 繁體名
+ * - en → 英文名
+ */
+export function poiLabelField(lang: Lang): unknown[] {
+  if (lang === 'en') {
+    return ['coalesce', ['get', 'nameEn'], ['get', 'name']]
+  }
+  return ['coalesce', ['get', 'name']]
+}
+
 /** 未打卡 POI 的圖層定義（空心灰點）。 */
-export function unlitLayer(): Record<string, unknown> {
+export function unlitLayer(colors: { unlitFill: string; unlitStroke: string }): Record<string, unknown> {
   return {
     id: POI_UNLIT_LAYER,
     type: 'circle',
     source: POI_UNLIT_SOURCE,
     paint: {
       'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 12, POI_RADIUS_UNLIT, 16, 8],
-      'circle-color': '#FFFFFF',
+      'circle-color': colors.unlitFill,
       'circle-opacity': 0.95,
       'circle-stroke-width': 2,
-      'circle-stroke-color': UNLIT_FILL,
+      'circle-stroke-color': colors.unlitStroke,
     },
   }
 }
 
 /** 已打卡 POI 的圖層定義（實心 + 分類色）。 */
-export function litLayer(): Record<string, unknown> {
+export function litLayer(colors: { labelHalo: string }): Record<string, unknown> {
   return {
     id: POI_LIT_LAYER,
     type: 'circle',
@@ -98,7 +123,7 @@ export function litLayer(): Record<string, unknown> {
       // 顏色取自 feature 的 category 屬性
       'circle-color': ['match', ['get', 'category'], ...categoryColorPairs(), UNLIT_FILL],
       'circle-stroke-width': 2,
-      'circle-stroke-color': '#FFFFFF',
+      'circle-stroke-color': colors.labelHalo,
     },
   }
 }
@@ -113,14 +138,17 @@ function categoryColorPairs(): Array<string> {
 }
 
 /** POI 名稱標註圖層（放大後才顯示，避免低 zoom 擁擠）。 */
-export function poiLabelLayer(): Record<string, unknown> {
+export function poiLabelLayer(
+  lang: Lang,
+  colors: { label: string; labelHalo: string },
+): Record<string, unknown> {
   return {
     id: 'poi-labels',
     type: 'symbol',
     source: POI_LIT_SOURCE,
     minzoom: 12,
     layout: {
-      'text-field': ['get', 'name'],
+      'text-field': poiLabelField(lang),
       'text-font': ['Noto Sans Regular'],
       'text-size': 12,
       'text-offset': [0, 1.2],
@@ -129,22 +157,25 @@ export function poiLabelLayer(): Record<string, unknown> {
       'text-optional': true,
     },
     paint: {
-      'text-color': '#3A3A36',
-      'text-halo-color': '#FFFFFF',
+      'text-color': colors.label,
+      'text-halo-color': colors.labelHalo,
       'text-halo-width': 1.6,
     },
   }
 }
 
 /** 未打卡 POI 的名稱標註。 */
-export function poiLabelLayerUnlit(): Record<string, unknown> {
+export function poiLabelLayerUnlit(
+  lang: Lang,
+  colors: { label: string; labelHalo: string },
+): Record<string, unknown> {
   return {
     id: 'poi-labels-unlit',
     type: 'symbol',
     source: POI_UNLIT_SOURCE,
     minzoom: 12,
     layout: {
-      'text-field': ['get', 'name'],
+      'text-field': poiLabelField(lang),
       'text-font': ['Noto Sans Regular'],
       'text-size': 12,
       'text-offset': [0, 1.2],
@@ -153,8 +184,8 @@ export function poiLabelLayerUnlit(): Record<string, unknown> {
       'text-optional': true,
     },
     paint: {
-      'text-color': '#6A6A64',
-      'text-halo-color': '#FFFFFF',
+      'text-color': colors.label,
+      'text-halo-color': colors.labelHalo,
       'text-halo-width': 1.6,
     },
   }

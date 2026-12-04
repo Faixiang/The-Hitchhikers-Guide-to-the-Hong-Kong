@@ -7,9 +7,13 @@
  *    而是另接 `hk-buildings` PMTiles（地政總署 CSDI，含真實高度）。
  * 3. POI 圖層（S2）分未打卡 / 已打卡兩個 GeoJSON source，
  *    打卡狀態變化時只更新資料、不重建圖層。
- * 4. 風格色板沿用 Android 版「城市夜色 + 點亮」：未探索冷灰、已探索暖金。
+ * 4. 底圖 POI 標註分三組（設計規格 §7）：important / dining / shopping。
+ * 5. 配色來自 `design/mapPaint` 的 MAP_THEMES；主題切換只改 paint，
+ *    不重建樣式（見 `design/mapPaint.ts`）。
  */
-import { PALETTE } from './palette'
+import { MAP_THEMES, type MapThemeColors } from '../../design/mapPaint'
+import type { ThemeName } from '../../design/tokens'
+import { labelExpression, type Lang } from '../../i18n'
 import {
   POI_LIT_SOURCE,
   POI_UNLIT_SOURCE,
@@ -18,6 +22,7 @@ import {
   poiLabelLayerUnlit,
   unlitLayer,
 } from './poiLayer'
+import { labelGroupLayer } from './labelGroups'
 import {
   USER_SOURCE,
   userAccuracyLayer,
@@ -122,11 +127,18 @@ export const BUILDINGS_LAYER = 'buildings'
  *
  * @param sources 資料來源設定
  * @param terrain 是否載入地形（可依效能需求關閉）
+ * @param theme 主題（決定配色）；切換主題時用 applyMapTheme 改 paint，不重建
+ * @param lang 顯示語言（決定標註 text-field）；切換時用 setLayoutProperty
  */
 export function buildStyle(
   sources: MapSources = DEFAULT_SOURCES,
   terrain = true,
+  theme: ThemeName = 'light',
+  lang: Lang = 'zh-Hant',
 ): Record<string, unknown> {
+  const c: MapThemeColors = MAP_THEMES[theme]
+  const labelField = labelExpression(lang)
+
   const style: Record<string, unknown> = {
     version: 8,
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
@@ -155,41 +167,41 @@ export function buildStyle(
     },
     layers: [
       // --- 底圖基礎層 ---
-      { id: 'background', type: 'background', paint: { 'background-color': PALETTE.paperInk } },
+      { id: 'background', type: 'background', paint: { 'background-color': c.background } },
       {
         id: 'landcover',
         type: 'fill',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.landcover,
-        paint: { 'fill-color': '#F0EDE4', 'fill-opacity': 0.6 },
+        paint: { 'fill-color': c.landcover, 'fill-opacity': 0.6 },
       },
       {
         id: 'landuse',
         type: 'fill',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.landuse,
-        paint: { 'fill-color': '#EAE7DC', 'fill-opacity': 0.5 },
+        paint: { 'fill-color': c.landuse, 'fill-opacity': 0.5 },
       },
       {
         id: 'park',
         type: 'fill',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.park,
-        paint: { 'fill-color': '#DDEBD5', 'fill-opacity': 0.7 },
+        paint: { 'fill-color': c.park, 'fill-opacity': 0.7 },
       },
       {
         id: 'water',
         type: 'fill',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.water,
-        paint: { 'fill-color': '#A8CBDE' },
+        paint: { 'fill-color': c.water },
       },
       {
         id: 'waterway',
         type: 'line',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.waterway,
-        paint: { 'line-color': '#A8CBDE', 'line-width': 1 },
+        paint: { 'line-color': c.waterway, 'line-width': 1 },
       },
       {
         id: 'roads-casing',
@@ -197,7 +209,7 @@ export function buildStyle(
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.road,
         paint: {
-          'line-color': '#D8D2C4',
+          'line-color': c.roadCasing,
           'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.5, 12, 1.5, 16, 6],
         },
       },
@@ -207,7 +219,7 @@ export function buildStyle(
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.road,
         paint: {
-          'line-color': '#FFFFFF',
+          'line-color': c.road,
           'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.3, 12, 1.1, 16, 4.5],
         },
       },
@@ -217,7 +229,7 @@ export function buildStyle(
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.building,
         minzoom: 13,
-        paint: { 'fill-color': '#E4E0D5', 'fill-outline-color': '#D5D0C2' },
+        paint: { 'fill-color': c.building, 'fill-outline-color': c.buildingOutline },
       },
       // --- 3D 建築拉伸 ---
       // 高度讀自 hk-buildings 的 height_m 欄位（TopHeight - BaseHeight）。
@@ -228,72 +240,62 @@ export function buildStyle(
         'source-layer': BUILDINGS_LAYER,
         minzoom: EXTRUSION_MIN_ZOOM,
         paint: {
-          'fill-extrusion-color': '#DCD6C8',
+          'fill-extrusion-color': c.building3d,
           'fill-extrusion-height': ['coalesce', ['get', 'height_m'], 0],
           'fill-extrusion-base': ['coalesce', ['get', 'base_height_m'], 0],
           'fill-extrusion-opacity': 0.92,
         },
       },
-      // --- 地名與 POI ---
+      // --- 地名（行政區）---
+      // 只顯示行政區與聚落（locality / neighbourhood 等），
+      // 地標交給 pois-important，否則兩層會重複渲染同名標註。
       {
         id: 'places',
         type: 'symbol',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.place,
+        filter: ['in', ['get', 'class'], ['literal', ['country', 'region', 'locality', 'macrohood', 'neighbourhood', 'suburb', 'quarter']]],
         layout: {
-          'text-field': ['get', 'name'],
+          'text-field': labelField,
           'text-font': ['Noto Sans Regular'],
           'text-size': ['interpolate', ['linear'], ['zoom'], 8, 10, 14, 15],
           'text-max-width': 8,
+          // 抑制跨 tile 的重複標註
+          'text-allow-overlap': false,
+          'text-optional': true,
         },
         paint: {
-          'text-color': '#4A4A46',
-          'text-halo-color': '#FFFFFF',
+          'text-color': c.label,
+          'text-halo-color': c.labelHalo,
           'text-halo-width': 1.4,
         },
       },
-      {
-        id: 'pois',
-        type: 'symbol',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.poi,
-        minzoom: 14,
-        layout: {
-          'text-field': ['get', 'name'],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': 11,
-          'text-offset': [0, 0.9],
-          'text-anchor': 'top',
-          'text-max-width': 9,
-        },
-        paint: {
-          'text-color': '#5C5C56',
-          'text-halo-color': '#FFFFFF',
-          'text-halo-width': 1.2,
-        },
-      },
+      // --- 底圖 POI 標註（三組，設計規格 §7）---
+      labelGroupLayer('important', lang, c),
+      labelGroupLayer('dining', lang, c),
+      labelGroupLayer('shopping', lang, c),
       {
         id: 'mountain-peaks',
         type: 'symbol',
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.mountainPeak,
         layout: {
-          'text-field': ['get', 'name'],
+          'text-field': labelField,
           'text-font': ['Noto Sans Regular'],
           'text-size': 11,
         },
         paint: {
-          'text-color': '#7A6A50',
-          'text-halo-color': '#FFFFFF',
+          'text-color': c.label,
+          'text-halo-color': c.labelHalo,
           'text-halo-width': 1.2,
         },
       },
       // --- POI 圖層（S2）---
       // 必須置於底圖與地名之上，否則會被 3D 建築遮擋。
-      poiLabelLayerUnlit(),
-      unlitLayer(),
-      poiLabelLayer(),
-      litLayer(),
+      poiLabelLayerUnlit(lang, c),
+      unlitLayer(c),
+      poiLabelLayer(lang, c),
+      litLayer(c),
       // --- 使用者位置（S4）---
       // 精度圈在標記之下，避免遮住藍點
       userAccuracyLayer(),

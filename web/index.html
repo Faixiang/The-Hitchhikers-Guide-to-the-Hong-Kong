@@ -5,7 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#14161A" />
     <meta name="description" content="把香港變成一張可以一點點點亮的地圖。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>香港萬遊指南</title>
+    <!--
+      首次載入的主題由 main.tsx 同步套用（避免閃白）。
+      這裡先給明亮主題的底色作為預設，避免腳本載入前的白屏。
+    -->
+    <style>
+      html { background: #faf7f2; }
+      html[data-theme='dark'] { background: #0e1014; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

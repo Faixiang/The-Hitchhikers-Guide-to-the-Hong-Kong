@@ -1,4 +1,4 @@
-import { PALETTE } from '../map/mapStyle'
+import { t, type Lang } from '../../i18n'
 import type { ExploreProgress } from '../../core/model/Model'
 
 /**
@@ -21,8 +21,7 @@ export interface ExploreRingProps {
 }
 
 /** 全局探索度圓環。 */
-export function ExploreRing({ progress, caption = '你的香港' }: ExploreRingProps) {
-  const ratio = progress.ratio ?? 0
+export function ExploreRing({ progress, caption = '你的香港' }: ExploreRingProps) {  const ratio = progress.ratio ?? 0
   const radius = RING_SIZE / 2
   const stroke = RING_SIZE * RING_STROKE_RATIO
   const r = radius - stroke / 2
@@ -38,7 +37,7 @@ export function ExploreRing({ progress, caption = '你的香港' }: ExploreRingP
           cy={radius}
           r={r}
           fill="none"
-          stroke="rgb(20 22 26 / 12%)"
+          stroke="var(--border-subtle)"
           strokeWidth={stroke}
         />
         {ratio > 0 && (
@@ -47,7 +46,8 @@ export function ExploreRing({ progress, caption = '你的香港' }: ExploreRingP
             cy={radius}
             r={r}
             fill="none"
-            stroke={PALETTE.litGold}
+            /* 顏色由 CSS 變數控制（--accent-lit），跟隨主題 */
+            stroke="var(--accent-lit)"
             strokeWidth={stroke}
             strokeLinecap="round"
             strokeDasharray={circumference}
@@ -100,22 +100,28 @@ export interface ProgressPanelProps {
   /** (區域名, 進度) 清單，順序由呼叫端依 region.order 排好。 */
   regions: Array<{ name: string; progress: ExploreProgress }>
   onClose?: () => void
+  lang?: Lang
 }
 
 /** 探索度面板：圓環 + 區域列表 + 口徑說明。 */
-export function ProgressPanel({ global, regions, onClose }: ProgressPanelProps) {
+export function ProgressPanel({ global, regions, onClose, lang = 'zh-Hant' }: ProgressPanelProps) {
   return (
-    <section className="progress-panel" aria-label="探索度">
+    <section className="progress-panel" aria-label={t('progress.title', lang)}>
       <header className="progress-panel-head">
-        <h2>探索度</h2>
+        <h2>{t('progress.title', lang)}</h2>
         {onClose && (
-          <button type="button" className="panel-close" onClick={onClose} aria-label="關閉">
+          <button
+            type="button"
+            className="panel-close"
+            onClick={onClose}
+            aria-label={t('common.close', lang)}
+          >
             ✕
           </button>
         )}
       </header>
 
-      <ExploreRing progress={global} />
+      <ExploreRing progress={global} caption={t('progress.caption', lang)} />
 
       <hr className="progress-divider" />
 
@@ -123,10 +129,12 @@ export function ProgressPanel({ global, regions, onClose }: ProgressPanelProps) 
         {regions.map(({ name, progress }) => (
           <RegionProgressRow key={name} regionName={name} progress={progress} />
         ))}
-        {regions.length === 0 && <p className="progress-empty">尚未載入地點清單</p>}
+        {regions.length === 0 && (
+          <p className="progress-empty">{t('progress.empty', lang)}</p>
+        )}
       </div>
 
-      <p className="progress-footnote">探索度 = 已打卡地點 ÷ 已收錄地點</p>
+      <p className="progress-footnote">{t('progress.footnote', lang)}</p>
     </section>
   )
 }

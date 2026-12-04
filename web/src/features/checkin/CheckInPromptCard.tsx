@@ -1,6 +1,7 @@
 import { categoryLabel, type PoiPoint } from '../../core/model/Model'
 import type { CheckInCandidate } from '../../core/explore/Explore'
 import { ManualReason } from '../../core/explore/Explore'
+import { t, type Lang } from '../../i18n'
 import { categoryColor } from '../map/poiLayer'
 
 /**
@@ -18,20 +19,22 @@ export interface CheckInPromptCardProps {
   candidate: CheckInCandidate
   onConfirm: (candidate: CheckInCandidate) => void
   onDismiss: (candidate: CheckInCandidate) => void
+  lang?: Lang
 }
 
 export function CheckInPromptCard({
   candidate,
   onConfirm,
   onDismiss,
+  lang = 'zh-Hant',
 }: CheckInPromptCardProps) {
   const poi: PoiPoint = candidate.poi
   const isWeak =
     candidate.kind === 'manual' && candidate.reason === ManualReason.WEAK_ACCURACY
 
   return (
-    <section className="checkin-card" role="dialog" aria-label="到達確認">
-      <p className="checkin-card-eyebrow">到達了？</p>
+    <section className="checkin-card" role="dialog" aria-label={t('checkin.dialogLabel', lang)}>
+      <p className="checkin-card-eyebrow">{t('checkin.arrived', lang)}</p>
       <h3 className="checkin-card-name">{poi.name}</h3>
 
       <p className="checkin-card-meta">
@@ -49,7 +52,7 @@ export function CheckInPromptCard({
 
       {isWeak && (
         <p className="checkin-card-warn" role="status">
-          定位較弱，打卡將記為「手動」。
+          {t('checkin.weakAccuracy', lang)}
         </p>
       )}
 
@@ -59,7 +62,7 @@ export function CheckInPromptCard({
           className="checkin-btn checkin-btn-ghost"
           onClick={() => onDismiss(candidate)}
         >
-          略過
+          {t('checkin.skip', lang)}
         </button>
         <button
           type="button"
@@ -67,7 +70,7 @@ export function CheckInPromptCard({
           onClick={() => onConfirm(candidate)}
           autoFocus
         >
-          打卡
+          {t('checkin.title', lang)}
         </button>
       </div>
     </section>
