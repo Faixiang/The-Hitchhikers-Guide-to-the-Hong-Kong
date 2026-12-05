@@ -233,3 +233,30 @@ export function useIs3dView(map: MapLibreMap | null): boolean {
 
   return is3d
 }
+
+/**
+ * 目前俯仰角（v1.0 效能優化）。
+ *
+ * 用於判斷是否進入 3D 視角（3D 時隱藏底圖 POI 標註）。
+ * 以整數度為單位回傳，避免 pitch 微小變動造成過多重繪。
+ */
+export function useMapPitch(map: MapLibreMap | null): number {
+  const [pitch, setPitch] = useState(0)
+
+  useEffect(() => {
+    if (!map) return
+    const check = () => {
+      const next = Math.round(map.getPitch())
+      setPitch((prev) => (prev === next ? prev : next))
+    }
+    map.on('pitch', check)
+    map.on('move', check)
+    check()
+    return () => {
+      map.off('pitch', check)
+      map.off('move', check)
+    }
+  }, [map])
+
+  return pitch
+}

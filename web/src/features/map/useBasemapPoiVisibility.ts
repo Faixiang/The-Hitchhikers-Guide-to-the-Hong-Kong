@@ -1,43 +1,56 @@
 import { useEffect } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
-import { LABEL_GROUP_LAYERS, type LabelGroup } from './labelGroups'
+import {
+  LABEL_GROUP_LAYERS,
+  placeClassesForPitch,
+  shouldHideBasemapLabels,
+  type LabelGroup,
+} from './labelGroups'
 
 /**
- * 底圖 POI 標註的解鎖感知（v1.0 §2.6）。
+ * 底圖 POI 標註的解鎖感知與視角感知（v1.0）。
  *
- * ## 問題
+ * ## 兩道規則
  *
- * 底圖 POI（`pois-important` / `pois-dining` / `pois-shopping`）是
- * **矢量瓦片 source**，MapLibre 的 `within` 過濾只支援 GeoJSON source，
- * 無法對瓦片做空間過濾 —— 因此無法逐個 POI 判斷「是否在已解鎖地區內」。
+ * 1. **解鎖感知** —— 底圖 POI 標註整組隱藏，改由應用的策展地標
+ *    （52 個，帶中文名與描述）代表。見 `useBasemapPoiUnlockVisibility`。
  *
- * ## 處理方式
+ * 2. **視角感知** —— 3D 視角下底圖標註會密集鋪滿畫面（實測上百個英文地名），
+ *    把 3D 建築與策展地標完全蓋住，因此 3D 時一律隱藏。
  *
- * 底圖 POI 標註**整組隱藏**，改由應用自身的策展地標（52 個）代表。
- * 這符合 §2.6「POI 全部隱藏」的意圖：
- * 未解鎖時地圖只保留底圖、道路、建築與地區輪廓；
- * 解鎖後顯示該區的策展地標。
- *
- * 若使用者開啟了標註開關（labelMode），則尊重該開關 —— 那是明確的
- * 「我想看底圖標註」的意願，不因解鎖狀態而強制隱藏。
+ * 兩道規則都用 `visibility` 控制，不重建圖層。
  */
 export function useBasemapPoiUnlockVisibility(
   map: MapLibreMap | null,
   groups: Record<LabelGroup, boolean>,
   unlockAware: boolean,
+  /** 目前俯仰角；3D 視角下用來隱藏底圖標註。 */
+  pitch = 0,
+  /** 是否為 3D 視角。 */
+  is3dView = false,
 ): void {
-  const groupKey = `${groups.important}|${groups.dining}|${groups.shopping}|${unlockAware}`
+  const groupKey = `${groups.important}|${groups.dining}|${groups.shopping}|${unlockAware}|${Math.round(pitch)}|${is3dView}`
 
   useEffect(() => {
     if (!map) return
 
     const apply = () => {
+      // 3D 視角：底圖 POI 一律隱藏（密集英文標註會蓋住 3D 建築與策展地標）
+      const hideFor3d = shouldHideBasemapLabels(pitch, is3dView)
+
+      // 3D 視角：地名只留粗層級，避免上百個細分地名鋪滿畫面
+      const placeLayer = map.getLayer('places')
+      if (placeLayer) {
+        const classes = placeClassesForPitch(pitch, is3dView)
+        map.setFilter('places', ['in', ['get', 'class'], ['literal', classes]])
+      }
+
       let n = 0
       for (const group of Object.keys(LABEL_GROUP_LAYERS) as LabelGroup[]) {
         const id = LABEL_GROUP_LAYERS[group]
         if (!map.getLayer(id)) continue
         // unlockAware 時，底圖 POI 由策展地標取代 → 隱藏
-        const visible = groups[group] && !unlockAware
+        const visible = groups[group] && !unlockAware && !hideFor3d
         map.setLayoutProperty(id, 'visibility', visible ? 'visible' : 'none')
         n += 1
       }
@@ -55,5 +68,5 @@ export function useBasemapPoiUnlockVisibility(
       map.off('load', onLoad)
       map.off('styledata', onLoad)
     }
-  }, [map, groupKey, groups, unlockAware])
+  }, [map, groupKey, groups, unlockAware, pitch, is3dView])
 }

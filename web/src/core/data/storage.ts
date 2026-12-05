@@ -135,6 +135,8 @@ export interface GuideSettings {
   showDistricts: boolean
   /** 是否淡化香港以外的地區。 */
   dimOutside: boolean
+  /** 是否載入地形（3D 視角的山巒起伏）。關閉可省下約 17 個請求。 */
+  showTerrain: boolean
 
   // --- 語言（設計規格 §6）---
   /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
@@ -153,6 +155,7 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   buildingFilter: 'hide-village',
   showDistricts: true,
   dimOutside: true,
+  showTerrain: true,
   lang: null,
 }
 
@@ -229,6 +232,8 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
     dimOutside:
       typeof raw.dimOutside === 'boolean' ? raw.dimOutside : DEFAULT_SETTINGS.dimOutside,
+    showTerrain:
+      typeof raw.showTerrain === 'boolean' ? raw.showTerrain : DEFAULT_SETTINGS.showTerrain,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
   }

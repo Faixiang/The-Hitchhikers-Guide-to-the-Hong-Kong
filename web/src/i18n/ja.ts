@@ -137,6 +137,8 @@ export const ja: Messages = {
   'settings.showDistrictsHint': '各区を固有色で塗り、境界線を描く',
   'settings.dimOutside': '香港以外を淡くする',
   'settings.dimOutsideHint': '香港管轄域の外側を淡くし、香港に焦点を当てる',
+  'settings.showTerrain': '地形',
+  'settings.showTerrainHint': '3D ビューでの山の起伏。オフにすると通信量が減り、初回表示が速くなります',
 
   'settings.theme': 'テーマ',
   'settings.themeAuto': '自動（時刻による）',

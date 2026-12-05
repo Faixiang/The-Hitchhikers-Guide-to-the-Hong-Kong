@@ -116,9 +116,8 @@ export function GuideMap({
         map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left')
 
         map.on('load', () => {
-          if (terrain) {
-            map!.setTerrain({ source: 'terrain' })
-          }
+          // 地形不在此啟用 —— 改由 useLazyTerrain 在進入 3D 視角時才載入，
+          // 避免首屏多出 17 個地形請求（實測最慢 1163ms）。
           if (onReady) onReady(map!)
         })
 

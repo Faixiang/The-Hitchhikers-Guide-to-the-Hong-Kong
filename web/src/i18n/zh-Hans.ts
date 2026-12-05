@@ -128,6 +128,8 @@ export const zhHans: Messages = {
   'settings.showDistrictsHint': '按区域以不同颜色填色并描边界线',
   'settings.dimOutside': '淡化香港以外',
   'settings.dimOutsideHint': '将香港管辖范围以外的地区淡化，聚焦香港',
+  'settings.showTerrain': '地形',
+  'settings.showTerrainHint': '3D 视角的山峦起伏。关闭可减少网络请求，首屏更快',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

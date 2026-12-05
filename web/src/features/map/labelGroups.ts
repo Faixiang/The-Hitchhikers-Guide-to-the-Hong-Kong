@@ -158,3 +158,44 @@ export function nextLabelMode(mode: LabelMode): LabelMode {
 export function shouldFadeSecondaryLabels(pitch: number, is3d: boolean): boolean {
   return is3d && pitch > 30
 }
+
+/**
+ * 3D 視角時是否應隱藏底圖 POI 標註（v1.0 效能優化）。
+ *
+ * ## 問題
+ *
+ * 3D 俯視下，底圖的 `pois-important` 標註會密集地鋪滿畫面
+ * （實測可見上百個英文地名），把 3D 建築與策展地標完全蓋住。
+ *
+ * ## 處理
+ *
+ * v1.0 已用**策展地標**（52 個，帶中文名與描述）取代底圖 POI 標註
+ * —— 見 `useBasemapPoiUnlockVisibility`。在 3D 視角下底圖標註
+ * 尤其沒有價值（使用者看的是天際線，不是店名），因此一律隱藏。
+ *
+ * 2D 俯視則保留底圖標註（此時它們提供有價值的資訊密度）。
+ */
+export function shouldHideBasemapLabels(pitch: number, is3d: boolean): boolean {
+  return is3d && pitch > 15
+}
+
+/**
+ * 3D 視角時地名的最小层级（v1.0 效能優化）。
+ *
+ * ## 問題
+ *
+ * `places` 層在 2D 下包含 `neighbourhood` / `quarter` / `suburb` 等
+ * 細分地名（「深水埗」「官涌」「紅磡」…），在 3D 俯視下密集鋪滿畫面，
+ * 把 3D 建築與策展地標完全蓋住（實測可見上百個地名）。
+ *
+ * ## 處理
+ *
+ * 3D 視角時只保留較粗的層級（`country` / `region` / `locality` /
+ * `macrohood`），讓天際線清楚可見。2D 俯視則維持全部層級。
+ */
+export function placeClassesForPitch(pitch: number, is3d: boolean): string[] {
+  if (is3d && pitch > 15) {
+    return ['country', 'region', 'locality', 'macrohood']
+  }
+  return ['country', 'region', 'locality', 'macrohood', 'neighbourhood', 'suburb', 'quarter']
+}

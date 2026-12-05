@@ -23,8 +23,10 @@ import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
 import { useUnlockedDistrictFill } from './features/map/useUnlockedDistrictFill'
+import { useMapPitch } from './features/map/useMapDisplay'
 import { useBasemapPoiUnlockVisibility } from './features/map/useBasemapPoiVisibility'
 import { useLandmarkLayer, LANDMARK_LAYER } from './features/map/useLandmarkLayer'
+import { useLazyTerrain } from './features/map/useLazyTerrain'
 import { districtInfoMap, loadBundledDistrictInfo } from './core/data/districtInfo'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { UnlockPanel } from './features/progress/UnlockPanel'
@@ -153,11 +155,14 @@ export function App() {
   useMapTheme(map, theme)
   useMapLanguage(map, lang)
   const is3dView = useIs3dView(map)
+  const mapPitch = useMapPitch(map)
   use3dBuildings(map, settings.show3dBuildings)
+  // 地形延後載入：首次進入 3D 視角才請求（v1.0 效能優化）
+  useLazyTerrain({ map, enabled: settings.showTerrain })
   const labelGroups = useLabelGroups(labelMode, settings.showDiningLabels, settings.showShoppingLabels)
   useLabelVisibility(map, labelGroups, is3dView)
   // v1.0 §2.6：底圖 POI 標註由策展地標取代（矢量瓦片無法空間過濾）
-  useBasemapPoiUnlockVisibility(map, labelGroups, true)
+  useBasemapPoiUnlockVisibility(map, labelGroups, true, mapPitch, is3dView)
   const districts = useDistrictsLayer(map, settings.showDistricts)
   const outsideMask = useOutsideMask(map, settings.dimOutside)
   // 官方中文名索引（S10）：補上底圖缺中文名的 POI
@@ -470,6 +475,7 @@ export function App() {
   return (
     <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
       <GuideMap
+        terrain={settings.showTerrain}
         onReady={setMap}
         exposeAs="__wanyouMap"
         theme={theme}

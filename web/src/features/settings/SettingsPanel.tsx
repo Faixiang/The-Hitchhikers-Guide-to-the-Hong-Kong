@@ -318,6 +318,17 @@ export function SettingsPanel({
               onChange={(e) => onSettingsChange({ ...settings, dimOutside: e.target.checked })}
             />
           </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.showTerrain', lang)}</span>
+              <span className="settings-hint">{t('settings.showTerrainHint', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showTerrain}
+              onChange={(e) => onSettingsChange({ ...settings, showTerrain: e.target.checked })}
+            />
+          </label>
         </section>
 
         {/* 備份 */}

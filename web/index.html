@@ -7,6 +7,22 @@
     <meta name="description" content="把香港變成一張可以一點點點亮的地圖。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <title>香港萬遊指南</title>
+
+    <!--
+      DNS 預解析：地圖的資料源在三個不同網域，提前解析可省下
+      首次請求的 DNS 往返（實測首屏最慢的是地形瓦片 1163ms）。
+      全部為免費公開源，無需 key。
+    -->
+    <link rel="dns-prefetch" href="https://tiles.openfreemap.org" />
+    <link rel="dns-prefetch" href="https://elevation-tiles-prod.s3.amazonaws.com" />
+    <link rel="dns-prefetch" href="https://huggingface.co" />
+
+    <!--
+      預載底圖的 style 描述：這是 MapLibre 載入地圖的第一個請求，
+      延遲它會直接延後整張地圖的出現。
+    -->
+    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
+
     <!--
       首次載入的主題由 main.tsx 同步套用（避免閃白）。
       這裡先給明亮主題的底色作為預設，避免腳本載入前的白屏。
