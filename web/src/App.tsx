@@ -19,9 +19,11 @@ import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
 import { useUnlockedDistrictFill } from './features/map/useUnlockedDistrictFill'
 import { useBasemapPoiUnlockVisibility } from './features/map/useBasemapPoiVisibility'
+import { useLandmarkLayer, LANDMARK_LAYER } from './features/map/useLandmarkLayer'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { UnlockPanel } from './features/progress/UnlockPanel'
-import { SearchPanel } from './features/search/SearchPanel'
+import { LandmarkCard } from './features/progress/LandmarkCard'
+import { LandmarkSearchPanel } from './features/search/LandmarkSearchPanel'
 import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
 import { useAutoCheckIn } from './features/checkin/useAutoCheckIn'
@@ -30,6 +32,7 @@ import { UnlockPromptCard } from './features/checkin/UnlockPromptCard'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
+import type { Landmark } from './core/model/District'
 import { findDistrict } from './core/data/districts'
 import { CheckInWriter, type CheckInCandidate } from './core/explore/Explore'
 import type { UnlockCandidate } from './core/explore/UnlockEngine'
@@ -95,6 +98,8 @@ function resolveFromSettings(s: GuideSettings): ThemeName {
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const [selected, setSelected] = useState<PoiPoint | null>(null)
+  /** v1.0：選取的地標（顯示地標卡片）。 */
+  const [selectedLandmark, setSelectedLandmark] = useState<Landmark | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
   const [labelMode, setLabelMode] = useState<LabelMode>('minimal')
@@ -154,6 +159,7 @@ export function App() {
     districtRows,
     checkIn,
     unlock,
+    undoUnlock,
     undoCheckIn,
     clearAllCheckIns,
     replaceCheckIns,
@@ -172,12 +178,18 @@ export function App() {
     () => landmarks.filter((lm) => unlocked.landmarks.includes(lm.id)),
     [landmarks, unlocked.landmarks],
   )
+  const unlockedIdSet = useMemo(
+    () => new Set(unlocked.landmarks),
+    [unlocked.landmarks],
+  )
   const { visibleIds } = useUnlockVisibility({
     unlockedDistricts: unlockedDistrictCodes,
     unlockedLandmarks: unlockedLandmarkList,
     pois: points,
   })
   usePoiLayer(map, points, checkedInIds, visibleIds)
+  // 地標圖層：只顯示已解鎖的地標（§2.6）
+  useLandmarkLayer(map, unlockedLandmarkList)
   // 已解鎖地區才上色；未解鎖地區保留輪廓（§2.6）
   useUnlockedDistrictFill(map, unlockedDistrictCodes, theme)
 
@@ -236,6 +248,33 @@ export function App() {
     [unlock, lang],
   )
 
+  /** 地標卡片上的手動解鎖（補登通道）。 */
+  const handleManualUnlock = useCallback(
+    (landmark: Landmark) => {
+      const newly = unlock(landmark.id)
+      if (newly.length > 0) {
+        const names = newly
+          .map((code) => findDistrict(code)?.name)
+          .filter((n): n is string => typeof n === 'string')
+        if (names.length > 0) {
+          setDistrictToast(t('unlock.districtUnlocked', lang, { name: names.join('、') }))
+        }
+      }
+    },
+    [unlock, lang],
+  )
+
+  /** 地標卡片上顯示的距離（未定位時為 null）。 */
+  const selectedLandmarkDistance = useMemo(() => {
+    if (!selectedLandmark || !location.fix) return null
+    const latM = (location.fix.lat - selectedLandmark.lat) * 111_320
+    const lngM =
+      (location.fix.lng - selectedLandmark.lng) *
+      111_320 *
+      Math.cos((selectedLandmark.lat * Math.PI) / 180)
+    return Math.hypot(latM, lngM)
+  }, [selectedLandmark, location.fix])
+
   // 地區解鎖提示自動消失
   useEffect(() => {
     if (!districtToast) return
@@ -247,6 +286,18 @@ export function App() {
   const handleMapClick = useCallback(
     (e: MapMouseEvent) => {
       if (!map) return
+      // 地標優先（圖層在上）
+      const lmFeatures = map.queryRenderedFeatures(e.point, { layers: [LANDMARK_LAYER] })
+      const lmId = lmFeatures[0]?.properties?.id
+      if (typeof lmId === 'string') {
+        const lm = landmarks.find((x) => x.id === lmId)
+        if (lm) {
+          setSelectedLandmark(lm)
+          setSelected(null)
+          return
+        }
+      }
+
       const features = map.queryRenderedFeatures(e.point, {
         layers: [POI_UNLIT_LAYER, POI_LIT_LAYER],
       })
@@ -404,7 +455,14 @@ export function App() {
       )}
 
       <div className="map-overlay search-panel-wrap">
-        <SearchPanel dataset={dataset} map={map} onSelect={setSelected} lang={lang} />
+        <LandmarkSearchPanel
+          landmarks={landmarks}
+          map={map}
+          onSelect={setSelectedLandmark}
+          unlockedIds={unlockedIdSet}
+          userLocation={location.fix ? { lat: location.fix.lat, lng: location.fix.lng } : null}
+          lang={lang}
+        />
       </div>
 
       <div className="map-overlay view-toggle-wrap">
@@ -517,6 +575,19 @@ export function App() {
             candidate={candidate}
             onConfirm={handleConfirmCandidate}
             onDismiss={dismiss}
+            lang={lang}
+          />
+        </div>
+      ) : selectedLandmark ? (
+        <div className="map-overlay poi-card-wrap">
+          <LandmarkCard
+            landmark={selectedLandmark}
+            unlocked={unlockedIdSet.has(selectedLandmark.id)}
+            distanceM={selectedLandmarkDistance}
+            tracking={tracking}
+            onUnlock={() => handleManualUnlock(selectedLandmark)}
+            onUndo={() => undoUnlock(selectedLandmark.id)}
+            onClose={() => setSelectedLandmark(null)}
             lang={lang}
           />
         </div>

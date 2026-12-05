@@ -18,6 +18,8 @@ export const en: Messages = {
   'unlock.grant': 'Exploration +{amount}',
   'unlock.districts': 'Unlocks: {names}',
   'unlock.confirm': 'Unlock',
+  'unlock.alreadyUnlocked': 'Unlocked',
+  'unlock.manualUnlock': 'Unlock manually',
   'unlock.districtUnlocked': '{name} unlocked!',
   'progress.landmarks': 'Landmarks',
   'progress.explore': 'Exploration',

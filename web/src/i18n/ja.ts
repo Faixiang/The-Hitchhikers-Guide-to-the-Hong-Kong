@@ -23,6 +23,8 @@ export const ja: Messages = {
   'unlock.grant': '探索度 +{amount}',
   'unlock.districts': '解錠可能：{names}',
   'unlock.confirm': '解錠',
+  'unlock.alreadyUnlocked': '解錠済み',
+  'unlock.manualUnlock': '手動で解錠',
   'unlock.districtUnlocked': '{name} を解錠しました！',
   'progress.landmarks': 'ランドマーク',
   'progress.explore': '探索度',

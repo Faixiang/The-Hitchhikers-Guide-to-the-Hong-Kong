@@ -22,6 +22,7 @@ import {
   poiLabelLayerUnlit,
   unlitLayer,
 } from './poiLayer'
+import { LANDMARK_LABEL_LAYER, LANDMARK_LAYER, LANDMARK_SOURCE } from './useLandmarkLayer'
 import { labelGroupLayer } from './labelGroups'
 import { buildingFilter, type BuildingFilterMode } from './buildingFilter'
 import {
@@ -189,6 +190,11 @@ export function buildStyle(
         data: { type: 'FeatureCollection', features: [] },
       },
       [POI_LIT_SOURCE]: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
+      // 地標（v1.0 §2.3）：由 useLandmarkLayer 動態寫入
+      [LANDMARK_SOURCE]: {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
@@ -383,6 +389,43 @@ export function buildStyle(
       unlitLayer(c),
       poiLabelLayer(lang, c),
       litLayer(c),
+      // --- 地標圖層（v1.0 §2.3）---
+      // 已解鎖的地標：金色圓點 + 名稱，位置在 POI 之上以示區別。
+      {
+        id: LANDMARK_LAYER,
+        type: 'circle',
+        source: LANDMARK_SOURCE,
+        minzoom: 11,
+        layout: {
+          'circle-sort-key': ['get', 'grant'],
+        },
+        paint: {
+          'circle-color': c.accentLit,
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 15, 7],
+          'circle-stroke-color': c.labelHalo,
+          'circle-stroke-width': 1.5,
+        },
+      },
+      {
+        id: LANDMARK_LABEL_LAYER,
+        type: 'symbol',
+        source: LANDMARK_SOURCE,
+        minzoom: 13,
+        layout: {
+          'text-field': ['coalesce', ['get', 'name'], ''],
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 12,
+          'text-offset': [0, 1.3],
+          'text-anchor': 'top',
+          'text-max-width': 8,
+          'text-optional': true,
+        },
+        paint: {
+          'text-color': c.label,
+          'text-halo-color': c.labelHalo,
+          'text-halo-width': 1.6,
+        },
+      },
       // --- 使用者位置（S4）---
       // 精度圈在標記之下，避免遮住藍點
       userAccuracyLayer(),

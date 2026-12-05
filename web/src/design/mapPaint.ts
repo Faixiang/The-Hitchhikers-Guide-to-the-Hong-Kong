@@ -26,6 +26,8 @@ export interface MapThemeColors {
   unlitStroke: string
   /** 未打卡 POI 的填色（空心效果）。 */
   unlitFill: string
+  /** 已解鎖地標的圓點色（呼應 accentLit）。 */
+  accentLit: string
 }
 
 export const MAP_THEMES: Record<ThemeName, MapThemeColors> = {
@@ -45,6 +47,7 @@ export const MAP_THEMES: Record<ThemeName, MapThemeColors> = {
     labelHalo: '#FFFFFF',
     unlitStroke: '#9AA0A8',
     unlitFill: '#FFFFFF',
+    accentLit: '#E8A33D',
   },
   dark: {
     background: '#0E1014',
@@ -62,6 +65,7 @@ export const MAP_THEMES: Record<ThemeName, MapThemeColors> = {
     labelHalo: '#0E1014',
     unlitStroke: '#7A8088',
     unlitFill: '#1A1D22',
+    accentLit: '#F0B254',
   },
 }
 
@@ -108,6 +112,10 @@ export const PAINT_UPDATES: readonly PaintUpdate[] = [
   { layerId: 'poi-labels', property: 'text-halo-color', color: (c) => c.labelHalo },
   { layerId: 'poi-labels-unlit', property: 'text-color', color: (c) => c.label },
   { layerId: 'poi-labels-unlit', property: 'text-halo-color', color: (c) => c.labelHalo },
+  { layerId: 'landmark-layer', property: 'circle-color', color: (c) => c.accentLit },
+  { layerId: 'landmark-layer', property: 'circle-stroke-color', color: (c) => c.labelHalo },
+  { layerId: 'landmark-labels', property: 'text-color', color: (c) => c.label },
+  { layerId: 'landmark-labels', property: 'text-halo-color', color: (c) => c.labelHalo },
 ]
 
 /** 需隨主題調整可見度的圖層（未打卡點在深色底需不同處理）。 */

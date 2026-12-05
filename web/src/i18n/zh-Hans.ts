@@ -18,6 +18,8 @@ export const zhHans: Messages = {
   'unlock.grant': '探索度 +{amount}',
   'unlock.districts': '可解锁：{names}',
   'unlock.confirm': '解锁',
+  'unlock.alreadyUnlocked': '已解锁',
+  'unlock.manualUnlock': '手动解锁',
   'unlock.districtUnlocked': '已解锁 {name}！',
   'progress.landmarks': '地标',
   'progress.explore': '探索度',

@@ -24,6 +24,8 @@ export const zhHant = {
   'unlock.grant': '探索度 +{amount}',
   'unlock.districts': '可解鎖：{names}',
   'unlock.confirm': '解鎖',
+  'unlock.alreadyUnlocked': '已解鎖',
+  'unlock.manualUnlock': '手動解鎖',
   'unlock.districtUnlocked': '已解鎖 {name}！',
   'progress.landmarks': '地標',
   'progress.explore': '探索度',
