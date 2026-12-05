@@ -236,7 +236,7 @@
     },
     {
       "id": "explore-metric",
-      "value": "global + per-region, denominator = local enabled POI",
+      "value": "v1.0: 地區解鎖進度 = 已解鎖地區 ÷ 十八區；地區探索度 = 該區已解鎖地標授予值 ÷ 門檻（earn 模型，只累積不扣除）",
       "changable": false
     },
     {

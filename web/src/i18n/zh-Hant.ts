@@ -14,11 +14,19 @@ export const zhHant = {
   // 探索度面板
   'progress.title': '探索度',
   'progress.caption': '你的香港',
-  'progress.footnote': '探索度 = 已打卡地點 ÷ 已收錄地點',
+  'progress.footnote': '探索度由地標授予；累積到門檻即可解鎖該區地圖',
   'progress.empty': '尚未載入地點清單',
   'progress.hide': '隱藏探索度',
   'progress.show': '探索度 {percent}',
   'progress.expandHint': '探索度 {percent}（點擊展開）',
+  'unlock.dialogLabel': '發現新地標',
+  'unlock.discovered': '發現新地標',
+  'unlock.grant': '探索度 +{amount}',
+  'unlock.districts': '可解鎖：{names}',
+  'unlock.confirm': '解鎖',
+  'unlock.districtUnlocked': '已解鎖 {name}！',
+  'progress.landmarks': '地標',
+  'progress.explore': '探索度',
   'progress.hideHint': '隱藏探索度面板',
 
   // 搜尋

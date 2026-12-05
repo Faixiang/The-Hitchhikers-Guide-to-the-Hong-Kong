@@ -17,15 +17,19 @@ import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
-import { ProgressPanel } from './features/progress/ProgressPanel'
+import { UnlockPanel } from './features/progress/UnlockPanel'
 import { SearchPanel } from './features/search/SearchPanel'
 import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
 import { useAutoCheckIn } from './features/checkin/useAutoCheckIn'
+import { useAutoUnlock } from './features/checkin/useAutoUnlock'
+import { UnlockPromptCard } from './features/checkin/UnlockPromptCard'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
+import { findDistrict } from './core/data/districts'
 import { CheckInWriter, type CheckInCandidate } from './core/explore/Explore'
+import type { UnlockCandidate } from './core/explore/UnlockEngine'
 import {
   clearCustomDataset,
   exportBackup,
@@ -139,8 +143,12 @@ export function App() {
     checkIns,
     checkedInIds,
     globalProgress,
-    regionProgress,
+    unlockProgress,
+    landmarks,
+    unlocked,
+    districtRows,
     checkIn,
+    unlock,
     undoCheckIn,
     clearAllCheckIns,
     replaceCheckIns,
@@ -176,6 +184,41 @@ export function App() {
     },
     [location.fix, checkIn],
   )
+
+  // --- v1.0：自動解鎖偵測（地標解鎖 → 探索度 → 地區解鎖）---
+  const { candidate: unlockCandidate, dismiss: dismissUnlock } = useAutoUnlock({
+    fix: location.fix,
+    landmarks,
+    unlocked,
+    accuracyThresholdM: settings.accuracyThresholdM,
+    manualModeOnly: settings.manualModeOnly,
+    enabled: tracking,
+  })
+
+  /** 地區解鎖提示（解鎖成功後短暫顯示）。 */
+  const [districtToast, setDistrictToast] = useState<string | null>(null)
+
+  const handleConfirmUnlock = useCallback(
+    (c: UnlockCandidate) => {
+      const newly = unlock(c.landmark.id)
+      if (newly.length > 0) {
+        const names = newly
+          .map((code) => findDistrict(code)?.name)
+          .filter((n): n is string => typeof n === 'string')
+        if (names.length > 0) {
+          setDistrictToast(t('unlock.districtUnlocked', lang, { name: names.join('、') }))
+        }
+      }
+    },
+    [unlock, lang],
+  )
+
+  // 地區解鎖提示自動消失
+  useEffect(() => {
+    if (!districtToast) return
+    const timer = setTimeout(() => setDistrictToast(null), 4000)
+    return () => clearTimeout(timer)
+  }, [districtToast])
 
   // --- 地圖點擊選取 POI ---
   const handleMapClick = useCallback(
@@ -372,12 +415,12 @@ export function App() {
           title={
             panelOpen
               ? t('progress.hideHint', lang)
-              : t('progress.expandHint', lang, { percent: globalProgress.percentLabel })
+              : t('progress.expandHint', lang, { percent: unlockProgress.percentLabel })
           }
         >
           {panelOpen
             ? t('progress.hide', lang)
-            : t('progress.show', lang, { percent: globalProgress.percentLabel })}
+            : t('progress.show', lang, { percent: unlockProgress.percentLabel })}
         </button>
         <button
           type="button"
@@ -408,9 +451,9 @@ export function App() {
 
       {panelOpen && !settingsOpen && (
         <div className="map-overlay progress-panel-wrap">
-          <ProgressPanel
-            global={globalProgress}
-            regions={regionProgress}
+          <UnlockPanel
+            progress={unlockProgress}
+            districts={districtRows}
             onClose={() => setPanelOpen(false)}
             lang={lang}
           />
@@ -436,7 +479,16 @@ export function App() {
         </div>
       )}
 
-      {candidate ? (
+      {unlockCandidate ? (
+        <div className="map-overlay checkin-card-wrap">
+          <UnlockPromptCard
+            candidate={unlockCandidate}
+            onConfirm={handleConfirmUnlock}
+            onDismiss={dismissUnlock}
+            lang={lang}
+          />
+        </div>
+      ) : candidate ? (
         <div className="map-overlay checkin-card-wrap">
           <CheckInPromptCard
             candidate={candidate}
@@ -483,6 +535,12 @@ export function App() {
       {showFirstCheckInTip && (
         <div className="map-overlay toast toast-gold" role="status">
           {t('checkin.firstTip', lang)}
+        </div>
+      )}
+
+      {districtToast && (
+        <div className="map-overlay toast toast-gold" role="status">
+          {districtToast}
         </div>
       )}
     </main>
