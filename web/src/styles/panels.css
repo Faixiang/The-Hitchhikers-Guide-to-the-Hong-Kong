@@ -1207,3 +1207,89 @@
 .district-overview {
   width: min(560px, calc(100vw - 32px));
 }
+
+/* --- 景觀分類頁（v1.0 旅遊化）--- */
+.landscape-page {
+  width: 320px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: var(--surface-panel);
+  box-shadow: 0 4px 20px var(--border-subtle);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.landscape-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.landscape-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.landscape-tab:hover {
+  border-color: var(--ink-tertiary);
+}
+
+.landscape-tab-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.landscape-tab-count {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+/* 市區景觀：偏暖（金）· 自然景觀：偏涼（綠）*/
+.landscape-tab-urban.is-active {
+  background: color-mix(in srgb, var(--accent-lit) 16%, var(--surface-raised));
+  border-color: var(--accent-lit);
+  color: var(--accent-lit);
+}
+
+.landscape-tab-nature.is-active {
+  background: color-mix(in srgb, var(--accent-user) 18%, var(--surface-raised));
+  border-color: var(--accent-user);
+  color: var(--accent-user);
+}
+
+.landscape-page-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.landscape-page-footnote {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  text-align: right;
+}
+
+/* 解鎖面板的兩個入口（景觀分類 / 十八區總覽）並排 */
+.progress-panel-links {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.progress-panel-links .progress-overview-link {
+  margin-bottom: 0;
+}

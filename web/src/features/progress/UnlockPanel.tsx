@@ -126,6 +126,8 @@ export interface UnlockPanelProps {
   onSelectDistrict?: (districtId: string) => void
   /** 點擊「十八區總覽」時回呼。 */
   onShowOverview?: () => void
+  /** 點擊「景觀分類」時回呼。 */
+  onShowLandscape?: () => void
   onClose?: () => void
   lang?: Lang
 }
@@ -136,6 +138,7 @@ export function UnlockPanel({
   districts,
   onSelectDistrict,
   onShowOverview,
+  onShowLandscape,
   onClose,
   lang = 'zh-Hant',
 }: UnlockPanelProps) {
@@ -181,15 +184,26 @@ export function UnlockPanel({
         )}
       </div>
 
-      {onShowOverview && (
-        <button
-          type="button"
-          className="progress-overview-link"
-          onClick={onShowOverview}
-        >
-          {t('district.overview', lang)} →
-        </button>
-      )}
+      <div className="progress-panel-links">
+        {onShowLandscape && (
+          <button
+            type="button"
+            className="progress-overview-link"
+            onClick={onShowLandscape}
+          >
+            {t('landscape.title', lang)} →
+          </button>
+        )}
+        {onShowOverview && (
+          <button
+            type="button"
+            className="progress-overview-link"
+            onClick={onShowOverview}
+          >
+            {t('district.overview', lang)} →
+          </button>
+        )}
+      </div>
 
       <p className="progress-footnote">{t('progress.footnote', lang)}</p>
     </section>

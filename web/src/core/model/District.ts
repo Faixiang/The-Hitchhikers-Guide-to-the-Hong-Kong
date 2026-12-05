@@ -45,6 +45,29 @@ export interface District {
 }
 
 /** 地標（地區的鑰匙）。 */
+/**
+ * 景觀類型 —— 二元分類，回答「我想看哪一種香港」。
+ *
+ * 判定準則：以「看的是城市肌理還是山海景象」為準，
+ * 而非「人造物 vs 天然物」（那樣寺廟與墟市會誤入自然景觀）。
+ *
+ * - `urban` 市區景觀：天際線、唐樓、墟市、廟宇、海旁地標
+ * - `nature` 自然景觀：山、海灘、草原、溪谷、島嶼、郊野村落
+ */
+export type LandscapeType = 'urban' | 'nature'
+
+/** 景觀類型的中文名。 */
+export const LANDSCAPE_LABELS: Record<LandscapeType, string> = {
+  urban: '市區景觀',
+  nature: '自然景觀',
+}
+
+/** 全部景觀類型（固定順序：市區在前）。 */
+export const LANDSCAPE_TYPES: readonly LandscapeType[] = ['urban', 'nature']
+
+/**
+ * 地標（地區的鑰匙）。
+ */
 export interface Landmark {
   id: string
   name: string
@@ -62,6 +85,15 @@ export interface Landmark {
   /** 所屬地區（用於分組與顯示）。 */
   district: DistrictCode
   category: PoiCategory
+  /** 景觀類型：市區景觀 / 自然景觀。 */
+  landscape: LandscapeType
+}
+
+/**
+ * 取得景觀類型的中文名。
+ */
+export function landscapeLabel(type: LandscapeType): string {
+  return LANDSCAPE_LABELS[type]
 }
 
 /** 地標判定範圍的預設值（公尺）。 */

@@ -47,6 +47,7 @@ const lm = (over: Partial<Landmark> = {}): Landmark => ({
   unlocks: ['A'],
   district: 'A',
   category: PoiCategory.LANDMARK,
+  landscape: 'urban' as Landmark['landscape'],
   ...over,
 })
 

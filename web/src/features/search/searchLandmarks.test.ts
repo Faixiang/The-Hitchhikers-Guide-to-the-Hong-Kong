@@ -21,6 +21,7 @@ function lm(over: Partial<Landmark> = {}): Landmark {
     unlocks: ['A'],
     district: 'A',
     category: PoiCategory.VIEW,
+    landscape: 'urban' as Landmark['landscape'],
     ...over,
   }
 }

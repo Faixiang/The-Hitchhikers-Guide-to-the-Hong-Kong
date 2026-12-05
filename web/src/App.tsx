@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 
 /** 十八區總覽的虛擬 districtView 值。 */
 const OVERVIEW_ID = '__overview__'
+/** 景觀分類頁的虛擬 districtView 值。 */
+const LANDSCAPE_ID = '__landscape__'
 import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import { GuideMap, ViewToggle } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
@@ -29,6 +31,7 @@ import { UnlockPanel } from './features/progress/UnlockPanel'
 import { LandmarkCard } from './features/progress/LandmarkCard'
 import { DistrictPage } from './features/district/DistrictPage'
 import { DistrictOverview } from './features/district/DistrictOverview'
+import { LandscapePage } from './features/district/LandscapePage'
 import { LandmarkSearchPanel } from './features/search/LandmarkSearchPanel'
 import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
@@ -38,7 +41,7 @@ import { UnlockPromptCard } from './features/checkin/UnlockPromptCard'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
-import type { Landmark } from './core/model/District'
+import type { Landmark, LandscapeType } from './core/model/District'
 import { findDistrict } from './core/data/districts'
 import { CheckInWriter, type CheckInCandidate } from './core/explore/Explore'
 import type { UnlockCandidate } from './core/explore/UnlockEngine'
@@ -112,6 +115,8 @@ export function App() {
    * null = 解鎖進度面板；'__overview__' = 十八區總覽；其他 = 該區的地區頁。
    */
   const [districtView, setDistrictView] = useState<string | null>(null)
+  /** v1.0 旅遊化：景觀分類頁目前選取的類型。 */
+  const [landscapeType, setLandscapeType] = useState<LandscapeType>('urban')
   const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
   const [labelMode, setLabelMode] = useState<LabelMode>('minimal')
 
@@ -568,6 +573,20 @@ export function App() {
 
       {panelOpen && !settingsOpen && (
         <div className="map-overlay progress-panel-wrap">
+          {districtView === LANDSCAPE_ID && (
+            <LandscapePage
+              landmarks={landmarks}
+              unlockedIds={unlockedIdSet}
+              selected={landscapeType}
+              onSelectType={setLandscapeType}
+              onSelectLandmark={(lm) => {
+                setSelectedLandmark(lm)
+                setDistrictView(null)
+              }}
+              onClose={() => setDistrictView(null)}
+              lang={lang}
+            />
+          )}
           {districtView === OVERVIEW_ID && (
             <DistrictOverview
               rows={districtRows}
@@ -600,6 +619,7 @@ export function App() {
               districts={districtRows}
               onSelectDistrict={setDistrictView}
               onShowOverview={() => setDistrictView(OVERVIEW_ID)}
+              onShowLandscape={() => setDistrictView(LANDSCAPE_ID)}
               onClose={() => setPanelOpen(false)}
               lang={lang}
             />

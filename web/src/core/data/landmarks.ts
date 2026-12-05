@@ -1,5 +1,5 @@
 import type { PoiCategory } from '../model/Model'
-import type { DistrictCode, Landmark } from '../model/District'
+import type { DistrictCode, Landmark, LandscapeType } from '../model/District'
 
 /**
  * 地標資料載入（v1.0）。
@@ -25,10 +25,14 @@ interface RawLandmark {
   unlocks?: string[]
   district: string
   category: string
+  landscape?: string
 }
 
 /** 合法分類集合。 */
 const VALID_CATEGORIES = new Set<string>(['landmark', 'temple', 'market', 'food', 'view', 'trail'])
+
+/** 合法景觀類型集合。 */
+const VALID_LANDSCAPES = new Set<string>(['urban', 'nature'])
 
 /** 合法區碼集合。 */
 const VALID_CODES = new Set<string>([
@@ -78,6 +82,11 @@ export function parseLandmarks(raw: unknown): Landmark[] {
       unlocks: unlocks.length > 0 ? unlocks : [lm.district as DistrictCode],
       district: lm.district as DistrictCode,
       category: lm.category as PoiCategory,
+      // 景觀類型：缺失或非法時預設為市區景觀（較保守，不會把未知地標誤標為自然）
+      landscape:
+        typeof lm.landscape === 'string' && VALID_LANDSCAPES.has(lm.landscape)
+          ? (lm.landscape as LandscapeType)
+          : 'urban',
     })
   }
 

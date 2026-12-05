@@ -33,6 +33,7 @@ function makeLandmark(over: Partial<Landmark> = {}): Landmark {
     unlocks: ['A'],
     district: 'A',
     category: 'landmark' as Landmark['category'],
+    landscape: 'urban' as Landmark['landscape'],
     ...over,
   }
 }

@@ -16,7 +16,8 @@
         "B"
       ],
       "district": "B",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "hki-central-market",
@@ -31,7 +32,8 @@
         "A"
       ],
       "district": "A",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "hki-hk-park",
@@ -46,7 +48,8 @@
         "A"
       ],
       "district": "A",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "urban"
     },
     {
       "id": "hki-lkf",
@@ -61,7 +64,8 @@
         "A"
       ],
       "district": "A",
-      "category": "food"
+      "category": "food",
+      "landscape": "urban"
     },
     {
       "id": "hki-peak",
@@ -76,7 +80,8 @@
         "A"
       ],
       "district": "A",
-      "category": "view"
+      "category": "view",
+      "landscape": "urban"
     },
     {
       "id": "hki-sai-wan-shed",
@@ -91,7 +96,8 @@
         "A"
       ],
       "district": "A",
-      "category": "view"
+      "category": "view",
+      "landscape": "urban"
     },
     {
       "id": "hki-shek-o",
@@ -106,7 +112,8 @@
         "D"
       ],
       "district": "D",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "hki-stanley",
@@ -121,7 +128,8 @@
         "D"
       ],
       "district": "D",
-      "category": "food"
+      "category": "food",
+      "landscape": "urban"
     },
     {
       "id": "hki-victoria-park",
@@ -136,7 +144,8 @@
         "C"
       ],
       "district": "C",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "urban"
     },
     {
       "id": "hki-yick-cheong",
@@ -151,7 +160,8 @@
         "C"
       ],
       "district": "C",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "klc-hoi-fun",
@@ -166,7 +176,8 @@
         "G"
       ],
       "district": "G",
-      "category": "view"
+      "category": "view",
+      "landscape": "urban"
     },
     {
       "id": "klc-sung-wong-toi",
@@ -181,7 +192,8 @@
         "G"
       ],
       "district": "G",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "kln-apliu-street",
@@ -196,7 +208,8 @@
         "F"
       ],
       "district": "F",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "kln-avenue-of-stars",
@@ -211,7 +224,8 @@
         "E"
       ],
       "district": "E",
-      "category": "view"
+      "category": "view",
+      "landscape": "urban"
     },
     {
       "id": "kln-chi-lin",
@@ -226,7 +240,8 @@
         "H"
       ],
       "district": "H",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "urban"
     },
     {
       "id": "kln-clock-tower",
@@ -241,7 +256,8 @@
         "E"
       ],
       "district": "E",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "kln-fruit-market",
@@ -256,7 +272,8 @@
         "E"
       ],
       "district": "E",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "kln-temple-street",
@@ -271,7 +288,8 @@
         "E"
       ],
       "district": "E",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "kln-wong-tai-sin",
@@ -286,7 +304,8 @@
         "H"
       ],
       "district": "H",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "urban"
     },
     {
       "id": "kt-lam-tin",
@@ -301,7 +320,8 @@
         "J"
       ],
       "district": "J",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "kt-lei-yue-mun",
@@ -316,7 +336,8 @@
         "J"
       ],
       "district": "J",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "nt-big-buddha",
@@ -331,7 +352,8 @@
         "T"
       ],
       "district": "T",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "nature"
     },
     {
       "id": "nt-lam-tsuen",
@@ -346,7 +368,8 @@
         "P"
       ],
       "district": "P",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "nature"
     },
     {
       "id": "nt-nam-chung",
@@ -361,7 +384,8 @@
         "N"
       ],
       "district": "N",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "nature"
     },
     {
       "id": "nt-ngong-ping",
@@ -376,7 +400,8 @@
         "T"
       ],
       "district": "T",
-      "category": "market"
+      "category": "market",
+      "landscape": "nature"
     },
     {
       "id": "nt-sai-kung",
@@ -391,7 +416,8 @@
         "Q"
       ],
       "district": "Q",
-      "category": "food"
+      "category": "food",
+      "landscape": "nature"
     },
     {
       "id": "nt-shek-wu-hui",
@@ -406,7 +432,8 @@
         "N"
       ],
       "district": "N",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "nt-sheung-shui",
@@ -421,7 +448,8 @@
         "N"
       ],
       "district": "N",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "nt-tai-o",
@@ -436,7 +464,8 @@
         "T"
       ],
       "district": "T",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "nature"
     },
     {
       "id": "nt-ten-thousand-buddhas",
@@ -451,7 +480,8 @@
         "R"
       ],
       "district": "R",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "nature"
     },
     {
       "id": "out-cheung-chau",
@@ -466,7 +496,8 @@
         "T"
       ],
       "district": "T",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "out-mui-wo",
@@ -481,7 +512,8 @@
         "T"
       ],
       "district": "T",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "out-peng-chau",
@@ -496,7 +528,8 @@
         "T"
       ],
       "district": "T",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "nature"
     },
     {
       "id": "out-sok-kwu-wan",
@@ -511,7 +544,8 @@
         "T"
       ],
       "district": "T",
-      "category": "food"
+      "category": "food",
+      "landscape": "nature"
     },
     {
       "id": "out-tap-mun",
@@ -526,7 +560,8 @@
         "P"
       ],
       "district": "P",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "nature"
     },
     {
       "id": "sk-kwai-chung",
@@ -541,7 +576,8 @@
         "S"
       ],
       "district": "S",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "sk-kwai-fong",
@@ -556,7 +592,8 @@
         "S"
       ],
       "district": "S",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "sk-sai-kung-town",
@@ -571,7 +608,8 @@
         "Q"
       ],
       "district": "Q",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "sk-tai-mong-tsai",
@@ -586,7 +624,8 @@
         "Q"
       ],
       "district": "Q",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "sk-tsing-yi-estate",
@@ -601,7 +640,8 @@
         "S"
       ],
       "district": "S",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "sk-yim-tin-tsai",
@@ -616,7 +656,8 @@
         "Q"
       ],
       "district": "Q",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "nature"
     },
     {
       "id": "ssp-fu-wing-street",
@@ -631,7 +672,8 @@
         "F"
       ],
       "district": "F",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "ssp-lai-chi-kok-park",
@@ -646,7 +688,8 @@
         "F"
       ],
       "district": "F",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "urban"
     },
     {
       "id": "ssp-nam-cheong-street",
@@ -661,7 +704,8 @@
         "F"
       ],
       "district": "F",
-      "category": "market"
+      "category": "market",
+      "landscape": "urban"
     },
     {
       "id": "ssp-shek-kip-mei",
@@ -676,7 +720,8 @@
         "F"
       ],
       "district": "F",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "tm-castle",
@@ -691,7 +736,8 @@
         "L"
       ],
       "district": "L",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "tm-lam-tei",
@@ -706,7 +752,8 @@
         "L"
       ],
       "district": "L",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "urban"
     },
     {
       "id": "tm-pu-wei-tou",
@@ -721,7 +768,8 @@
         "L"
       ],
       "district": "L",
-      "category": "view"
+      "category": "view",
+      "landscape": "nature"
     },
     {
       "id": "tw-tai-mo-shan",
@@ -736,7 +784,8 @@
         "K"
       ],
       "district": "K",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "nature"
     },
     {
       "id": "yl-kat-hing-wai",
@@ -751,7 +800,8 @@
         "M"
       ],
       "district": "M",
-      "category": "landmark"
+      "category": "landmark",
+      "landscape": "urban"
     },
     {
       "id": "yl-park",
@@ -766,7 +816,8 @@
         "M"
       ],
       "district": "M",
-      "category": "trail"
+      "category": "trail",
+      "landscape": "urban"
     },
     {
       "id": "yl-tin-hau-temple",
@@ -781,7 +832,8 @@
         "M"
       ],
       "district": "M",
-      "category": "temple"
+      "category": "temple",
+      "landscape": "urban"
     }
   ]
 }

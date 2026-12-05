@@ -189,6 +189,21 @@ describe('parseLandmarks', () => {
     expect(r[0]?.unlocks).toEqual(['A'])
   })
 
+  it('landscape 缺失時預設為市區景觀', () => {
+    const r = parseLandmarks({ landmarks: [{ ...valid, landscape: undefined }] })
+    expect(r[0]?.landscape).toBe('urban')
+  })
+
+  it('landscape 非法時預設為市區景觀', () => {
+    const r = parseLandmarks({ landmarks: [{ ...valid, landscape: 'invalid' }] })
+    expect(r[0]?.landscape).toBe('urban')
+  })
+
+  it('landscape 合法時保留', () => {
+    const r = parseLandmarks({ landmarks: [{ ...valid, landscape: 'nature' }] })
+    expect(r[0]?.landscape).toBe('nature')
+  })
+
   it('過濾 unlocks 中的非法區碼', () => {
     const r = parseLandmarks({ landmarks: [{ ...valid, unlocks: ['A', 'ZZ'] }] })
     expect(r[0]?.unlocks).toEqual(['A'])
