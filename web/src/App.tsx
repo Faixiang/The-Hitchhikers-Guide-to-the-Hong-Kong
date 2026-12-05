@@ -16,6 +16,9 @@ import { labelModeSettingsChange } from './features/map/useMapDisplay'
 import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
+import { useUnlockVisibility } from './features/map/useUnlockVisibility'
+import { useUnlockedDistrictFill } from './features/map/useUnlockedDistrictFill'
+import { useBasemapPoiUnlockVisibility } from './features/map/useBasemapPoiVisibility'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { UnlockPanel } from './features/progress/UnlockPanel'
 import { SearchPanel } from './features/search/SearchPanel'
@@ -132,6 +135,8 @@ export function App() {
   use3dBuildings(map, settings.show3dBuildings)
   const labelGroups = useLabelGroups(labelMode, settings.showDiningLabels, settings.showShoppingLabels)
   useLabelVisibility(map, labelGroups, is3dView)
+  // v1.0 §2.6：底圖 POI 標註由策展地標取代（矢量瓦片無法空間過濾）
+  useBasemapPoiUnlockVisibility(map, labelGroups, true)
   const districts = useDistrictsLayer(map, settings.showDistricts)
   const outsideMask = useOutsideMask(map, settings.dimOutside)
   // 官方中文名索引（S10）：補上底圖缺中文名的 POI
@@ -156,7 +161,25 @@ export function App() {
   } = useAppState()
 
   const points = useEnabledPoints(dataset)
-  usePoiLayer(map, points, checkedInIds)
+
+  // --- v1.0 解鎖可見性（§2.6）---
+  // 未解鎖地區的 POI 隱藏；已解鎖地區或已解鎖地標範圍內的 POI 顯示。
+  const unlockedDistrictCodes = useMemo(
+    () => new Set(unlocked.districts),
+    [unlocked.districts],
+  )
+  const unlockedLandmarkList = useMemo(
+    () => landmarks.filter((lm) => unlocked.landmarks.includes(lm.id)),
+    [landmarks, unlocked.landmarks],
+  )
+  const { visibleIds } = useUnlockVisibility({
+    unlockedDistricts: unlockedDistrictCodes,
+    unlockedLandmarks: unlockedLandmarkList,
+    pois: points,
+  })
+  usePoiLayer(map, points, checkedInIds, visibleIds)
+  // 已解鎖地區才上色；未解鎖地區保留輪廓（§2.6）
+  useUnlockedDistrictFill(map, unlockedDistrictCodes, theme)
 
   // --- 定位（S4）---
   const { state: location, start: startLocation, stop: stopLocation } = useLocation()

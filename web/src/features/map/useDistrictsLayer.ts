@@ -61,6 +61,7 @@ function fetchDistricts(): Promise<unknown> {
 export function useDistrictsLayer(
   map: MapLibreMap | null,
   enabled: boolean,
+  lineVisible = true,
 ): { status: DistrictsStatus; error: string | null } {
   const [status, setStatus] = useState<DistrictsStatus>('idle')
   const [error, setError] = useState<string | null>(null)
@@ -113,13 +114,23 @@ export function useDistrictsLayer(
   }, [map])
 
   // 顯示 / 隱藏
+  //
+  // v1.0：邊界線必須**常駐顯示**（§2.6「只顯示輪廓」），
+  // 因此填色與邊界線分開控制：
+  // - 填色受 `enabled`（設定開關）控制
+  // - 邊界線受 `lineVisible` 控制，預設 true
   useEffect(() => {
     if (!map) return
     const apply = () => {
-      const vis = enabled ? 'visible' : 'none'
-      for (const id of ['districts-fill', 'districts-line']) {
-        if (!map.getLayer(id)) continue
-        map.setLayoutProperty(id, 'visibility', vis)
+      // 填色：跟隨設定開關
+      const fillLayer = map.getLayer('districts-fill')
+      if (fillLayer) {
+        map.setLayoutProperty('districts-fill', 'visibility', enabled ? 'visible' : 'none')
+      }
+      // 邊界線：常駐
+      const lineLayer = map.getLayer('districts-line')
+      if (lineLayer) {
+        map.setLayoutProperty('districts-line', 'visibility', lineVisible ? 'visible' : 'none')
       }
       return true
     }
@@ -133,7 +144,7 @@ export function useDistrictsLayer(
       map.off('load', onLoad)
       map.off('styledata', onLoad)
     }
-  }, [map, enabled, status])
+  }, [map, enabled, lineVisible, status])
 
   return { status, error }
 }

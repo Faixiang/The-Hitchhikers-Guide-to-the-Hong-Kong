@@ -8,17 +8,26 @@ import type { PoiPoint } from '../../core/model/Model'
  *
  * 設計重點：打卡狀態變化時**只更新 source 資料**，不重建圖層、
  * 不重建 Map 實例。這樣打卡瞬間不會閃爍，也不會丟失當前視角。
+ *
+ * v1.0（§2.6）：POI 只在「已解鎖地區內」或「已解鎖地標範圍內」可見；
+ * 不可見的 POI 不寫入 source（而非寫入後靠 filter 隱藏）——
+ * 這是因為底圖 POI 標註層（矢量瓦片）無法用資料層過濾。
  */
 export function usePoiLayer(
   map: MapLibreMap | null,
   points: readonly PoiPoint[],
   checkedInIds: ReadonlySet<string>,
+  visibleIds?: ReadonlySet<string>,
 ): void {
   // 依 id 排序後再轉 GeoJSON，確保相同輸入產生相同輸出（避免無謂重繪）
   const { lit, unlit } = useMemo(() => {
     const sorted = [...points].sort((a, b) => a.id.localeCompare(b.id))
-    return splitPois(sorted, checkedInIds)
-  }, [points, checkedInIds])
+    const filtered =
+      visibleIds === undefined
+        ? sorted
+        : sorted.filter((p) => visibleIds.has(p.id))
+    return splitPois(filtered, checkedInIds)
+  }, [points, checkedInIds, visibleIds])
 
   const litJson = useMemo(() => JSON.stringify(toFeatureCollection(lit)), [lit])
   const unlitJson = useMemo(() => JSON.stringify(toFeatureCollection(unlit)), [unlit])
