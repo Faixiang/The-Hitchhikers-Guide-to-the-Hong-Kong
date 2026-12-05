@@ -1,0 +1,38 @@
+[
+  {
+    "q": "石湖墟 Shek Wu Hui Hong Kong",
+    "lat": 22.5048885,
+    "lng": 114.1269859,
+    "L": "N 北區"
+  },
+  {
+    "q": "南涌 Nam Chung Hong Kong",
+    "lat": 22.5232673,
+    "lng": 114.2110159,
+    "L": "N 北區"
+  },
+  {
+    "q": "葵涌 Kwai Chung Hong Kong",
+    "lat": 22.3748675,
+    "lng": 114.1368699,
+    "L": "S 葵青區"
+  },
+  {
+    "q": "葵芳 Kwai Fong Hong Kong",
+    "lat": 22.3566903,
+    "lng": 114.1276915,
+    "L": "S 葵青區"
+  },
+  {
+    "q": "青衣城 Tsing Yi Estate Hong Kong",
+    "lat": 22.364539,
+    "lng": 114.1283344,
+    "L": "S 葵青區"
+  },
+  {
+    "q": "上水圍 Sheung Shui Hong Kong",
+    "lat": 22.5257097,
+    "lng": 114.1347979,
+    "L": "N 北區"
+  }
+]

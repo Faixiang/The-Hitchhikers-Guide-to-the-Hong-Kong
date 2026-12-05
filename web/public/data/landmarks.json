@@ -1,0 +1,787 @@
+{
+  "version": "v1.0",
+  "generatedAt": "2026-12-05T16:57:57.410Z",
+  "source": "public/poi/hk_v1.json",
+  "landmarks": [
+    {
+      "id": "hki-blue-house",
+      "name": "灣仔藍屋",
+      "nameEn": "Blue House",
+      "description": "唐樓群裡的一抹藍",
+      "lat": 22.2743,
+      "lng": 114.1736,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "category": "landmark"
+    },
+    {
+      "id": "hki-central-market",
+      "name": "中環街市",
+      "nameEn": "Central Market",
+      "description": "包浩斯建築改成的城市客廳",
+      "lat": 22.2839,
+      "lng": 114.1554,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "category": "market"
+    },
+    {
+      "id": "hki-hk-park",
+      "name": "香港公園",
+      "nameEn": "Hong Kong Park",
+      "description": "中環背後的一片安靜",
+      "lat": 22.2783,
+      "lng": 114.1623,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "category": "trail"
+    },
+    {
+      "id": "hki-lkf",
+      "name": "蘭桂坊",
+      "nameEn": "Lan Kwai Fong",
+      "description": "一條斜巷裝滿香港的夜",
+      "lat": 22.2808,
+      "lng": 114.1555,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "category": "food"
+    },
+    {
+      "id": "hki-peak",
+      "name": "太平山頂",
+      "nameEn": "Victoria Peak",
+      "description": "一眼看完維港兩岸的天際線",
+      "lat": 22.2711,
+      "lng": 114.1502,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "category": "view"
+    },
+    {
+      "id": "hki-sai-wan-shed",
+      "name": "西環泳棚",
+      "nameEn": "Sai Wan Swimming Shed",
+      "description": "日落時分最像電影的一幕",
+      "lat": 22.28,
+      "lng": 114.125,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "category": "view"
+    },
+    {
+      "id": "hki-shek-o",
+      "name": "石澳泳灘",
+      "nameEn": "Shek O Beach",
+      "description": "港島東南角的一片沙",
+      "lat": 22.23,
+      "lng": 114.246,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "category": "view"
+    },
+    {
+      "id": "hki-stanley",
+      "name": "赤柱大街",
+      "nameEn": "Stanley Main Street",
+      "description": "海邊酒吧與市集的一條街",
+      "lat": 22.218,
+      "lng": 114.213,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "category": "food"
+    },
+    {
+      "id": "hki-victoria-park",
+      "name": "維多利亞公園",
+      "nameEn": "Victoria Park",
+      "description": "銅鑼灣旁最大的一塊草地",
+      "lat": 22.282,
+      "lng": 114.189,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "C"
+      ],
+      "district": "C",
+      "category": "trail"
+    },
+    {
+      "id": "hki-yick-cheong",
+      "name": "鰂魚涌海山樓",
+      "nameEn": "Yick Cheong Building",
+      "description": "密密麻麻的「怪獸大廈」",
+      "lat": 22.2824,
+      "lng": 114.213,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "C"
+      ],
+      "district": "C",
+      "category": "landmark"
+    },
+    {
+      "id": "klc-hoi-fun",
+      "name": "啟德明渠",
+      "nameEn": "Kai Tak nullah",
+      "description": "由啟德機場跑道殘段延伸的明渠",
+      "lat": 22.3083,
+      "lng": 114.1857,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "G"
+      ],
+      "district": "G",
+      "category": "view"
+    },
+    {
+      "id": "klc-sung-wong-toi",
+      "name": "宋皇臺",
+      "nameEn": "Sung Wong Toi",
+      "description": "南宋皇城行宮的遺址公園",
+      "lat": 22.3043,
+      "lng": 114.1917,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "G"
+      ],
+      "district": "G",
+      "category": "landmark"
+    },
+    {
+      "id": "kln-apliu-street",
+      "name": "鴨寮街",
+      "nameEn": "Apliu Street",
+      "description": "二手電子零件與舊貨的迷宮",
+      "lat": 22.33,
+      "lng": 114.162,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "category": "market"
+    },
+    {
+      "id": "kln-avenue-of-stars",
+      "name": "星光大道",
+      "nameEn": "Avenue of Stars",
+      "description": "沿著海旁走，對岸就是港島",
+      "lat": 22.293,
+      "lng": 114.174,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "category": "view"
+    },
+    {
+      "id": "kln-chi-lin",
+      "name": "志蓮淨苑",
+      "nameEn": "Chi Lin Nunnery",
+      "description": "木構唐風，城市裡的靜",
+      "lat": 22.34,
+      "lng": 114.205,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "H"
+      ],
+      "district": "H",
+      "category": "temple"
+    },
+    {
+      "id": "kln-clock-tower",
+      "name": "尖沙咀鐘樓",
+      "nameEn": "Clock Tower",
+      "description": "九廣鐵路僅存的記憶",
+      "lat": 22.2952,
+      "lng": 114.1694,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "category": "landmark"
+    },
+    {
+      "id": "kln-fruit-market",
+      "name": "油麻地果欄",
+      "nameEn": "Yau Ma Tei Fruit Market",
+      "description": "凌晨最熱鬧的批發市場",
+      "lat": 22.312,
+      "lng": 114.169,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "category": "market"
+    },
+    {
+      "id": "kln-temple-street",
+      "name": "廟街夜市",
+      "nameEn": "Temple Street",
+      "description": "晚上才開始營業的一條街",
+      "lat": 22.3107,
+      "lng": 114.1704,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "category": "market"
+    },
+    {
+      "id": "kln-wong-tai-sin",
+      "name": "黃大仙祠",
+      "nameEn": "Wong Tai Sin Temple",
+      "description": "香港香火最旺的一間廟",
+      "lat": 22.3422,
+      "lng": 114.1936,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "H"
+      ],
+      "district": "H",
+      "category": "temple"
+    },
+    {
+      "id": "kt-lam-tin",
+      "name": "藍田",
+      "nameEn": "Lam Tin",
+      "description": "舊工業區轉型的大型屋邨",
+      "lat": 22.3137,
+      "lng": 114.2343,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "J"
+      ],
+      "district": "J",
+      "category": "landmark"
+    },
+    {
+      "id": "kt-lei-yue-mun",
+      "name": "鯉魚門",
+      "nameEn": "Lei Yue Mun",
+      "description": "維港東面的海角與燈塔",
+      "lat": 22.2933,
+      "lng": 114.2389,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "J"
+      ],
+      "district": "J",
+      "category": "view"
+    },
+    {
+      "id": "nt-big-buddha",
+      "name": "天壇大佛",
+      "nameEn": "Tian Tan Buddha",
+      "description": "上到 268 級台階才看得見的視野",
+      "lat": 22.254,
+      "lng": 113.905,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "temple"
+    },
+    {
+      "id": "nt-lam-tsuen",
+      "name": "林村許願樹",
+      "nameEn": "Lam Tsuen Wishing Trees",
+      "description": "把願望拋上樹梢",
+      "lat": 22.453,
+      "lng": 114.166,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "category": "temple"
+    },
+    {
+      "id": "nt-nam-chung",
+      "name": "南涌",
+      "nameEn": "Nam Chung",
+      "description": "西貢北面的溪谷與農地",
+      "lat": 22.52327,
+      "lng": 114.21102,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "N"
+      ],
+      "district": "N",
+      "category": "trail"
+    },
+    {
+      "id": "nt-ngong-ping",
+      "name": "昂坪市集",
+      "nameEn": "Ngong Ping Village",
+      "description": "纜車落腳的第一站",
+      "lat": 22.256,
+      "lng": 113.91,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "market"
+    },
+    {
+      "id": "nt-sai-kung",
+      "name": "西貢海傍",
+      "nameEn": "Sai Kung Waterfront",
+      "description": "海鮮與出海船的起點",
+      "lat": 22.382,
+      "lng": 114.271,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "category": "food"
+    },
+    {
+      "id": "nt-shek-wu-hui",
+      "name": "石湖墟",
+      "nameEn": "Shek Wu Hui",
+      "description": "新界北區的墟市與交通中心",
+      "lat": 22.50489,
+      "lng": 114.12699,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "N"
+      ],
+      "district": "N",
+      "category": "market"
+    },
+    {
+      "id": "nt-sheung-shui",
+      "name": "上水圍",
+      "nameEn": "Sheung Shui",
+      "description": "圍村與新市鎮交界的北區重鎮",
+      "lat": 22.52571,
+      "lng": 114.1348,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "N"
+      ],
+      "district": "N",
+      "category": "landmark"
+    },
+    {
+      "id": "nt-tai-o",
+      "name": "大澳漁村",
+      "nameEn": "Tai O Fishing Village",
+      "description": "棚屋架在水上的一座村",
+      "lat": 22.2524,
+      "lng": 113.865,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "landmark"
+    },
+    {
+      "id": "nt-ten-thousand-buddhas",
+      "name": "萬佛寺",
+      "nameEn": "Ten Thousand Buddhas Monastery",
+      "description": "四百多級階梯兩旁的羅漢像",
+      "lat": 22.388,
+      "lng": 114.183,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "R"
+      ],
+      "district": "R",
+      "category": "temple"
+    },
+    {
+      "id": "out-cheung-chau",
+      "name": "長洲東灣",
+      "nameEn": "Cheung Chau Tung Wan",
+      "description": "一個鐘頭船程的離島日常",
+      "lat": 22.21,
+      "lng": 114.028,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "view"
+    },
+    {
+      "id": "out-mui-wo",
+      "name": "梅窩",
+      "nameEn": "Mui Wo",
+      "description": "大嶼山東岸的渡輪碼頭",
+      "lat": 22.264,
+      "lng": 114,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "view"
+    },
+    {
+      "id": "out-peng-chau",
+      "name": "坪洲",
+      "nameEn": "Peng Chau",
+      "description": "沒有汽車的一個島",
+      "lat": 22.286,
+      "lng": 114.038,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "trail"
+    },
+    {
+      "id": "out-sok-kwu-wan",
+      "name": "南丫島索罟灣",
+      "nameEn": "Sok Kwu Wan",
+      "description": "落船就是海鮮一條街",
+      "lat": 22.204,
+      "lng": 114.131,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "category": "food"
+    },
+    {
+      "id": "out-tap-mun",
+      "name": "塔門",
+      "nameEn": "Tap Mun",
+      "description": "草原、牛與海，香港的另一面",
+      "lat": 22.471,
+      "lng": 114.362,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "category": "trail"
+    },
+    {
+      "id": "sk-kwai-chung",
+      "name": "葵涌",
+      "nameEn": "Kwai Chung",
+      "description": "葵涌河與填海工業區交會之地",
+      "lat": 22.37487,
+      "lng": 114.13687,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "S"
+      ],
+      "district": "S",
+      "category": "landmark"
+    },
+    {
+      "id": "sk-kwai-fong",
+      "name": "葵芳",
+      "nameEn": "Kwai Fong",
+      "description": null,
+      "lat": 22.35669,
+      "lng": 114.12769,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "S"
+      ],
+      "district": "S",
+      "category": "landmark"
+    },
+    {
+      "id": "sk-sai-kung-town",
+      "name": "西貢市中心",
+      "nameEn": "Sai Kung Town Centre",
+      "description": "海鮮與士多聚集的小鎮中心",
+      "lat": 22.38222,
+      "lng": 114.27381,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "category": "market"
+    },
+    {
+      "id": "sk-tai-mong-tsai",
+      "name": "大茅洲",
+      "nameEn": "Tai Mong Tsai",
+      "description": "西貢東面的小島與海灣",
+      "lat": 22.39385,
+      "lng": 114.30069,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "category": "view"
+    },
+    {
+      "id": "sk-tsing-yi-estate",
+      "name": "青衣城",
+      "nameEn": "Tsing Yi Estate",
+      "description": null,
+      "lat": 22.36454,
+      "lng": 114.12833,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "S"
+      ],
+      "district": "S",
+      "category": "landmark"
+    },
+    {
+      "id": "sk-yim-tin-tsai",
+      "name": "鹽田梓",
+      "nameEn": "Yim Tin Tsai",
+      "description": "西貢半島的村落與沙灘",
+      "lat": 22.36811,
+      "lng": 114.3057,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "category": "trail"
+    },
+    {
+      "id": "ssp-fu-wing-street",
+      "name": "福榮街",
+      "nameEn": "Fu Wing Street",
+      "description": "深水埗的百年墟市街道",
+      "lat": 22.32933,
+      "lng": 114.16632,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "category": "market"
+    },
+    {
+      "id": "ssp-lai-chi-kok-park",
+      "name": "荔枝角公園",
+      "nameEn": "Lai Chi Kok Park",
+      "description": null,
+      "lat": 22.33633,
+      "lng": 114.13644,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "category": "trail"
+    },
+    {
+      "id": "ssp-nam-cheong-street",
+      "name": "南昌街",
+      "nameEn": "Nam Cheong Street",
+      "description": null,
+      "lat": 22.34135,
+      "lng": 114.16334,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "category": "market"
+    },
+    {
+      "id": "ssp-shek-kip-mei",
+      "name": "石硤尾",
+      "nameEn": "Shek Kip Mei",
+      "description": "石硤尾木樓群與邨落地的社區地標",
+      "lat": 22.33296,
+      "lng": 114.16538,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "category": "landmark"
+    },
+    {
+      "id": "tm-castle",
+      "name": "屯門城堡",
+      "nameEn": "Tuen Mun Castle",
+      "description": "明代海防要塞的遺址",
+      "lat": 22.39,
+      "lng": 113.973,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "category": "landmark"
+    },
+    {
+      "id": "tm-lam-tei",
+      "name": "藍地",
+      "nameEn": "Lam Tei",
+      "description": null,
+      "lat": 22.418,
+      "lng": 113.968,
+      "radius": 100,
+      "grant": 1,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "category": "trail"
+    },
+    {
+      "id": "tm-pu-wei-tou",
+      "name": "青山灣",
+      "nameEn": null,
+      "description": null,
+      "lat": 22.386,
+      "lng": 113.968,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "category": "view"
+    },
+    {
+      "id": "tw-tai-mo-shan",
+      "name": "大帽山",
+      "nameEn": "Tai Mo Shan",
+      "description": "香港最高峰，登上可望見全港",
+      "lat": 22.4094,
+      "lng": 114.1236,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "K"
+      ],
+      "district": "K",
+      "category": "trail"
+    },
+    {
+      "id": "yl-kat-hing-wai",
+      "name": "吉慶圍",
+      "nameEn": "Kat Hing Wai",
+      "description": "新界古老圍村",
+      "lat": 22.445,
+      "lng": 114.033,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "category": "landmark"
+    },
+    {
+      "id": "yl-park",
+      "name": "元朗公園",
+      "nameEn": "Yuen Long Park",
+      "description": "潭園與山巒相伴的城市公園",
+      "lat": 22.453,
+      "lng": 114.023,
+      "radius": 100,
+      "grant": 2,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "category": "trail"
+    },
+    {
+      "id": "yl-tin-hau-temple",
+      "name": "洪水橋天后宮",
+      "nameEn": null,
+      "description": null,
+      "lat": 22.47,
+      "lng": 114.03,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "category": "temple"
+    }
+  ]
+}
