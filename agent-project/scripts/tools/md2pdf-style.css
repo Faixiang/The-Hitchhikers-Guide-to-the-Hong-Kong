@@ -1,0 +1,25 @@
+@page { size: A4; margin: 16mm 14mm; }
+html { font-family: "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif; font-size: 10.5pt; line-height: 1.7; color:#1a1a1a; }
+body { margin:0; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+h1 { font-size:19pt; font-weight:700; border-bottom:2.5pt solid #e8a33d; padding-bottom:6pt; margin:0 0 12pt; page-break-after:avoid; }
+h2 { font-size:14pt; font-weight:700; margin:18pt 0 7pt; padding-left:7pt; border-left:4pt solid #e8a33d; page-break-after:avoid; }
+h3 { font-size:11.5pt; font-weight:700; color:#2f6f62; margin:12pt 0 5pt; page-break-after:avoid; }
+h4 { font-size:10.5pt; font-weight:700; color:#444; margin:9pt 0 4pt; page-break-after:avoid; }
+p { margin:0 0 6pt; orphans:3; widows:3; }
+ul,ol { margin:0 0 7pt; padding-left:19pt; }
+li { margin-bottom:2.5pt; }
+blockquote { margin:7pt 0; padding:5pt 11pt; border-left:3pt solid #d8d2c4; background:#faf7f2; color:#444; }
+code { font-family:Consolas,monospace; font-size:9pt; background:#f0ede4; padding:1pt 4pt; border-radius:3pt; }
+pre { font-family:Consolas,monospace; font-size:8.5pt; line-height:1.45; background:#f7f5ef; border:.5pt solid #e0dcd0; border-radius:4pt; padding:7pt 9pt; page-break-inside:avoid; }
+pre code { background:none; padding:0; }
+table { width:100%; border-collapse:collapse; margin:7pt 0 11pt; font-size:9.5pt; page-break-inside:avoid; }
+th { background:#f2efe8; font-weight:700; text-align:left; border:.5pt solid #d8d2c4; padding:4.5pt 6.5pt; }
+td { border:.5pt solid #d8d2c4; padding:4.5pt 6.5pt; vertical-align:top; }
+tr:nth-child(even) td { background:#fbfaf7; }
+hr { border:none; border-top:.5pt solid #d8d2c4; margin:12pt 0; }
+a { color:#2f6f62; text-decoration:none; }
+#TOC { background:#faf7f2; border:.5pt solid #e0dcd0; border-radius:5pt; padding:9pt 14pt; margin-bottom:16pt; font-size:10pt; }
+#TOC ul { padding-left:15pt; margin:2pt 0; }
+#TOC > ul { padding-left:0; }
+#title-block-header .title { font-size:23pt; font-weight:700; border-bottom:3pt solid #e8a33d; padding-bottom:7pt; margin-bottom:7pt; }
+#title-block-header .date, #title-block-header .author { color:#6a6a64; font-size:10pt; }

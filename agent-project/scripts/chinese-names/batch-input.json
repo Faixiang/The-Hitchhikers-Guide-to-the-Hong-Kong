@@ -1,0 +1,802 @@
+[
+ {
+  "en": "Medi Link",
+  "class": "hospital"
+ },
+ {
+  "en": "Human Health Integrated Medical Centre",
+  "class": "hospital"
+ },
+ {
+  "en": "Dr. Alec T Y Wing Family Clinic",
+  "class": "hospital"
+ },
+ {
+  "en": "Hong Kong Station Green Minibus Terminal",
+  "class": "bus"
+ },
+ {
+  "en": "Hong Kong Station (#1)",
+  "class": "bus"
+ },
+ {
+  "en": "43M",
+  "class": "bus"
+ },
+ {
+  "en": "Eternal East Bus 永東直巴",
+  "class": "bus"
+ },
+ {
+  "en": "中港城",
+  "class": "bus"
+ },
+ {
+  "en": "30 Portland",
+  "class": "attraction"
+ },
+ {
+  "en": "荷李活道兒童遊樂場 Hollywood Road Children's Playground",
+  "class": "park"
+ },
+ {
+  "en": "遙控模型車場",
+  "class": "park"
+ },
+ {
+  "en": "Flow books",
+  "class": "library"
+ },
+ {
+  "en": "HKMA Library",
+  "class": "library"
+ },
+ {
+  "en": "177",
+  "class": "post"
+ },
+ {
+  "en": "7-Eleven",
+  "class": "shop"
+ },
+ {
+  "en": "Hamilton & Spill Ltd",
+  "class": "shop"
+ },
+ {
+  "en": "Happiness Single Coffee",
+  "class": "shop"
+ },
+ {
+  "en": "Live Zero",
+  "class": "shop"
+ },
+ {
+  "en": "金源公司",
+  "class": "shop"
+ },
+ {
+  "en": "裕寶齋古玩店 Yue Po Chai Curios Store",
+  "class": "shop"
+ },
+ {
+  "en": "陳意齋",
+  "class": "shop"
+ },
+ {
+  "en": "antiquaires",
+  "class": "shop"
+ },
+ {
+  "en": "TurboJET Ticket Office",
+  "class": "shop"
+ },
+ {
+  "en": "Cotai Water Jet Ticket Office",
+  "class": "shop"
+ },
+ {
+  "en": "NAIL 20",
+  "class": "shop"
+ },
+ {
+  "en": "Amplitude",
+  "class": "shop"
+ },
+ {
+  "en": "Select 18",
+  "class": "shop"
+ },
+ {
+  "en": "Toys \"R\" Us Central",
+  "class": "shop"
+ },
+ {
+  "en": "Dior",
+  "class": "shop"
+ },
+ {
+  "en": "Estée Lauder",
+  "class": "shop"
+ },
+ {
+  "en": "Nespresso",
+  "class": "shop"
+ },
+ {
+  "en": "Bricks CaNal",
+  "class": "shop"
+ },
+ {
+  "en": "Great China Watch Company",
+  "class": "shop"
+ },
+ {
+  "en": "Uncle Russ",
+  "class": "shop"
+ },
+ {
+  "en": "Fancl",
+  "class": "shop"
+ },
+ {
+  "en": "M+ Shop",
+  "class": "shop"
+ },
+ {
+  "en": "Apple Store",
+  "class": "shop"
+ },
+ {
+  "en": "Kk Store",
+  "class": "shop"
+ },
+ {
+  "en": "Shell",
+  "class": "shop"
+ },
+ {
+  "en": "Hoi Fat Stationery Co.",
+  "class": "shop"
+ },
+ {
+  "en": "Nippon Paint",
+  "class": "shop"
+ },
+ {
+  "en": "MT Nail Cafe",
+  "class": "shop"
+ },
+ {
+  "en": "萬利五金漆油",
+  "class": "shop"
+ },
+ {
+  "en": "仁信五金",
+  "class": "shop"
+ },
+ {
+  "en": "Kala Cafe",
+  "class": "shop"
+ },
+ {
+  "en": "財記鮮花鮮果專門店",
+  "class": "shop"
+ },
+ {
+  "en": "Rambler",
+  "class": "shop"
+ },
+ {
+  "en": "森記五金",
+  "class": "shop"
+ },
+ {
+  "en": "Fook Tai Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "Foot Massage",
+  "class": "shop"
+ },
+ {
+  "en": "Union",
+  "class": "shop"
+ },
+ {
+  "en": "Shell Gas",
+  "class": "shop"
+ },
+ {
+  "en": "Wing Cheong Jade Arts Co.",
+  "class": "shop"
+ },
+ {
+  "en": "Yee Ying Gemstone & Pearl Co.",
+  "class": "shop"
+ },
+ {
+  "en": "Man Shing Jewellery Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "Diamond Artistic Jewellery Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "Siddhanth Jewellers",
+  "class": "shop"
+ },
+ {
+  "en": "Jewelry City Company",
+  "class": "shop"
+ },
+ {
+  "en": "豐寶",
+  "class": "shop"
+ },
+ {
+  "en": "盈光電業",
+  "class": "shop"
+ },
+ {
+  "en": "北京寶石行",
+  "class": "shop"
+ },
+ {
+  "en": "Himalayan Store",
+  "class": "shop"
+ },
+ {
+  "en": "創藝珠寶",
+  "class": "shop"
+ },
+ {
+  "en": "JaneClare",
+  "class": "shop"
+ },
+ {
+  "en": "GODIVA Chocolatier",
+  "class": "shop"
+ },
+ {
+  "en": "Sunglass Hut",
+  "class": "shop"
+ },
+ {
+  "en": "金興五金",
+  "class": "shop"
+ },
+ {
+  "en": "1881 Heritage",
+  "class": "shop"
+ },
+ {
+  "en": "Destiny Ship Watch Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "Emperor",
+  "class": "shop"
+ },
+ {
+  "en": "Nirav Modi",
+  "class": "shop"
+ },
+ {
+  "en": "Tiffany & Company",
+  "class": "shop"
+ },
+ {
+  "en": "Cartier",
+  "class": "shop"
+ },
+ {
+  "en": "Panerai",
+  "class": "shop"
+ },
+ {
+  "en": "Omega",
+  "class": "shop"
+ },
+ {
+  "en": "Bvlgari",
+  "class": "shop"
+ },
+ {
+  "en": "Louis Vuitton",
+  "class": "shop"
+ },
+ {
+  "en": "T Galleria",
+  "class": "shop"
+ },
+ {
+  "en": "De Beers",
+  "class": "shop"
+ },
+ {
+  "en": "Van Cleef & Arpels",
+  "class": "shop"
+ },
+ {
+  "en": "Piaget",
+  "class": "shop"
+ },
+ {
+  "en": "Tissot",
+  "class": "shop"
+ },
+ {
+  "en": "Cupping Room Coffee Roasters",
+  "class": "shop"
+ },
+ {
+  "en": "OSIM",
+  "class": "shop"
+ },
+ {
+  "en": "民間士多",
+  "class": "shop"
+ },
+ {
+  "en": "Ins point",
+  "class": "shop"
+ },
+ {
+  "en": "In's Point",
+  "class": "shop"
+ },
+ {
+  "en": "Kamachi",
+  "class": "shop"
+ },
+ {
+  "en": "Adidas",
+  "class": "shop"
+ },
+ {
+  "en": "Clarks Outlet",
+  "class": "shop"
+ },
+ {
+  "en": "John Choy Cafe",
+  "class": "shop"
+ },
+ {
+  "en": "Circle K",
+  "class": "shop"
+ },
+ {
+  "en": "中華國表",
+  "class": "shop"
+ },
+ {
+  "en": "Unique Timepieces",
+  "class": "shop"
+ },
+ {
+  "en": "Shoe Mart",
+  "class": "shop"
+ },
+ {
+  "en": "Wing Fat Dispensary",
+  "class": "shop"
+ },
+ {
+  "en": "龍城藥妝",
+  "class": "shop"
+ },
+ {
+  "en": "Sanskriti Jewellers Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "Kong Ah Electric Company",
+  "class": "shop"
+ },
+ {
+  "en": "Empress Jewellery Co., Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "Oasis of Blue Foot Massage",
+  "class": "shop"
+ },
+ {
+  "en": "Professional Massage",
+  "class": "shop"
+ },
+ {
+  "en": "No7 Watch Shop",
+  "class": "shop"
+ },
+ {
+  "en": "Oriental Watch Company",
+  "class": "shop"
+ },
+ {
+  "en": "Pashupati Store",
+  "class": "shop"
+ },
+ {
+  "en": "金正城實業公司",
+  "class": "shop"
+ },
+ {
+  "en": "EM Association (H.K.) LTD",
+  "class": "shop"
+ },
+ {
+  "en": "慈悲香港之家",
+  "class": "shop"
+ },
+ {
+  "en": "Jimmy's Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "Yes Buy",
+  "class": "shop"
+ },
+ {
+  "en": "Treasure Watch & Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "DS Groceries",
+  "class": "shop"
+ },
+ {
+  "en": "櫻一城",
+  "class": "shop"
+ },
+ {
+  "en": "Foxx",
+  "class": "shop"
+ },
+ {
+  "en": "The Body Shop",
+  "class": "shop"
+ },
+ {
+  "en": "Manhattan Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "Swatch",
+  "class": "shop"
+ },
+ {
+  "en": "Skechers",
+  "class": "shop"
+ },
+ {
+  "en": "Geox",
+  "class": "shop"
+ },
+ {
+  "en": "Clarks",
+  "class": "shop"
+ },
+ {
+  "en": "Tudor",
+  "class": "shop"
+ },
+ {
+  "en": "Rolex",
+  "class": "shop"
+ },
+ {
+  "en": "Sam's Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "Tse's Collection",
+  "class": "shop"
+ },
+ {
+  "en": "Venice Sauna",
+  "class": "shop"
+ },
+ {
+  "en": "Nail Queen",
+  "class": "shop"
+ },
+ {
+  "en": "Korea Mart",
+  "class": "shop"
+ },
+ {
+  "en": "Shun Tai Ling Houseware & Grocery",
+  "class": "shop"
+ },
+ {
+  "en": "江夏五金電器批發",
+  "class": "shop"
+ },
+ {
+  "en": "Jewellery King",
+  "class": "shop"
+ },
+ {
+  "en": "Staccato",
+  "class": "shop"
+ },
+ {
+  "en": "Dabeer",
+  "class": "shop"
+ },
+ {
+  "en": "金輪大藥坊",
+  "class": "shop"
+ },
+ {
+  "en": "Apex",
+  "class": "shop"
+ },
+ {
+  "en": "Starcrossed Tattoo",
+  "class": "shop"
+ },
+ {
+  "en": "Beaux Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "New Fei Optical",
+  "class": "shop"
+ },
+ {
+  "en": "M Spa Beauty and Health",
+  "class": "shop"
+ },
+ {
+  "en": "Cheung Fat Watch & Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "Design Inee",
+  "class": "shop"
+ },
+ {
+  "en": "Perfect Custom Tailors",
+  "class": "shop"
+ },
+ {
+  "en": "陳烘相機公司",
+  "class": "shop"
+ },
+ {
+  "en": "Hang On Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "曲奇四重奏",
+  "class": "shop"
+ },
+ {
+  "en": "Owl's Choux",
+  "class": "shop"
+ },
+ {
+  "en": "Vans",
+  "class": "shop"
+ },
+ {
+  "en": "足趾莊",
+  "class": "shop"
+ },
+ {
+  "en": "Samsung",
+  "class": "shop"
+ },
+ {
+  "en": "Wonderland",
+  "class": "shop"
+ },
+ {
+  "en": "Genéve Watch Centre",
+  "class": "shop"
+ },
+ {
+  "en": "Rado",
+  "class": "shop"
+ },
+ {
+  "en": "Canon",
+  "class": "shop"
+ },
+ {
+  "en": "Patek Philippe",
+  "class": "shop"
+ },
+ {
+  "en": "Puwi Optical",
+  "class": "shop"
+ },
+ {
+  "en": "Dy Kee",
+  "class": "shop"
+ },
+ {
+  "en": "Souvenirs City",
+  "class": "shop"
+ },
+ {
+  "en": "永泰藥品總匯",
+  "class": "shop"
+ },
+ {
+  "en": "永豐環球大藥粧",
+  "class": "shop"
+ },
+ {
+  "en": "新港免稅大藥坊",
+  "class": "shop"
+ },
+ {
+  "en": "金榮金條",
+  "class": "shop"
+ },
+ {
+  "en": "Power Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "余仁堂免稅藥坊",
+  "class": "shop"
+ },
+ {
+  "en": "龍城大藥坊",
+  "class": "shop"
+ },
+ {
+  "en": "足臨門",
+  "class": "shop"
+ },
+ {
+  "en": "Lionesse Exclusive",
+  "class": "shop"
+ },
+ {
+  "en": "Harry Lee & Company",
+  "class": "shop"
+ },
+ {
+  "en": "New Grand",
+  "class": "shop"
+ },
+ {
+  "en": "ISA",
+  "class": "shop"
+ },
+ {
+  "en": "Major Watch",
+  "class": "shop"
+ },
+ {
+  "en": "Tony Jewellery",
+  "class": "shop"
+ },
+ {
+  "en": "Fortune Time Watch Co. Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "Yes Watch Co., Ltd",
+  "class": "shop"
+ },
+ {
+  "en": "Simpson Sin Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "錦記",
+  "class": "shop"
+ },
+ {
+  "en": "Colors in Optics",
+  "class": "shop"
+ },
+ {
+  "en": "Paul Jewellery Co.",
+  "class": "shop"
+ },
+ {
+  "en": "Life Time Watch Co. Ltd.",
+  "class": "shop"
+ },
+ {
+  "en": "The Eyewear Shop",
+  "class": "shop"
+ },
+ {
+  "en": "Kodell Fashions Love Light Tailors",
+  "class": "shop"
+ },
+ {
+  "en": "International Photo",
+  "class": "shop"
+ },
+ {
+  "en": "British Tailors",
+  "class": "shop"
+ },
+ {
+  "en": "Missey Beauty",
+  "class": "shop"
+ },
+ {
+  "en": "Good Year Perfume Centre",
+  "class": "shop"
+ },
+ {
+  "en": "No. 1 Sex Toys",
+  "class": "shop"
+ },
+ {
+  "en": "Horo Master",
+  "class": "shop"
+ },
+ {
+  "en": "King's Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "Cony Optical",
+  "class": "shop"
+ },
+ {
+  "en": "Noble Tailor",
+  "class": "shop"
+ },
+ {
+  "en": "Carol's Watch",
+  "class": "shop"
+ },
+ {
+  "en": "Green Moblie",
+  "class": "shop"
+ },
+ {
+  "en": "Audemars Piguet",
+  "class": "shop"
+ },
+ {
+  "en": "ASICS",
+  "class": "shop"
+ },
+ {
+  "en": "CTF Watch",
+  "class": "shop"
+ },
+ {
+  "en": "Global Timepieces",
+  "class": "shop"
+ },
+ {
+  "en": "Union Travel Company",
+  "class": "shop"
+ },
+ {
+  "en": "Tokioka",
+  "class": "shop"
+ },
+ {
+  "en": "Watch Bank Ookura",
+  "class": "shop"
+ },
+ {
+  "en": "Tony C&Co. Jewelry",
+  "class": "shop"
+ },
+ {
+  "en": "Time Art",
+  "class": "shop"
+ },
+ {
+  "en": "Daily Sauna",
+  "class": "shop"
+ }
+]
