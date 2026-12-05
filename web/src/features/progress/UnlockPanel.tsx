@@ -75,10 +75,12 @@ export function UnlockRing({ progress, caption = '你的香港' }: UnlockRingPro
 
 export interface DistrictRowProps {
   row: DistrictRow
+  /** 點擊時回呼（供進入地區頁）。 */
+  onSelect?: (districtId: string) => void
 }
 
 /** 單一地區的進度列。 */
-export function DistrictRowView({ row }: DistrictRowProps) {
+export function DistrictRowView({ row, onSelect }: DistrictRowProps) {
   const pct = row.ratio * 100
   const { district, earned, required, unlocked, landmarkCount, unlockedLandmarkCount } = row
   return (
@@ -103,6 +105,15 @@ export function DistrictRowView({ row }: DistrictRowProps) {
       <div className="region-row-meta">
         {unlockedLandmarkCount}/{landmarkCount}
       </div>
+      {onSelect && (
+        <button
+          type="button"
+          className="region-row-link"
+          onClick={() => onSelect(district.id)}
+        >
+          {district.name}
+        </button>
+      )}
     </div>
   )
 }
@@ -111,12 +122,23 @@ export interface UnlockPanelProps {
   progress: UnlockProgress
   /** 十八區進度列，依區碼排序。 */
   districts: DistrictRow[]
+  /** 點擊地區列時回呼（進入地區頁）。 */
+  onSelectDistrict?: (districtId: string) => void
+  /** 點擊「十八區總覽」時回呼。 */
+  onShowOverview?: () => void
   onClose?: () => void
   lang?: Lang
 }
 
 /** 解鎖進度面板：圓環 + 十八區列表 + 口徑說明。 */
-export function UnlockPanel({ progress, districts, onClose, lang = 'zh-Hant' }: UnlockPanelProps) {
+export function UnlockPanel({
+  progress,
+  districts,
+  onSelectDistrict,
+  onShowOverview,
+  onClose,
+  lang = 'zh-Hant',
+}: UnlockPanelProps) {
   return (
     <section className="progress-panel" aria-label={t('progress.title', lang)}>
       <header className="progress-panel-head">
@@ -148,12 +170,26 @@ export function UnlockPanel({ progress, districts, onClose, lang = 'zh-Hant' }: 
 
       <div className="region-list">
         {districts.map((row) => (
-          <DistrictRowView key={row.district.id} row={row} />
+          <DistrictRowView
+            key={row.district.id}
+            row={row}
+            onSelect={onSelectDistrict}
+          />
         ))}
         {districts.length === 0 && (
           <p className="progress-empty">{t('progress.empty', lang)}</p>
         )}
       </div>
+
+      {onShowOverview && (
+        <button
+          type="button"
+          className="progress-overview-link"
+          onClick={onShowOverview}
+        >
+          {t('district.overview', lang)} →
+        </button>
+      )}
 
       <p className="progress-footnote">{t('progress.footnote', lang)}</p>
     </section>

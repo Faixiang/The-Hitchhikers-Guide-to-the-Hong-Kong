@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+
+/** 十八區總覽的虛擬 districtView 值。 */
+const OVERVIEW_ID = '__overview__'
 import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import { GuideMap, ViewToggle } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
@@ -20,9 +23,12 @@ import { useUnlockVisibility } from './features/map/useUnlockVisibility'
 import { useUnlockedDistrictFill } from './features/map/useUnlockedDistrictFill'
 import { useBasemapPoiUnlockVisibility } from './features/map/useBasemapPoiVisibility'
 import { useLandmarkLayer, LANDMARK_LAYER } from './features/map/useLandmarkLayer'
+import { districtInfoMap, loadBundledDistrictInfo } from './core/data/districtInfo'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
 import { UnlockPanel } from './features/progress/UnlockPanel'
 import { LandmarkCard } from './features/progress/LandmarkCard'
+import { DistrictPage } from './features/district/DistrictPage'
+import { DistrictOverview } from './features/district/DistrictOverview'
 import { LandmarkSearchPanel } from './features/search/LandmarkSearchPanel'
 import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
@@ -101,6 +107,11 @@ export function App() {
   /** v1.0：選取的地標（顯示地標卡片）。 */
   const [selectedLandmark, setSelectedLandmark] = useState<Landmark | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  /**
+   * v1.0 旅遊化：面板檢視狀態。
+   * null = 解鎖進度面板；'__overview__' = 十八區總覽；其他 = 該區的地區頁。
+   */
+  const [districtView, setDistrictView] = useState<string | null>(null)
   const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
   const [labelMode, setLabelMode] = useState<LabelMode>('minimal')
 
@@ -167,6 +178,31 @@ export function App() {
   } = useAppState()
 
   const points = useEnabledPoints(dataset)
+
+  // --- v1.0 旅遊化：地區資訊 ---
+  const [districtInfos, setDistrictInfos] = useState<ReturnType<typeof districtInfoMap>>(new Map())
+  useEffect(() => {
+    let cancelled = false
+    loadBundledDistrictInfo().then((infos) => {
+      if (cancelled) return
+      setDistrictInfos(districtInfoMap(infos))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  /** 目前地區頁的資料。 */
+  const districtViewData = useMemo(() => {
+    if (!districtView) return null
+    const row = districtRows.find((r) => r.district.id === districtView)
+    if (!row) return null
+    return {
+      info: districtInfos.get(row.district.id),
+      row,
+      landmarks: landmarks.filter((lm) => lm.district === row.district.id),
+    }
+  }, [districtView, districtRows, districtInfos, landmarks])
 
   // --- v1.0 解鎖可見性（§2.6）---
   // 未解鎖地區的 POI 隱藏；已解鎖地區或已解鎖地標範圍內的 POI 顯示。
@@ -532,12 +568,42 @@ export function App() {
 
       {panelOpen && !settingsOpen && (
         <div className="map-overlay progress-panel-wrap">
-          <UnlockPanel
-            progress={unlockProgress}
-            districts={districtRows}
-            onClose={() => setPanelOpen(false)}
-            lang={lang}
-          />
+          {districtView === OVERVIEW_ID && (
+            <DistrictOverview
+              rows={districtRows}
+              infos={districtInfos}
+              unlockedIds={unlockedIdSet}
+              onSelectDistrict={setDistrictView}
+              onClose={() => setDistrictView(null)}
+              lang={lang}
+            />
+          )}
+          {districtView !== OVERVIEW_ID && districtView && districtViewData?.info && (
+            <DistrictPage
+              info={districtViewData.info}
+              landmarks={districtViewData.landmarks}
+              unlockedIds={unlockedIdSet}
+              earned={districtViewData.row.earned}
+              required={districtViewData.row.required}
+              districtUnlocked={districtViewData.row.unlocked}
+              onSelectLandmark={(lm) => {
+                setSelectedLandmark(lm)
+                setDistrictView(null)
+              }}
+              onClose={() => setDistrictView(null)}
+              lang={lang}
+            />
+          )}
+          {districtView === null && (
+            <UnlockPanel
+              progress={unlockProgress}
+              districts={districtRows}
+              onSelectDistrict={setDistrictView}
+              onShowOverview={() => setDistrictView(OVERVIEW_ID)}
+              onClose={() => setPanelOpen(false)}
+              lang={lang}
+            />
+          )}
         </div>
       )}
 

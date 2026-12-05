@@ -883,3 +883,327 @@
     min-height: var(--touch-min);
   }
 }
+
+/* --- 地區頁與十八區總覽（v1.0 旅遊化）--- */
+
+/* 進度列的「進入地區頁」連結 */
+.region-row-link {
+  display: none;
+  margin-top: 4px;
+  padding: 2px 0;
+  background: none;
+  border: none;
+  color: var(--accent-lit);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.region-row:hover .region-row-link,
+.region-row:focus-within .region-row-link {
+  display: inline-block;
+}
+
+/* --- 地區總覽 --- */
+/* 與 .progress-panel 共用外觀：同一個浮層容器內的三種內容 */
+.district-overview,
+.district-page {
+  width: 280px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 16px 18px 14px;
+  border-radius: 16px;
+  background: var(--surface-panel);
+  box-shadow: 0 4px 20px var(--border-subtle);
+  backdrop-filter: blur(8px);
+}
+
+.district-overview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.district-overview-summary {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.district-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.district-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ink-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.district-card:hover {
+  border-color: var(--accent-lit);
+}
+
+.district-card.is-unlocked {
+  background: color-mix(in srgb, var(--accent-lit) 12%, var(--surface-raised));
+  border-color: color-mix(in srgb, var(--accent-lit) 40%, transparent);
+}
+
+.district-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.district-card-code {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-tertiary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  padding: 0 3px;
+}
+
+.district-card-name {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.district-card-check {
+  margin-left: auto;
+  color: var(--accent-lit);
+  font-weight: 700;
+}
+
+.district-card-summary {
+  color: var(--ink-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.district-card-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.district-card-progress .region-bar {
+  flex: 1;
+}
+
+.district-card-value {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+  white-space: nowrap;
+}
+
+/* --- 地區頁 --- */
+.district-page {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.district-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.district-page-code {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-tertiary);
+}
+
+.district-page-name {
+  margin: 2px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.district-page-en {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--ink-tertiary);
+}
+
+.district-page-summary {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.district-page-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.district-tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-lit) 16%, transparent);
+  color: var(--accent-lit);
+}
+
+.district-page-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.district-page-progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.district-page-progress-head .is-unlocked {
+  color: var(--accent-lit);
+  font-weight: 700;
+}
+
+.district-page-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.district-page-count {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-tertiary);
+}
+
+.district-landmark-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.district-landmark {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+  color: var(--ink-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.district-landmark:hover {
+  border-color: var(--accent-lit);
+}
+
+.district-landmark-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 50%;
+}
+
+.district-landmark-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.district-landmark-name {
+  font-weight: 600;
+}
+
+.district-landmark:not(.is-unlocked) .district-landmark-name {
+  color: var(--ink-tertiary);
+  font-style: italic;
+}
+
+.district-landmark-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.district-landmark-desc {
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.district-landmark-empty {
+  padding: 10px;
+  font-size: 12px;
+  color: var(--ink-tertiary);
+  text-align: center;
+}
+
+/* 解鎖面板的「十八區總覽」入口 */
+.progress-overview-link {
+  align-self: flex-start;
+  margin-bottom: 6px;
+  padding: 4px 0;
+  background: none;
+  border: none;
+  color: var(--accent-lit);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.progress-overview-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* --- 十八區總覽：卡片網格需要較寬的面板（覆蓋上面的 280px）--- */
+.district-overview {
+  width: min(560px, calc(100vw - 32px));
+}
