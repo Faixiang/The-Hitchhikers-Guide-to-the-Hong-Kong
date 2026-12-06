@@ -1,6 +1,6 @@
 # STATUS · 香港萬遊指南 (Beta)
 
-最後更新：2026-12-05
+最後更新：2026-12-06
 
 ## 當前狀態：`v1.0-unlock-mechanism`
 
@@ -30,8 +30,11 @@
 | **V1.0-2** | 探索度改 earn 模型 + 解鎖引擎 + 地區進度面板 | ✅ |
 | **V1.0-3** | 視覺「未解鎖隱藏」+ 地區填色 | ✅ |
 | **V1.0-4** | 地標入口：卡片 + 搜尋 + 圖層 | ✅ |
+| **T1** | 旅遊化：地區頁 + 十八區總覽 + 內容補齊 | ✅ |
+| **T2** | 景觀分類：市區景觀 / 自然景觀 | ✅ |
+| **P1** | 網頁優化：地形延後載入 + DNS 預解析 + 3D 標註分級 | ✅ |
 
-**15 / 15 里程碑完成。已推送 GitHub（`47364f2..aab1683`）。**
+**18 / 18 里程碑完成。35 次提交已全部推送 GitHub。**
 
 ## v1.0 核心機制
 
@@ -54,6 +57,8 @@
 | 3D 建築 | 保留 | 保留 |
 | 地區填色 | 透明 | 專屬色 |
 | 十八區輪廓 | 常駐 | 常駐 |
+| 底圖 POI 標註（3D 視角） | 隱藏 | 隱藏 |
+| 地名層級（3D 視角） | 粗層級 | 粗層級 |
 
 > **技術決策**：放棄遮罩法。MapLibre 的 `within` 只支援 GeoJSON source，
 > 無法對矢量瓦片（底圖 POI、3D 建築）做空間過濾；且遮罩會蓋黑底圖道路。
@@ -119,22 +124,29 @@ decompiled/                 MG Aide 反編譯產物（只讀參考）
 
 ```
 npm run verify           EXIT 0（typecheck + 單測 + build）
-unit tests              388 / 0 failures（20 個測試檔）
+unit tests              401 / 0 failures（22 個測試檔）
   District.test.ts       21   ← v1.0
   Unlock.test.ts         27   ← v1.0
-  unlockStorage.test.ts  21   ← v1.0
+  unlockStorage.test.ts  24   ← v1.0
   unlockVisibility.test  11   ← v1.0
   useUnlockedDistrictFill 11   ← v1.0
   searchLandmarks.test   19   ← v1.0
+  districtInfo.test.ts    8   ← 旅遊化
+  useLazyTerrain.test.ts  2   ← 效能
   （其餘為 S1–S10 既有）
-源碼                    12,713 行 / 73 個 .ts,.tsx
-git 提交                 28 次
+源碼                    13,766 行 / 80 個 .ts,.tsx
+git 提交                 35 次
 
-dist 產物                index.html 0.88 kB（gzip 0.66）
-                        app chunk 117.92 kB（gzip 40.03）
+dist 產物                index.html 1.38 kB（gzip 1.02）
+                        app chunk 130.27 kB（gzip 43.31）
                         react chunk 141.01 kB（gzip 45.33）
                         maplibre chunk 1,055.19 kB（gzip 285.46）
-                        css 87.25 kB（gzip 13.47）
+                        css 93.26 kB（gzip 14.32）
+
+首屏效能（vite preview 實測）
+  FCP                   553ms → 196ms（↓65%）
+  請求數                 32 → 15（↓53%）
+  地形請求（2D）         17 → 0（延後到 3D 視角才載入）
 ```
 
 ### v1.0 實測驗證（Playwright 真實瀏覽器）
@@ -171,13 +183,16 @@ dist 產物                index.html 0.88 kB（gzip 0.66）
 
 ## 待辦
 
-### P0 · 下一步（v1.0 旅遊化）
+### P0 · 下一步
 
-1. **旅遊內容擴充** —— POI/地標的詳細介紹、圖片（圖片來源策略待定，§5-11）
-2. **分類頁 / 地區頁** —— 旅遊網站的標準結構
-3. **POI 隱藏 vs 旅遊瀏覽的調和** —— §5-10 待確認
-4. **分享卡片** —— 行程卡、地標卡（用戶已確認後續做）
-5. **部署到 Vercel** —— 目前僅本地預覽
+1. **旅遊內容的圖片來源** —— §5-11，主要瓶頸（免費可署名來源有限；使用者自傳需後端）
+2. **部署到 Vercel** —— vercel.json 已就緒；注意需先加 .vercelignore
+3. **分享卡片** —— 行程卡、地標卡（用戶已確認後續做）
+
+### 已完成（v1.0 旅遊化）
+- 地區頁 + 十八區總覽 + 景觀分類頁
+- 52 個地標全部有描述、十八區全部有介紹
+- POI 隱藏 vs 旅遊瀏覽的調和：未解鎖顯「未探索」，已解鎖顯完整內容
 
 ### P1
 

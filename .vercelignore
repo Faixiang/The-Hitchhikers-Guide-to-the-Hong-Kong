@@ -1,0 +1,41 @@
+# Vercel 部署排除清單
+#
+# 為什麼需要：Vercel 會上傳整個專案目錄（不含 .gitignore 的排除）。
+# 本專案根目錄有約 90 MB 的非部署內容（反編譯產物、APK、agent-project 檔案），
+# 上傳會拖慢部署，且可能誤觸 Vercel 的檔案數量限制。
+
+# --- 只讀參考資料（不入庫，體積大且非本項目產出）---
+decompiled/
+*.apk
+*.apk.1(1).1
+desktop.ini
+
+# --- 專案內部檔案（agent 維護，非部署內容）---
+agent-project/
+
+# --- 文件（部署不需要）---
+docs/
+
+# --- 開發工具與規格 ---
+.github/
+LICENSE
+AGENTS.md
+
+# --- 構建產物與依賴（由 Vercel 重新構建）---
+web/dist/
+web/node_modules/
+web/tsconfig*.tsbuildinfo
+node_modules/
+dist/
+
+# --- 環境與憑據 ---
+.env
+.env.*
+*.local
+
+# --- 編輯器與作業系統 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.playwright-mcp/
