@@ -35,6 +35,17 @@ Thumbs.db
 # Playwright MCP 的 session log / page snapshot（每次瀏覽器測試都會新增）
 .playwright-mcp/
 
+# --- 實測截圖（agent-project/logs/）---
+# 這些是各階段驗證的視覺證據，體積大（44 張約 24 MB）且對部署無用。
+# 保留在工作區供 agent-project/ 的文檔引用，但不進 git —— 遠端倉庫因此
+# 從 24.6 MB 降到約 400 KB。
+# 注意：.log 與 .json 仍進 git（建置日誌、備份樣本有記錄價值）。
+agent-project/logs/*.png
+agent-project/logs/*.jpg
+agent-project/logs/*.jpeg
+agent-project/logs/*.webp
+agent-project/logs/*.gif
+
 # --- Vercel ---
 .vercel/
 .env.local

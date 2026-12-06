@@ -109,7 +109,7 @@ agent-project/
   scripts/                  地標產生工具（已驗證可重跑）
     chinese-names/          S10 中文名索引工具 + README
     tools/                  md2pdf.sh · s2t-convert.cjs
-  logs/                     實測截圖（含 v10-*.png）
+  logs/                     實測截圖（只存本地工作區，不進 git；日誌與樣本進 git）
 
 docs/
   專案計畫書-v1.0.md        v1.0 方向計畫書
