@@ -142,6 +142,7 @@ export const ja: Messages = {
   'lang.choose': '言語を選択',
   'lang.englishLabels': '英語ラベル',
   'lang.englishLabelsHint': '地名の横に英語名を併記します',
+  'loader.brand': '香港ワンダラー',
 
   'settings.theme': 'テーマ',
   'settings.themeAuto': '自動（時刻による）',

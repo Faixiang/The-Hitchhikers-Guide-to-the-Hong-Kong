@@ -145,6 +145,7 @@ export const zhHant = {
   'lang.choose': '選擇語言',
   'lang.englishLabels': '英文標註',
   'lang.englishLabelsHint': '在地名旁加上英文名',
+  'loader.brand': '香港萬遊指南',
 
   'settings.theme': '主題',
   'settings.themeAuto': '自動（依時間）',

@@ -133,6 +133,7 @@ export const zhHans: Messages = {
   'lang.choose': '选择语言',
   'lang.englishLabels': '英文标注',
   'lang.englishLabelsHint': '在地名旁加上英文名',
+  'loader.brand': '香港万游指南',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

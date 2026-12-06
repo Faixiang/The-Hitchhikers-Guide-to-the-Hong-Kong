@@ -137,6 +137,7 @@ export const en: Messages = {
   'lang.choose': 'Choose language',
   'lang.englishLabels': 'English labels',
   'lang.englishLabelsHint': 'Add English names next to local names',
+  'loader.brand': 'Hong Kong Wanderer',
 
   'settings.theme': 'Theme',
   'settings.themeAuto': 'Auto (by time)',

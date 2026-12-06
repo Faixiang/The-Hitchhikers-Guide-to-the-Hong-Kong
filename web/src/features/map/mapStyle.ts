@@ -211,6 +211,11 @@ export function buildStyle(
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
+      // 香港管轄範圍（正形）：由 useOutsideMask 動態寫入，供深色模式提亮
+      'hk-inside': {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
     },
     layers: [
       // --- 底圖基礎層 ---
@@ -283,16 +288,29 @@ export function buildStyle(
           'line-opacity': 0.9,
         },
       },
-      // --- 境外淡化遮罩（S9）---
-      // 反向遮罩：世界矩形挖掉香港管轄範圍，境外覆蓋半透明深色。
+      // --- 境外遮罩（v1.1：全黑）---
+      // 反向遮罩：世界矩形挖掉香港管轄範圍，境外覆蓋。
+      // v1.1 改為**全黑不透明** —— 境外完全不可見，讓視線只聚焦香港。
       // 位置：分區之上、POI 與 3D 建築之下。
       {
         id: 'hk-outside-mask-layer',
         type: 'fill',
         source: 'hk-outside-mask',
         paint: {
-          'fill-color': theme === 'dark' ? '#05070A' : '#FFFFFF',
-          'fill-opacity': theme === 'dark' ? 0.55 : 0.62,
+          'fill-color': '#000000',
+          'fill-opacity': 1,
+        },
+      },
+      // --- 香港提亮層（v1.1）---
+      // 深色主題下，全黑遮罩會讓香港也跟著變暗。
+      // 這一層以香港管轄範圍為「正形」疊一點白，讓香港在深色模式仍有亮度。
+      {
+        id: 'hk-inside-lift-layer',
+        type: 'fill',
+        source: 'hk-inside',
+        paint: {
+          'fill-color': '#FFFFFF',
+          'fill-opacity': theme === 'dark' ? 0.08 : 0,
         },
       },
       {

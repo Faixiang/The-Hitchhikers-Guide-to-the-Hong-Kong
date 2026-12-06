@@ -88,3 +88,65 @@ html[data-theme='dark'] body {
 .settings-stats dd {
   font-variant-numeric: tabular-nums;
 }
+
+/* --- ASCII 地球載入器（v1.1）--- */
+.ascii-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--surface-map);
+  transition: opacity 600ms ease;
+}
+
+.ascii-loader.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ascii-globe {
+  margin: 0;
+  font-family: 'Cascadia Mono', 'SF Mono', Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--ink-primary);
+  white-space: pre;
+  text-align: center;
+  user-select: none;
+}
+
+.ascii-loader-brand {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  color: var(--ink-secondary);
+}
+
+/* 行動端：字元更小、地球更窄 */
+@media (max-width: 640px) {
+  .ascii-globe {
+    font-size: 6px;
+  }
+
+  .ascii-loader-brand {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+  }
+}
+
+/* 隱藏的遮罩解碼 canvas（僅用於讀取 PNG 像素） */
+.ascii-loader-canvas {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}

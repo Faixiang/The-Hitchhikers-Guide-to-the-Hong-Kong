@@ -5,7 +5,7 @@ const OVERVIEW_ID = '__overview__'
 /** 景觀分類頁的虛擬 districtView 值。 */
 const LANDSCAPE_ID = '__landscape__'
 import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
-import { GuideMap, ViewToggle } from './features/map/GuideMap'
+import { GuideMap } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
 import { useUserLocationLayer } from './features/map/userLayer'
 import {
@@ -40,6 +40,9 @@ import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
 import { useAutoCheckIn } from './features/checkin/useAutoCheckIn'
 import { useAutoUnlock } from './features/checkin/useAutoUnlock'
 import { UnlockPromptCard } from './features/checkin/UnlockPromptCard'
+import { AsciiGlobe } from './features/loader/AsciiGlobe'
+import { useMapLoader } from './features/loader/useMapLoader'
+import { HK_CENTER, START_ZOOM } from './features/map/mapStyle'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
@@ -109,6 +112,8 @@ function resolveFromSettings(s: GuideSettings): ThemeName {
  */
 export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
+  /** v1.1：載入器是否已完全結束（可隱藏）。 */
+  const [loaderDone, setLoaderDone] = useState(false)
   const [selected, setSelected] = useState<PoiPoint | null>(null)
   /** v1.0：選取的地標（顯示地標卡片）。 */
   const [selectedLandmark, setSelectedLandmark] = useState<Landmark | null>(null)
@@ -247,6 +252,24 @@ export function App() {
   useUserLocationLayer(map, location.fix)
 
   const tracking = location.status === 'tracking'
+
+  // --- v1.1 載入流程：ASCII 地球 → 溶解 → 地圖 ---
+  const { loaded: mapLoaded } = useMapLoader({ map })
+  const [dissolving, setDissolving] = useState(false)
+
+  useEffect(() => {
+    if (mapLoaded && !dissolving && !loaderDone) {
+      setDissolving(true)
+    }
+  }, [mapLoaded, dissolving, loaderDone])
+
+  /** 溶解完成 → 鏡頭從世界視角緩動到香港，並隱藏載入器。 */
+  const handleDissolveComplete = useCallback(() => {
+    if (map) {
+      map.easeTo({ center: HK_CENTER, zoom: START_ZOOM, duration: 2000, essential: true })
+    }
+    setLoaderDone(true)
+  }, [map])
 
   // --- 自動到達偵測（S4）---
   const { candidate, dismiss } = useAutoCheckIn({
@@ -499,6 +522,14 @@ export function App() {
         buildingFilter={settings.buildingFilter}
       />
 
+      {!loaderDone && (
+        <AsciiGlobe
+          lang={lang}
+          dissolving={dissolving}
+          onDissolveComplete={handleDissolveComplete}
+        />
+      )}
+
       {districts.error && (
         <div className="map-overlay toast toast-error" role="alert">
           {districts.error}
@@ -529,7 +560,6 @@ export function App() {
       </div>
 
       <div className="map-overlay view-toggle-wrap">
-        <ViewToggle map={map} lang={lang} />
         <button
           type="button"
           className="view-toggle view-toggle-text"

@@ -25,6 +25,9 @@ export const HK_JURISDICTION_URL = './data/hk-jurisdiction.json'
 /** 遮罩 source 與圖層 id。 */
 export const OUTSIDE_SOURCE = 'hk-outside-mask'
 export const OUTSIDE_LAYER = 'hk-outside-mask-layer'
+/** 香港管轄範圍（正形）source 與圖層 id。 */
+export const INSIDE_SOURCE = 'hk-inside'
+export const INSIDE_LAYER = 'hk-inside-lift-layer'
 
 /** 全球矩形（Web Mercator 的有效緯度範圍約 ±85）。 */
 const WORLD_BOUNDS = [-180, -85, 180, 85]
@@ -114,8 +117,16 @@ export function useOutsideMask(
 
     const apply = (hkGeojson: unknown) => {
       const src = map.getSource(OUTSIDE_SOURCE) as GeoJSONSource | undefined
+      const insideSrc = map.getSource(INSIDE_SOURCE) as GeoJSONSource | undefined
       if (!src) return false
       src.setData(buildOutsideMask(hkGeojson) as never)
+      // 香港管轄範圍本身（正形）—— 供深色模式提亮層使用
+      if (insideSrc) {
+        insideSrc.setData({
+          type: 'FeatureCollection',
+          features: [{ type: 'Feature', properties: {}, geometry: hkGeojson }],
+        } as never)
+      }
       appliedRef.current = true
       setStatus('ready')
       setError(null)
@@ -156,6 +167,10 @@ export function useOutsideMask(
     const apply = () => {
       if (!map.getLayer(OUTSIDE_LAYER)) return false
       map.setLayoutProperty(OUTSIDE_LAYER, 'visibility', enabled ? 'visible' : 'none')
+      // 提亮層與遮罩層同步（關閉境外淡化時也不需要提亮）
+      if (map.getLayer(INSIDE_LAYER)) {
+        map.setLayoutProperty(INSIDE_LAYER, 'visibility', enabled ? 'visible' : 'none')
+      }
       return true
     }
     if (apply()) return
