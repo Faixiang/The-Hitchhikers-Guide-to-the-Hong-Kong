@@ -131,8 +131,8 @@ export const zhHans: Messages = {
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D 视角的山峦起伏。关闭可减少网络请求，首屏更快',
   'lang.choose': '选择语言',
-  'lang.bilingual': '双语标注',
-  'lang.bilingualHint': '地名显示为「中文 · English」',
+  'lang.englishLabels': '英文标注',
+  'lang.englishLabelsHint': '在地名旁加上英文名',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

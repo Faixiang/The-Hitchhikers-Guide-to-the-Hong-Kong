@@ -138,7 +138,7 @@ export interface GuideSettings {
   /** 是否載入地形（3D 視角的山巒起伏）。關閉可省下約 17 個請求。 */
   showTerrain: boolean
   /** 地名是否雙語（顯示「中文 · English」）。僅對非英文主語言有效。 */
-  bilingualLabels: boolean
+  englishLabels: boolean
 
   // --- 語言（設計規格 §6）---
   /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
@@ -158,7 +158,7 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   showDistricts: true,
   dimOutside: true,
   showTerrain: true,
-  bilingualLabels: false,
+  englishLabels: false,
   lang: null,
 }
 
@@ -237,10 +237,10 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       typeof raw.dimOutside === 'boolean' ? raw.dimOutside : DEFAULT_SETTINGS.dimOutside,
     showTerrain:
       typeof raw.showTerrain === 'boolean' ? raw.showTerrain : DEFAULT_SETTINGS.showTerrain,
-    bilingualLabels:
-      typeof raw.bilingualLabels === 'boolean'
-        ? raw.bilingualLabels
-        : DEFAULT_SETTINGS.bilingualLabels,
+    englishLabels:
+      typeof raw.englishLabels === 'boolean'
+        ? raw.englishLabels
+        : DEFAULT_SETTINGS.englishLabels,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
   }

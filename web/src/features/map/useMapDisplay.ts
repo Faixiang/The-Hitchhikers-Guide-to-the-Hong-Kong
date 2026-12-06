@@ -67,7 +67,7 @@ export function useMapTheme(map: MapLibreMap | null, theme: ThemeName): void {
 export function useMapLanguage(
   map: MapLibreMap | null,
   lang: Lang,
-  bilingual = false,
+  englishLabels = false,
 ): void {
   useEffect(() => {
     if (!map) return
@@ -79,7 +79,7 @@ export function useMapLanguage(
         // POI 層（pois-*）由官方中文名索引處理（useOfficialNames），
         // 這裡只改地名層 —— 否則會覆蓋掉索引的 match 表達式。
         if (id.startsWith('pois-')) continue
-        map.setLayoutProperty(id, 'text-field', labelExpression(lang, bilingual))
+        map.setLayoutProperty(id, 'text-field', labelExpression(lang, englishLabels))
         n += 1
       }
       // 自建 POI 標註（已打卡 / 未打卡）
@@ -102,7 +102,7 @@ export function useMapLanguage(
       map.off('load', onLoad)
       map.off('styledata', onLoad)
     }
-  }, [map, lang, bilingual])
+  }, [map, lang, englishLabels])
 }
 
 /**

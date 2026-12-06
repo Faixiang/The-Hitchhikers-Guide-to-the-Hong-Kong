@@ -169,7 +169,7 @@ export function App() {
   useOfficialNames(map)
   // 語言表達式在官方名稱索引之後套用 —— 索引只處理 POI 層，
   // 地名層由 labelExpression 處理（底圖 name:zh 覆蓋率 96.5%）
-  useMapLanguage(map, lang, settings.bilingualLabels)
+  useMapLanguage(map, lang, settings.englishLabels)
 
   const {
     dataset,
@@ -468,9 +468,9 @@ export function App() {
   )
 
   /** 切換雙語標註。 */
-  const handleChangeBilingual = useCallback(
-    (bilingual: boolean) => {
-      handleSettingsChange({ ...settings, bilingualLabels: bilingual })
+  const handleChangeEnglishLabels = useCallback(
+    (englishLabels: boolean) => {
+      handleSettingsChange({ ...settings, englishLabels: englishLabels })
     },
     [settings, handleSettingsChange],
   )
@@ -491,7 +491,7 @@ export function App() {
     <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
       <GuideMap
         terrain={settings.showTerrain}
-        bilingual={settings.bilingualLabels}
+        englishLabels={settings.englishLabels}
         onReady={setMap}
         exposeAs="__wanyouMap"
         theme={theme}
@@ -541,9 +541,9 @@ export function App() {
         </button>
         <LanguagePicker
           lang={lang}
-          bilingual={settings.bilingualLabels}
+          englishLabels={settings.englishLabels}
           onChangeLang={handleChangeLang}
-          onChangeBilingual={handleChangeBilingual}
+          onChangeEnglishLabels={handleChangeEnglishLabels}
         />
       </div>
 

@@ -135,8 +135,8 @@ export const en: Messages = {
   'settings.showTerrain': 'Terrain',
   'settings.showTerrainHint': 'Hills in 3D view. Turning it off reduces network requests and speeds up first load',
   'lang.choose': 'Choose language',
-  'lang.bilingual': 'Bilingual labels',
-  'lang.bilingualHint': 'Show place names as "中文 · English"',
+  'lang.englishLabels': 'English labels',
+  'lang.englishLabelsHint': 'Add English names next to local names',
 
   'settings.theme': 'Theme',
   'settings.themeAuto': 'Auto (by time)',

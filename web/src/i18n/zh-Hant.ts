@@ -143,8 +143,8 @@ export const zhHant = {
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D 視角的山巒起伏。關閉可減少網路請求，首屏更快',
   'lang.choose': '選擇語言',
-  'lang.bilingual': '雙語標註',
-  'lang.bilingualHint': '地名顯示為「中文 · English」',
+  'lang.englishLabels': '英文標註',
+  'lang.englishLabelsHint': '在地名旁加上英文名',
 
   'settings.theme': '主題',
   'settings.themeAuto': '自動（依時間）',

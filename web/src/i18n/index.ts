@@ -199,20 +199,28 @@ export const LANG_NAME_FIELDS: Record<Lang, string[]> = {
  * 產生底圖標註的 MapLibre text-field 表達式。
  *
  * @param lang 主語言
- * @param bilingual 是否附加英文名（雙語模式）
+ * @param withEnglish 是否加上英文名（英文標註開關）
  *
- * ## 雙語模式的拼接
+ * ## 「英文標註」的含義
  *
- * 舊版（v0.2 之前）曾把中英拼接在一起，實測有兩個問題：
+ * 主語言是中文或日文時，可選擇在地名旁加上英文名：
+ * `大帽山 · Tai Mo Shan`。
+ *
+ * **中文介面不需要雙語** —— 中文名永遠是主體，開關只控制「要不要額外加英文」；
+ * 簡體介面也是一樣（簡體 + 英文，而非簡繁雙語）。
+ *
+ * 英文主語言時此開關無作用（本身就是英文）。
+ *
+ * ## 拼接方式的取捨
+ *
+ * 舊版（v0.2 之前）曾把中英直接相鄰拼接，實測有兩個問題：
  * 1. 英文名重複出現（例如「M+」顯示成兩行「M+」）
  * 2. 密集區域大幅增加標註高度，難以閱讀
  *
- * 因此 v0.2 改為單語。v1.0 重新提供雙語選項，但**改用分隔符拼接**
- * （`中文 · English`）而非直接相鄰，避免上述問題；
- * 且英文只取 `name:latin`（純英文名），不會出現「馬鞍山 Ma On Shan」這種
- * 已含中文的欄位被重複拼接。
+ * 因此改用分隔符拼接（` · `），並且英文只取 `name:latin`（純英文名），
+ * 不會出現「馬鞍山 Ma On Shan」這種已含中文的欄位被重複拼接。
  */
-export function labelExpression(lang: Lang, bilingual = false): unknown[] {
+export function labelExpression(lang: Lang, withEnglish = false): unknown[] {
   const fields = LANG_NAME_FIELDS[lang]
 
   // 單語：coalesce 回退鏈
@@ -220,10 +228,8 @@ export function labelExpression(lang: Lang, bilingual = false): unknown[] {
   for (const f of fields) single.push(['get', f])
   single.push(['get', 'name'])
 
-  if (!bilingual) return single
-
-  // 雙語：主語言 · 英文（僅當主語言不是英文時）
-  if (lang === 'en') return single
+  // 英文主語言：本身就是英文，不需要額外加
+  if (!withEnglish || lang === 'en') return single
 
   const latin = ['coalesce', ['get', 'name:latin'], ['get', 'name:en']]
 

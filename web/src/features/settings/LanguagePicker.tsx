@@ -19,11 +19,11 @@ export interface LanguagePickerProps {
   /** 目前語言。 */
   lang: Lang
   /** 是否雙語標註。 */
-  bilingual: boolean
+  englishLabels: boolean
   /** 切換語言。 */
   onChangeLang: (lang: Lang) => void
   /** 切換雙語標註。 */
-  onChangeBilingual: (bilingual: boolean) => void
+  onChangeEnglishLabels: (englishLabels: boolean) => void
 }
 
 /** 語言在選單中的顯示順序。 */
@@ -31,9 +31,9 @@ const LANG_ORDER: readonly Lang[] = ['zh-Hant', 'zh-Hans', 'en', 'ja']
 
 export function LanguagePicker({
   lang,
-  bilingual,
+  englishLabels,
   onChangeLang,
-  onChangeBilingual,
+  onChangeEnglishLabels,
 }: LanguagePickerProps) {
   const [open, setOpen] = useState(false)
   const rootRef = useRef<HTMLDivElement>(null)
@@ -97,17 +97,17 @@ export function LanguagePicker({
 
           <div className="lang-picker-divider" role="separator" />
 
-          <label className="lang-picker-bilingual">
+          <label className="lang-picker-english">
             <span className="lang-picker-item-name">
-              {t('lang.bilingual', lang)}
+              {t('lang.englishLabels', lang)}
             </span>
             <input
               type="checkbox"
-              checked={bilingual}
-              onChange={(e) => onChangeBilingual(e.target.checked)}
+              checked={englishLabels}
+              onChange={(e) => onChangeEnglishLabels(e.target.checked)}
             />
           </label>
-          <p className="lang-picker-bilingual-hint">{t('lang.bilingualHint', lang)}</p>
+          <p className="lang-picker-english-hint">{t('lang.englishLabelsHint', lang)}</p>
         </div>
       )}
     </div>

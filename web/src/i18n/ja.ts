@@ -140,8 +140,8 @@ export const ja: Messages = {
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D ビューでの山の起伏。オフにすると通信量が減り、初回表示が速くなります',
   'lang.choose': '言語を選択',
-  'lang.bilingual': '二言語ラベル',
-  'lang.bilingualHint': '地名を「中文 · English」で表示します',
+  'lang.englishLabels': '英語ラベル',
+  'lang.englishLabelsHint': '地名の横に英語名を併記します',
 
   'settings.theme': 'テーマ',
   'settings.themeAuto': '自動（時刻による）',

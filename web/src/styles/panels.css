@@ -1375,7 +1375,7 @@
   background: var(--border-subtle);
 }
 
-.lang-picker-bilingual {
+.lang-picker-english {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1386,11 +1386,11 @@
   cursor: pointer;
 }
 
-.lang-picker-bilingual:hover {
+.lang-picker-english:hover {
   background: var(--surface-raised);
 }
 
-.lang-picker-bilingual-hint {
+.lang-picker-english-hint {
   margin: 0 9px 4px;
   font-size: 11px;
   line-height: 1.5;

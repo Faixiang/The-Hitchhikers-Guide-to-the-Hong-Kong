@@ -224,13 +224,13 @@ describe('labelExpression', () => {
     expect(LANG_NAME_FIELDS['zh-Hant']).toContain('name:zh-Hant')
   })
 
-  it('單語模式不得出現 concat', () => {
+  it('未開啟英文標註時不得出現 concat', () => {
     for (const lang of ['zh-Hant', 'zh-Hans', 'en', 'ja'] as const) {
       expect(JSON.stringify(labelExpression(lang, false))).not.toContain('concat')
     }
   })
 
-  it('雙語模式以分隔符拼接，且僅非英文語言生效', () => {
+  it('英文標註以分隔符拼接，且僅非英文語言生效', () => {
     const zh = JSON.stringify(labelExpression('zh-Hant', true))
     expect(zh).toContain('concat')
     expect(zh).toContain('name:latin')
