@@ -91,7 +91,7 @@ describe('unlockStorage 讀寫', () => {
   })
 
   it('可寫入並讀回', () => {
-    const state = { landmarks: ['a'], districts: ['A' as const], explore: 3 }
+    const state = { landmarks: ['a'], districts: ['A' as const], explore: 3, visitedDistricts: [] }
     expect(saveUnlockedState(state)).toBe(true)
     expect(loadUnlockedState()).toEqual(state)
   })
@@ -102,7 +102,7 @@ describe('unlockStorage 讀寫', () => {
   })
 
   it('可清除', () => {
-    saveUnlockedState({ landmarks: ['a'], districts: [], explore: 1 })
+    saveUnlockedState({ landmarks: ['a'], districts: [], explore: 1, visitedDistricts: [] })
     clearUnlockedState()
     expect(loadUnlockedState()).toEqual(emptyUnlockedState())
   })

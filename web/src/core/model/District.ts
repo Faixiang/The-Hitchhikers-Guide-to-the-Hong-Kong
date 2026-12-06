@@ -117,11 +117,18 @@ export interface UnlockedState {
   districts: DistrictCode[]
   /** 探索度餘額（由已解鎖地標授予的總和）。 */
   explore: number
+  /**
+   * 已授予定位探索度的地區（v1.1）。
+   *
+   * 定位所在區時授予一次探索度；記錄於此以避免重複授予。
+   * 選填 —— 舊資料（v1.0）沒有此欄位。
+   */
+  visitedDistricts?: DistrictCode[]
 }
 
 /** 建立空的解鎖狀態。 */
 export function emptyUnlockedState(): UnlockedState {
-  return { landmarks: [], districts: [], explore: 0 }
+  return { landmarks: [], districts: [], explore: 0, visitedDistricts: [] }
 }
 
 /**
@@ -168,6 +175,61 @@ export interface UnlockResult {
   isNew: boolean
   /** 這次解鎖新打開的地區。 */
   newlyUnlockedDistricts: DistrictCode[]
+}
+
+/**
+ * 取得探索度的授予比例（門檻的 60%）。
+ */
+export function locationExploreGrant(requiredExplore: number): number {
+  return Math.max(1, Math.ceil(requiredExplore * 0.6))
+}
+
+/**
+ * 定位探索度授予（v1.1）。
+ *
+ * 使用者確認「兩個探索度來源」：地標解鎖 + 定位所在區。
+ *
+ * 規則：
+ * - 首次定位在某區 → 該區獲得 `ceil(requiredExplore × 0.6)` 的探索度
+ * - 同一區不重複授予（以 `visitedDistricts` 記錄）
+ * - 累積到門檻 → 該區解鎖
+ *
+ * @param state 目前狀態
+ * @param districtCode 定位所在的區
+ * @param districts 十八區定義（查門檻）
+ * @param landmarks 全部地標（重算各區探索度）
+ */
+export function grantLocationExplore(
+  state: UnlockedState,
+  districtCode: DistrictCode,
+  districts: readonly District[],
+  landmarks: readonly Landmark[],
+): { state: UnlockedState; granted: number } {
+  // 已授予過 → 不重複
+  if ((state.visitedDistricts ?? []).includes(districtCode)) {
+    return { state, granted: 0 }
+  }
+
+  const district = districts.find((d) => d.id === districtCode)
+  if (!district) return { state, granted: 0 }
+
+  const granted = locationExploreGrant(district.requiredExplore)
+
+  // 記錄已訪問 + 累加探索度
+  const next: UnlockedState = {
+    ...state,
+    explore: state.explore + granted,
+    visitedDistricts: [...(state.visitedDistricts ?? []), districtCode],
+    districts: [...state.districts],
+  }
+
+  // 檢查是否因此解鎖該區
+  const earned = districtExplore(next, landmarks, districtCode)
+  if (earned >= district.requiredExplore && !next.districts.includes(districtCode)) {
+    next.districts.push(districtCode)
+  }
+
+  return { state: next, granted }
 }
 
 /**

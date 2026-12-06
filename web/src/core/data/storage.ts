@@ -139,6 +139,8 @@ export interface GuideSettings {
   showTerrain: boolean
   /** 地名是否雙語（顯示「中文 · English」）。僅對非英文主語言有效。 */
   englishLabels: boolean
+  /** 是否啟用指南針（顯示裝置方位角）。預設關閉 —— iOS 需使用者授權。 */
+  showCompass: boolean
 
   // --- 語言（設計規格 §6）---
   /** 手動指定的語言；null 表示依瀏覽器自動偵測。 */
@@ -159,6 +161,7 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   dimOutside: true,
   showTerrain: true,
   englishLabels: false,
+  showCompass: false,
   lang: null,
 }
 
@@ -241,6 +244,8 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       typeof raw.englishLabels === 'boolean'
         ? raw.englishLabels
         : DEFAULT_SETTINGS.englishLabels,
+    showCompass:
+      typeof raw.showCompass === 'boolean' ? raw.showCompass : DEFAULT_SETTINGS.showCompass,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
   }

@@ -329,6 +329,17 @@ export function SettingsPanel({
               onChange={(e) => onSettingsChange({ ...settings, showTerrain: e.target.checked })}
             />
           </label>
+          <label className="settings-switch">
+            <span>
+              <span className="settings-switch-label">{t('settings.showCompass', lang)}</span>
+              <span className="settings-hint">{t('settings.showCompassHint', lang)}</span>
+            </span>
+            <input
+              type="checkbox"
+              checked={settings.showCompass}
+              onChange={(e) => onSettingsChange({ ...settings, showCompass: e.target.checked })}
+            />
+          </label>
         </section>
 
         {/* 備份 */}

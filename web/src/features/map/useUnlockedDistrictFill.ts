@@ -43,19 +43,26 @@ export function buildDistrictFillExpression(
 /**
  * 建立邊界線運算式：已解鎖 → 專屬線色；未解鎖 → 統一的淡線（輪廓常駐）。
  */
+/**
+ * 建立邊界線運算式。
+ *
+ * v1.1：十八區**一律使用各自的專屬邊界色**（使用者反饋「給 18 區每個區的
+ * 邊界加上屬於自己的顏色，方便區分」）。
+ *
+ * 已解鎖與未解鎖的區別改由**填色**表達（已解鎖才有專屬填色），
+ * 邊界線則一律可見且各區有別 —— 這也符合 §2.6「只顯示輪廓」。
+ */
 export function buildDistrictLineExpression(
   theme: ThemeName,
-  unlocked: ReadonlySet<string>,
+  _unlocked: ReadonlySet<string>,
 ): unknown[] {
   const cases: unknown[] = ['case']
   for (const code of DISTRICT_CODES) {
-    if (unlocked.has(code)) {
-      cases.push(['==', ['get', 'DC_CODE'], code], districtLineColor(code, theme))
-    }
+    cases.push(['==', ['get', 'DC_CODE'], code], districtLineColor(code, theme))
   }
   // 保底條件（永不命中）—— 滿足 case 至少 3 個參數的要求
   cases.push(['==', ['get', 'DC_CODE'], ''], districtLineColor(DISTRICT_CODES[0]!, theme))
-  // 未解鎖地區：統一的淡線，確保輪廓可見（§2.6）
+  // 未知區碼：淡灰
   cases.push(theme === 'dark' ? 'rgba(240, 238, 233, 0.35)' : 'rgba(90, 90, 84, 0.30)')
   return cases
 }

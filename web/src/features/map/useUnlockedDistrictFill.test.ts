@@ -44,16 +44,19 @@ describe('buildDistrictFillExpression', () => {
 })
 
 describe('buildDistrictLineExpression', () => {
-  it('未解鎖地區仍有淡線（輪廓常駐）', () => {
+  it('十八區一律使用各自的專屬邊界色（v1.1）', () => {
     const e = buildDistrictLineExpression('light', new Set())
-    expect(e).toHaveLength(4)
-    expect(typeof e[3]).toBe('string')
-    expect(e[3]).toContain('rgba')
+    // ['case', cond1, color1, cond2, color2, ..., fallbackCond, fallback, default]
+    // 18 區 → 36 個參數 + 保底 2 + 預設 1 = 40
+    expect(e).toHaveLength(40)
+    // 未解鎖的區也有專屬色（條件只是比對 DC_CODE）
+    expect(JSON.stringify(e[1])).toContain('DC_CODE')
   })
 
-  it('已解鎖地區用專屬線色', () => {
-    const e = buildDistrictLineExpression('light', new Set(['A']))
-    expect(e).toHaveLength(6)
+  it('已解鎖地區同樣使用專屬線色（長度一致）', () => {
+    const unlocked = buildDistrictLineExpression('light', new Set(['A']))
+    const all = buildDistrictLineExpression('light', new Set())
+    expect(unlocked).toHaveLength(all.length)
   })
 
   it('深色主題的預設線色較亮', () => {

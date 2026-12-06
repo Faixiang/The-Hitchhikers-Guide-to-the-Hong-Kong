@@ -140,15 +140,35 @@ export function districtColor(code: string, theme: ThemeName = 'light'): string 
 /**
  * 取得某區在指定主題下的邊界線色。
  *
- * 深色主題：统一半透明白線。
- * 明亮主題：依填色深淺調變 alpha，讓相鄰區的邊界在視覺上可區分。
+ * v1.1：十八區**各有專屬邊界色**（使用者反饋「給 18 區每個區的邊界加上
+ * 屬於自己的顏色，方便區分」）。
+ *
+ * - 明亮主題：該區填色的**深色版本**（加深 22%），在米白底上清楚可辨
+ * - 深色主題：該區填色的**淺色版本**（提亮 35%），在深底上清楚可辨
+ *
+ * 不再用共用的 alpha 變化 —— 那讓所有區的邊界線幾乎一樣。
  */
 export function districtLineColor(code: string, theme: ThemeName = 'light'): string {
-  if (theme === 'dark') return 'rgba(240, 238, 233, 0.55)'
-  // 以區碼產生穩定的 alpha 變化（0.35–0.6），避免所有邊界線一模一樣
-  const idx = DISTRICT_CODES.indexOf(code as DistrictCode)
-  const alpha = idx < 0 ? 0.45 : 0.35 + (idx % 4) * 0.08
-  return `rgba(20, 22, 26, ${alpha.toFixed(2)})`
+  const base = districtColor(code, theme)
+  const factor = theme === 'dark' ? 1.35 : 0.78
+  return shadeColor(base, factor)
+}
+
+/**
+ * 調整十六進位色值的明度。
+ *
+ * @param hex 形如 '#E8C4A0'
+ * @param factor 1 = 不變；<1 變暗；>1 變亮
+ */
+function shadeColor(hex: string, factor: number): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  if (!m) return hex
+  const num = parseInt(m[1]!, 16)
+  const r = Math.min(255, Math.round(((num >> 16) & 0xff) * factor))
+  const g = Math.min(255, Math.round(((num >> 8) & 0xff) * factor))
+  const b = Math.min(255, Math.round((num & 0xff) * factor))
+  const to2 = (v: number) => v.toString(16).padStart(2, '0')
+  return `#${to2(r)}${to2(g)}${to2(b)}`
 }
 
 /** 取得全部十八區的配色表（供圖例使用）。 */

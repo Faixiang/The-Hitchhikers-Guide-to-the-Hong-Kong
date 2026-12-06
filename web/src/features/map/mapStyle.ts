@@ -36,12 +36,41 @@ import {
   userLayer,
   userSource,
 } from './userLayer'
+import { COMPASS_LAYER } from './useCompassLayer'
+import { DISTRICT_TINT_LAYER, DISTRICT_TINT_SOURCE } from './useDistrictTint'
 
 /** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
 export const HK_CENTER: [number, number] = [114.1772, 22.3027]
 
 /** 初始縮放級別。 */
 export const START_ZOOM = 11
+
+/**
+ * 地圖範圍鎖定（v1.1）。
+ *
+ * ## 縮放上下限
+ *
+ * - 上限 z14：底圖（OpenFreeMap planet）實際只到 z14，超過會請求不存在的瓦片。
+ * - 下限 z2：ASCII 地球溶解動畫的起點（世界視角）。
+ *
+ * ## 軟邊界
+ *
+ * `maxBounds` 是**軟邊界** —— 拖出範圍時地圖會自動拉回，
+ * 而不是硬彈回去。因此邊界要比香港實際範圍略寬，
+ * 否則使用者會覺得「地圖卡住」。
+ *
+ * 範圍取香港陸地界線（hk-land.json）的外接矩形再放大：
+ * 陸地 lng[113.817, 114.502] lat[22.137, 22.568]
+ * → 加上 0.15° 的緩衝 → lng[113.67, 114.65] lat[21.99, 22.72]
+ */
+export const MIN_ZOOM = 2
+export const MAX_ZOOM = 14
+
+/** 地圖的軟邊界（[西南角, 東北角]）。 */
+export const HK_MAX_BOUNDS: [[number, number], [number, number]] = [
+  [113.67, 21.99],
+  [114.65, 22.72],
+]
 
 /** 3D 俯仰視角的預設角度。 */
 export const DEFAULT_PITCH = 55
@@ -201,6 +230,16 @@ export function buildStyle(
       },
       // 使用者位置（S4）：由 useUserLocationLayer 動態寫入
       [USER_SOURCE]: userSource(),
+      // 指南針（v1.1）：由 useCompassLayer 動態寫入
+      compass: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
+      // 定位範圍的區域色光暈（v1.1）：由 useDistrictTint 動態寫入
+      [DISTRICT_TINT_SOURCE]: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
       // 十八區邊界（S8）：由 useDistrictsLayer 動態寫入
       districts: {
         type: 'geojson',
@@ -445,10 +484,44 @@ export function buildStyle(
           'text-halo-width': 1.6,
         },
       },
+      // --- 定位光暈（v1.1）---
+      // 疊在 3D 建築之上：讓定位範圍內的建築呈現地區色。
+      {
+        id: DISTRICT_TINT_LAYER,
+        type: 'fill',
+        source: DISTRICT_TINT_SOURCE,
+        paint: {
+          'fill-color': c.accentLit,
+          'fill-opacity': 0.28,
+        },
+      },
       // --- 使用者位置（S4）---
       // 精度圈在標記之下，避免遮住藍點
       userAccuracyLayer(),
       userLayer(),
+      // --- 指南針（v1.1）---
+      // 小圓盤 + N 字，依裝置方位角旋轉。
+      // 偏移到使用者位置的正上方（symbol-placement: point + offset）。
+      {
+        id: COMPASS_LAYER,
+        type: 'symbol',
+        source: 'compass',
+        layout: {
+          'text-field': 'N',
+          'text-font': ['Noto Sans Regular'],
+          'text-size': 11,
+          'text-rotate': ['-', ['get', 'heading']],
+          'text-rotation-alignment': 'map',
+          'text-allow-overlap': true,
+          'text-ignore-placement': true,
+          'text-offset': [0, -1.4],
+        },
+        paint: {
+          'text-color': c.accentLit,
+          'text-halo-color': c.labelHalo,
+          'text-halo-width': 1.4,
+        },
+      },
     ],
   }
 

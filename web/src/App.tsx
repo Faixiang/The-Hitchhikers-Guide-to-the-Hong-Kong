@@ -22,6 +22,10 @@ import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
+import { useCompass } from './features/location/useCompass'
+import { useCompassLayer } from './features/map/useCompassLayer'
+import { useDistrictTint } from './features/map/useDistrictTint'
+import { useDistrictAt } from './core/data/districtAt'
 import { useUnlockedDistrictFill } from './features/map/useUnlockedDistrictFill'
 import { useMapPitch } from './features/map/useMapDisplay'
 import { useBasemapPoiUnlockVisibility } from './features/map/useBasemapPoiVisibility'
@@ -193,6 +197,7 @@ export function App() {
     clearAllCheckIns,
     replaceCheckIns,
     reloadDataset,
+    grantLocationExploreDistrict,
   } = useAppState()
 
   const points = useEnabledPoints(dataset)
@@ -252,6 +257,36 @@ export function App() {
   useUserLocationLayer(map, location.fix)
 
   const tracking = location.status === 'tracking'
+
+  // --- v1.1 指南針（僅顯示方位角，不旋轉地圖）---
+  const compass = useCompass({ enabled: settings.showCompass })
+  useCompassLayer({ map, fix: location.fix, heading: compass.heading })
+
+  // --- v1.1 定位所在區 ---
+  const currentDistrict = useDistrictAt(
+    location.fix?.lat ?? null,
+    location.fix?.lng ?? null,
+  )
+
+  // --- v1.1 定位範圍的區域色光暈 ---
+  useDistrictTint({
+    map,
+    fix: location.fix,
+    district: currentDistrict,
+    pitch: mapPitch,
+    theme,
+  })
+
+  // --- v1.1 定位探索度授予 ---
+  // 首次定位在某區 → 該區獲得比例探索度（同一區不重複授予）
+  useEffect(() => {
+    if (!currentDistrict) return
+    const granted = grantLocationExploreDistrict(currentDistrict)
+    if (granted > 0) {
+      const name = findDistrict(currentDistrict)?.name ?? currentDistrict
+      setDistrictToast(t('unlock.locationGranted', lang, { amount: String(granted), name }))
+    }
+  }, [currentDistrict, grantLocationExploreDistrict, lang])
 
   // --- v1.1 載入流程：ASCII 地球 → 溶解 → 地圖 ---
   const { loaded: mapLoaded } = useMapLoader({ map })

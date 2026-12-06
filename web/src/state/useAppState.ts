@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ExploreCalculator } from '../core/explore/Explore'
 import {
   applyUnlock,
@@ -36,6 +36,9 @@ import {
 } from '../core/model/Model'
 import {
   emptyUnlockedState,
+  grantLocationExplore,
+  locationExploreGrant,
+  type DistrictCode,
   type Landmark,
   type UnlockedState,
 } from '../core/model/District'
@@ -106,6 +109,13 @@ export interface AppActions {
   undoUnlock: (landmarkId: string) => void
   /** 清空全部解鎖狀態。 */
   clearAllUnlocks: () => void
+  /**
+   * 授予某區的定位探索度（v1.1）。
+   *
+   * 首次定位在某區時呼叫；同一區不重複授予。
+   * 回傳授予的數量（0 表示已授予過或區不存在）。
+   */
+  grantLocationExploreDistrict: (districtCode: DistrictCode) => number
 }
 
 const EMPTY_PROGRESS: ExploreProgress = {
@@ -114,6 +124,19 @@ const EMPTY_PROGRESS: ExploreProgress = {
   total: 0,
   ratio: null,
   percentLabel: '—',
+}
+
+/**
+ * 定位授予量對照表（區碼 → 授予的探索度）。
+ *
+ * 探索度重算時需要把這部分加回去。
+ */
+function locationGrantMap(): Record<string, number> {
+  const map: Record<string, number> = {}
+  for (const d of DISTRICTS) {
+    map[d.id] = locationExploreGrant(d.requiredExplore)
+  }
+  return map
 }
 
 /** 依 region.order 排序的區域探索度，附區域名稱。 */
@@ -141,6 +164,13 @@ export function useAppState(): AppState & AppActions {
   const [checkIns, setCheckIns] = useState<CheckIn[]>(() => loadCheckIns())
   const [landmarks, setLandmarks] = useState<Landmark[]>([])
   const [unlocked, setUnlocked] = useState<UnlockedState>(() => emptyUnlockedState())
+  /** 解鎖狀態的同步鏡像 —— 供需要讀取「當下值」的同步流程使用。 */
+  const unlockedRef = useRef<UnlockedState>(unlocked)
+
+  // 鏡像同步（每次 state 變更後更新 ref）
+  useEffect(() => {
+    unlockedRef.current = unlocked
+  }, [unlocked])
   const [loading, setLoading] = useState(true)
   /** 重新載入資料集的觸發計數。 */
   const [datasetReloadKey, setDatasetReloadKey] = useState(0)
@@ -182,8 +212,9 @@ export function useAppState(): AppState & AppActions {
       if (cancelled) return
       setLandmarks(lms)
       // 地標載入後校正探索度（授予值可能隨資料更新而變動）
+      // ⚠️ 必須帶上定位授予量 —— 否則會把定位得來的探索度清零。
       setUnlocked((prev) => {
-        const next = recomputeExplore(prev, grantMap(lms))
+        const next = recomputeExplore(prev, grantMap(lms), locationGrantMap())
         saveUnlockedState(next)
         return next
       })
@@ -290,6 +321,21 @@ export function useAppState(): AppState & AppActions {
     setUnlocked(emptyUnlockedState())
   }, [])
 
+  const grantLocationExploreDistrict = useCallback(
+    (districtCode: DistrictCode): number => {
+      // 先用目前狀態算一次（同步），才能正確回傳授予量給呼叫端。
+      // setUnlocked 的 updater 是非同步的，不能從裡面取值。
+      const current = unlockedRef.current
+      const result = grantLocationExplore(current, districtCode, DISTRICTS, landmarks)
+      if (result.granted === 0) return 0
+      unlockedRef.current = result.state
+      setUnlocked(result.state)
+      saveUnlockedState(result.state)
+      return result.granted
+    },
+    [landmarks],
+  )
+
   return {
     dataset,
     datasetError,
@@ -310,6 +356,7 @@ export function useAppState(): AppState & AppActions {
     unlock,
     undoUnlock,
     clearAllUnlocks,
+    grantLocationExploreDistrict,
   }
 }
 

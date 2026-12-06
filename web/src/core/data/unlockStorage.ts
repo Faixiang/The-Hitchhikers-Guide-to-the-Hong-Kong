@@ -75,7 +75,17 @@ export function normalizeUnlockedState(raw: unknown): UnlockedState {
       ? Math.max(0, Math.trunc(o.explore))
       : 0
 
-  return { landmarks, districts, explore }
+  // 已授予定位探索度的區（v1.1）
+  const visitedDistricts: DistrictCode[] = []
+  if (Array.isArray(o.visitedDistricts)) {
+    for (const v of o.visitedDistricts) {
+      if (typeof v === 'string' && VALID_CODES.has(v) && !visitedDistricts.includes(v as DistrictCode)) {
+        visitedDistricts.push(v as DistrictCode)
+      }
+    }
+  }
+
+  return { landmarks, districts, explore, visitedDistricts }
 }
 
 /** 讀取解鎖狀態。資料損毀時回傳空狀態而非拋錯。 */
@@ -92,14 +102,24 @@ export function saveUnlockedState(state: UnlockedState): boolean {
  * 依已解鎖地標的授予值重算探索度總額。
  *
  * 用於資料損毀、或地標表更新後（授予值變動）的校正。
+ *
+ * ## 定位授予的探索度（v1.1）
+ *
+ * 定位所在區也會授予探索度（`grantLocationExplore`），但那筆不在地標清單裡。
+ * 因此重算時必須把「已訪問區的授予量」加回去，否則會把定位得來的探索度清零。
  */
 export function recomputeExplore(
   state: UnlockedState,
   grants: Readonly<Record<string, number>>,
+  locationGrants: Readonly<Record<string, number>> = {},
 ): UnlockedState {
   let sum = 0
   for (const id of state.landmarks) {
     sum += grants[id] ?? 0
+  }
+  // 加上定位授予的部分
+  for (const code of state.visitedDistricts ?? []) {
+    sum += locationGrants[code] ?? 0
   }
   return { ...state, explore: sum }
 }

@@ -7,6 +7,9 @@ import type { BuildingFilterMode } from './buildingFilter'
 import {
   DEFAULT_SOURCES,
   HK_CENTER,
+  HK_MAX_BOUNDS,
+  MAX_ZOOM,
+  MIN_ZOOM,
   START_ZOOM,
   buildStyle,
   shouldExtrude,
@@ -112,6 +115,14 @@ export function GuideMap({
           attributionControl: { compact: true },
           // 保持畫布在裝置像素比下清晰
           canvasContextAttributes: { antialias: true },
+          // --- 範圍鎖定（v1.1）---
+          // maxBounds = 軟邊界：拖出範圍會被自動拉回（不是硬彈回）。
+          // 配合「境外全黑」，防止使用者迷失在純黑的世界裡。
+          maxBounds: HK_MAX_BOUNDS,
+          // 縮放上限 = 底圖實際可用層級（z14），避免請求不存在的瓦片；
+          // 下限 z2 是 ASCII 地球溶解動畫的起點。
+          maxZoom: MAX_ZOOM,
+          minZoom: MIN_ZOOM,
         })
 
         mapRef.current = map
