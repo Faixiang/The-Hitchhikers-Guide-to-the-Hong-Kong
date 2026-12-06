@@ -6,6 +6,11 @@ import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
  *
  * 需求：主題是香港，視線應聚焦在香港，境外需淡化。
  *
+ * v1.1：使用者反饋「海面不用劃入，黑色區域太突入了」——
+ * 因此遮罩改用**香港陸地界線**（hk-land.json，OSM relation 913110）
+ * 而非含海域的管轄範圍（hk-jurisdiction.json）。
+ * 境外（含境外海面）全部覆蓋為黑色，只有香港陸地保持可見。
+ *
  * 實作手法：MapLibre 的 fill-extrusion 不支援圖案，無法直接畫「黑白條紋」。
  * 因此採用**反向遮罩**策略：
  *
@@ -19,8 +24,12 @@ import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
  * 需 sprite 支援），目前的半透明遮罩已達成視覺目的且零額外資源。
  */
 
-/** 香港管轄範圍（含海域）GeoJSON 的路徑（相對於網站根）。 */
-export const HK_JURISDICTION_URL = './data/hk-jurisdiction.json'
+/**
+ * 香港**陸地**界線 GeoJSON 的路徑（相對於網站根）。
+ *
+ * v1.1 起改用此檔（不含海域）—— 使用者反饋海面不該被劃入黑色區。
+ */
+export const HK_LAND_URL = './data/hk-land.json'
 
 /** 遮罩 source 與圖層 id。 */
 export const OUTSIDE_SOURCE = 'hk-outside-mask'
@@ -35,19 +44,51 @@ const WORLD_BOUNDS = [-180, -85, 180, 85]
 export type OutsideMaskStatus = 'idle' | 'loading' | 'ready' | 'error'
 
 /**
- * 建立反向遮罩多邊形：世界矩形挖掉香港。
+ * 建立反向遮罩多邊形：世界矩形挖掉香港陸地。
+ *
+ * @param hkLand FeatureCollection（hk-land.json，含多個陸地環）
+ * @param singleGeometry 相容舊的單一 geometry 輸入
  *
  * 回傳 GeoJSON FeatureCollection。
+ *
+ * ## 多環的處理
+ *
+ * 香港陸地由多個環組成（香港島、九龍、新界、東涌、大嶼山⋯）。
+ * 全部作為**世界矩形的洞** —— 一次挖多個洞，得到一���挖掉所有陸地的多邊形。
  */
-export function buildOutsideMask(hkGeometry: unknown): Record<string, unknown> {
-  const hk = hkGeometry as {
-    type: string
-    coordinates: number[][][] | number[][][][]
-  }
-  const rings: number[][][] =
-    hk.type === 'Polygon' ? (hk.coordinates as number[][][]) : (hk.coordinates as number[][][][]).flat()
+export function buildOutsideMask(
+  hkLand: unknown,
+  singleGeometry?: unknown,
+): Record<string, unknown> {
+  // 收集所有環
+  const rings: number[][][] = []
 
-  // 外環 = 世界矩形；內環 = 香港（挖洞）
+  const collect = (geom: unknown) => {
+    if (!geom || typeof geom !== 'object') return
+    const g = geom as {
+      type?: string
+      coordinates?: number[][][] | number[][][][]
+      features?: unknown[]
+    }
+    if (g.features !== undefined) {
+      // FeatureCollection → 逐個 feature 的 geometry
+      for (const f of g.features) {
+        collect((f as { geometry?: unknown }).geometry)
+      }
+      return
+    }
+    if (g.type === 'Polygon') {
+      rings.push(...(g.coordinates as number[][][]))
+    } else if (g.type === 'MultiPolygon') {
+      for (const poly of g.coordinates as number[][][][]) {
+        rings.push(...poly)
+      }
+    }
+  }
+
+  collect(singleGeometry ?? hkLand)
+
+  // 外環 = 世界矩形；內環 = 香港陸地（挖洞）
   const worldRing: number[][] = [
     [WORLD_BOUNDS[0]!, WORLD_BOUNDS[1]!],
     [WORLD_BOUNDS[2]!, WORLD_BOUNDS[1]!],
@@ -80,21 +121,21 @@ export function buildOutsideMask(hkGeometry: unknown): Record<string, unknown> {
 /**
  * 模組層級的載入快取（理由同 useDistrictsLayer）。
  */
-let jurisdictionPromise: Promise<unknown> | null = null
+let landPromise: Promise<unknown> | null = null
 
-function fetchJurisdiction(): Promise<unknown> {
-  if (!jurisdictionPromise) {
-    jurisdictionPromise = fetch(HK_JURISDICTION_URL)
+function fetchLand(): Promise<unknown> {
+  if (!landPromise) {
+    landPromise = fetch(HK_LAND_URL)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
         return res.json()
       })
       .catch((e: unknown) => {
-        jurisdictionPromise = null
+        landPromise = null
         throw e
       })
   }
-  return jurisdictionPromise
+  return landPromise
 }
 
 /**
@@ -119,12 +160,19 @@ export function useOutsideMask(
       const src = map.getSource(OUTSIDE_SOURCE) as GeoJSONSource | undefined
       const insideSrc = map.getSource(INSIDE_SOURCE) as GeoJSONSource | undefined
       if (!src) return false
+
+      // 正形（香港陸地本身）—— 供深色模式提亮層使用
+      const features = (hkGeojson as { features?: unknown[] }).features ?? []
+      const landFeatures = features.filter((f) => {
+        const g = (f as { geometry?: { type?: string } }).geometry
+        return g !== undefined && g !== null
+      })
+
       src.setData(buildOutsideMask(hkGeojson) as never)
-      // 香港管轄範圍本身（正形）—— 供深色模式提亮層使用
       if (insideSrc) {
         insideSrc.setData({
           type: 'FeatureCollection',
-          features: [{ type: 'Feature', properties: {}, geometry: hkGeojson }],
+          features: landFeatures,
         } as never)
       }
       appliedRef.current = true
@@ -134,10 +182,10 @@ export function useOutsideMask(
     }
 
     const load = () => {
-      fetchJurisdiction()
+      fetchLand()
         .then((json) => {
           const geometry = (json as { features: Array<{ geometry: unknown }> }).features[0]?.geometry
-          if (!geometry) throw new Error('香港範圍資料格式不符')
+          if (!geometry) throw new Error('香港陸地界線資料格式不符')
           if (!apply(geometry)) {
             setTimeout(() => {
               apply(geometry)
@@ -146,7 +194,7 @@ export function useOutsideMask(
         })
         .catch((e: unknown) => {
           setStatus('error')
-          setError(e instanceof Error ? e.message : '無法載入香港範圍')
+          setError(e instanceof Error ? e.message : '無法載入香港陸地界線')
         })
     }
 

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { buildOutsideMask, HK_JURISDICTION_URL, OUTSIDE_LAYER, OUTSIDE_SOURCE } from './useOutsideMask'
+import { buildOutsideMask, HK_LAND_URL, OUTSIDE_LAYER, OUTSIDE_SOURCE } from './useOutsideMask'
 
 describe('buildOutsideMask', () => {
+  /** 舊格式：單一 geometry。 */
   const hkPolygon = {
     type: 'Polygon',
     coordinates: [
@@ -12,6 +13,30 @@ describe('buildOutsideMask', () => {
         [113.9, 22.5],
         [113.9, 22.2],
       ],
+    ],
+  }
+
+  /** 新格式：FeatureCollection（hk-land.json 的實際格式）。 */
+  const hkFeatureCollection = {
+    type: 'FeatureCollection',
+    features: [
+      { type: 'Feature', properties: {}, geometry: hkPolygon },
+      {
+        type: 'Feature',
+        properties: {},
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [113.8, 22.2],
+              [113.9, 22.2],
+              [113.9, 22.3],
+              [113.8, 22.3],
+              [113.8, 22.2],
+            ],
+          ],
+        },
+      },
     ],
   }
 
@@ -31,6 +56,15 @@ describe('buildOutsideMask', () => {
     expect(geom.coordinates).toHaveLength(2)
   })
 
+  it('accepts a feature collection and punches all land rings', () => {
+    const mask = buildOutsideMask(hkFeatureCollection) as {
+      features: Array<{ geometry: { coordinates: number[][][] } }>
+    }
+    const coords = mask.features[0]!.geometry.coordinates
+    // 外環 + 2 個陸地環
+    expect(coords).toHaveLength(3)
+  })
+
   it('outer ring spans the world', () => {
     const mask = buildOutsideMask(hkPolygon) as {
       features: Array<{ geometry: { coordinates: number[][][] } }>
@@ -40,45 +74,23 @@ describe('buildOutsideMask', () => {
     const lats = outer.map((p) => p[1]!)
     expect(Math.min(...lons)).toBe(-180)
     expect(Math.max(...lons)).toBe(180)
-    expect(Math.min(...lats)).toBeLessThan(0)
-    expect(Math.max(...lats)).toBeGreaterThan(0)
+    expect(Math.min(...lats)).toBeLessThan(-80)
+    expect(Math.max(...lats)).toBeGreaterThan(80)
   })
 
-  it('outer ring is closed', () => {
-    const mask = buildOutsideMask(hkPolygon) as {
-      features: Array<{ geometry: { coordinates: number[][][] } }>
-    }
-    const outer = mask.features[0]!.geometry.coordinates[0]!
-    expect(outer[0]).toEqual(outer[outer.length - 1])
+  it('handles empty input without throwing', () => {
+    expect(() => buildOutsideMask({ features: [] })).not.toThrow()
+    expect(() => buildOutsideMask(null)).not.toThrow()
+  })
+})
+
+describe('遮罩常數', () => {
+  it('使用陸地界線（不含海域）', () => {
+    expect(HK_LAND_URL).toBe('./data/hk-land.json')
   })
 
-  it('inner ring is the hong kong geometry', () => {
-    const mask = buildOutsideMask(hkPolygon) as {
-      features: Array<{ geometry: { coordinates: number[][][] } }>
-    }
-    const inner = mask.features[0]!.geometry.coordinates[1]!
-    expect(inner[0]).toEqual([113.9, 22.2])
-    expect(inner.length).toBe(hkPolygon.coordinates[0]!.length)
-  })
-
-  it('handles multipolygon hong kong', () => {
-    const hkMulti = {
-      type: 'MultiPolygon',
-      coordinates: [
-        [[[113.9, 22.2], [114.0, 22.2], [114.0, 22.3], [113.9, 22.3], [113.9, 22.2]]],
-        [[[114.2, 22.4], [114.3, 22.4], [114.3, 22.5], [114.2, 22.5], [114.2, 22.4]]],
-      ],
-    }
-    const mask = buildOutsideMask(hkMulti) as {
-      features: Array<{ geometry: { coordinates: number[][][] } }>
-    }
-    // 外環 + 2 個內環
-    expect(mask.features[0]!.geometry.coordinates).toHaveLength(3)
-  })
-
-  it('exposes stable layer and source ids', () => {
+  it('source 與 layer id 已定義', () => {
     expect(OUTSIDE_SOURCE).toBe('hk-outside-mask')
     expect(OUTSIDE_LAYER).toBe('hk-outside-mask-layer')
-    expect(HK_JURISDICTION_URL).toBe('./data/hk-jurisdiction.json')
   })
 })

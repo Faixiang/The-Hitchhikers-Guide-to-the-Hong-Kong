@@ -99,6 +99,8 @@ html[data-theme='dark'] body {
   align-items: center;
   justify-content: center;
   gap: 18px;
+  /* 內距讓地球不會貼邊 */
+  padding: 24px;
   background: var(--surface-map);
   transition: opacity 600ms ease;
 }
@@ -109,14 +111,15 @@ html[data-theme='dark'] body {
 }
 
 .ascii-globe {
+  /* 左對齊：各行長度不同（球體邊緣收窄），若逐行置中會讓形狀變形 */
   margin: 0;
   font-family: 'Cascadia Mono', 'SF Mono', Consolas, 'Courier New', monospace;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1;
   letter-spacing: 0;
   color: var(--ink-primary);
   white-space: pre;
-  text-align: center;
+  text-align: left;
   user-select: none;
 }
 

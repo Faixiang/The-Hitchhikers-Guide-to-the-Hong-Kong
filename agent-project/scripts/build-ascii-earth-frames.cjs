@@ -68,10 +68,24 @@ async function main() {
   if (frames.length === 0) throw new Error('沒有解析到任何影格')
   console.log('解析出 ' + frames.length + ' 個影格')
 
-  const kept = frameLimit > 0 ? frames.slice(0, frameLimit) : frames
-  const width = Math.max(...kept.map((f) => Math.max(...f.split('\n').map((l) => l.length))))
-  const height = kept[0].split('\n').length
+  // 正規化：每個影格的所有行補齊到相同長度，否則：
+  // - 上游資料的尾部空白被裁掉（第 0 列長度不一：79/82/83/84）
+  // - 最後一行只有 40 字元（球體底部收窄）
+  // 這會讓「逐行置中」的排版產生形狀變形與底行偏移。
+  const width = Math.max(...frames.map((f) => Math.max(...f.split('\n').map((l) => l.length))))
+  const height = frames[0].split('\n').length
   console.log('影格尺寸 ' + width + '×' + height)
+
+  const normalized = frames.map((frame) => {
+    const lines = frame.split('\n')
+    // 補齊每一行到相同長度（尾端補空格）
+    const padded = lines.map((l) => l.padEnd(width, ' '))
+    // 高度不一致的影格補空行
+    while (padded.length < height) padded.push('')
+    return padded.slice(0, height).join('\n')
+  })
+
+  const kept = frameLimit > 0 ? normalized.slice(0, frameLimit) : normalized
 
   const out = {
     version: 1,
