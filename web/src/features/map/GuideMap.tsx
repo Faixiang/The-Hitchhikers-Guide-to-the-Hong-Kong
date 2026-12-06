@@ -28,6 +28,8 @@ export interface GuideMapProps {
   sources?: MapSources
   /** 是否載入地形。 */
   terrain?: boolean
+  /** 地名是否雙語（顯示「中文 · English」）。 */
+  bilingual?: boolean
   /** 是否啟用 3D 建築拉伸。 */
   buildings3d?: boolean
   /** 初始中心點。 */
@@ -65,6 +67,7 @@ export interface GuideMapProps {
 export function GuideMap({
   sources = DEFAULT_SOURCES,
   terrain = true,
+  bilingual = false,
   buildings3d = true,
   center = HK_CENTER,
   zoom = START_ZOOM,
@@ -102,7 +105,7 @@ export function GuideMap({
 
         map = new maplibregl.Map({
           container: containerRef.current,
-          style: buildStyle(sources, terrain, theme, lang, buildingFilter) as never,
+          style: buildStyle(sources, terrain, theme, lang, buildingFilter, bilingual) as never,
           center,
           zoom,
           pitch,

@@ -1293,3 +1293,106 @@
 .progress-panel-links .progress-overview-link {
   margin-bottom: 0;
 }
+
+/* --- 語言選擇器（v1.0）--- */
+.lang-picker {
+  position: relative;
+}
+
+.lang-picker-trigger {
+  min-width: 42px;
+  padding: 6px 10px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-picker-trigger:hover {
+  border-color: var(--ink-tertiary);
+}
+
+.lang-picker-menu {
+  position: absolute;
+  /* 向上展開 —— 語言按鈕在右下角，展開會被底部的 attribution 蓋住 */
+  bottom: calc(100% + 6px);
+  right: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  padding: 6px;
+  background: var(--surface-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.lang-picker-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: var(--ink-primary);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lang-picker-item:hover {
+  background: var(--surface-raised);
+}
+
+.lang-picker-item.is-active {
+  background: color-mix(in srgb, var(--accent-lit) 14%, transparent);
+}
+
+.lang-picker-item-name {
+  flex: 1;
+}
+
+.lang-picker-item-native {
+  font-size: 11px;
+  color: var(--ink-tertiary);
+}
+
+.lang-picker-check {
+  color: var(--accent-lit);
+  font-weight: 700;
+}
+
+.lang-picker-divider {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border-subtle);
+}
+
+.lang-picker-bilingual {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  font-size: 13px;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+
+.lang-picker-bilingual:hover {
+  background: var(--surface-raised);
+}
+
+.lang-picker-bilingual-hint {
+  margin: 0 9px 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink-tertiary);
+}

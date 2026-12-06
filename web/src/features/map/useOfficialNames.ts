@@ -65,15 +65,30 @@ export function useOfficialNames(map: MapLibreMap | null): {
     if (appliedRef.current) return
 
     const apply = (index: NameIndex) => {
-      const layers = ['pois-important', 'pois-dining', 'pois-shopping', 'places']
       let n = 0
-      for (const id of layers) {
+
+      // POI 層：套用官方中文名索引（英文名 → 中文名）
+      //
+      // 這三層是「應用策展」的 POI，底圖只有英文名，需靠索引補中文。
+      for (const id of ['pois-important', 'pois-dining', 'pois-shopping']) {
         if (!map.getLayer(id)) continue
-        // 地名層用 name（行政區多為中文或英文），POI 層用 name（英文原名）
-        const field = id === 'places' ? 'name' : 'name'
-        map.setLayoutProperty(id, 'text-field', nameExpression(index, field) as never)
+        map.setLayoutProperty(id, 'text-field', nameExpression(index, 'name') as never)
         n++
       }
+
+      // 地名層（places / mountain-peaks）：**不套用索引**
+      //
+      // 底圖的 place 層本身就有 `name:zh`（實測覆蓋率 96.5%），
+      // 套用「英文名 → 中文名」的 match 索引反而會破壞它：
+      // 索引只有 257 筆設施類，覆蓋不到山名地名，導致 83% 的地名回退英文。
+      //
+      // 這正是「中文介面下地區地點仍顯示英文」的根因之一。
+      // 地名層改由 labelExpression() 處理（見 useMapLanguage）。
+      for (const id of ['places', 'mountain-peaks']) {
+        if (!map.getLayer(id)) continue
+        n++
+      }
+
       if (n > 0) {
         appliedRef.current = true
         setCount(Object.keys(index).length)

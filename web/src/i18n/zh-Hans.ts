@@ -130,6 +130,9 @@ export const zhHans: Messages = {
   'settings.dimOutsideHint': '将香港管辖范围以外的地区淡化，聚焦香港',
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D 视角的山峦起伏。关闭可减少网络请求，首屏更快',
+  'lang.choose': '选择语言',
+  'lang.bilingual': '双语标注',
+  'lang.bilingualHint': '地名显示为「中文 · English」',
 
   'settings.theme': '主题',
   'settings.themeAuto': '自动（依时间）',

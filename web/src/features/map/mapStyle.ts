@@ -165,9 +165,10 @@ export function buildStyle(
   theme: ThemeName = 'light',
   lang: Lang = 'zh-Hant',
   buildingFilterMode: BuildingFilterMode = 'hide-village',
+  bilingual = false,
 ): Record<string, unknown> {
   const c: MapThemeColors = MAP_THEMES[theme]
-  const labelField = labelExpression(lang)
+  const labelField = labelExpression(lang, bilingual)
   const village = buildingFilter(buildingFilterMode)
 
   const style: Record<string, unknown> = {

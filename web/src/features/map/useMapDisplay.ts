@@ -64,7 +64,11 @@ export function useMapTheme(map: MapLibreMap | null, theme: ThemeName): void {
  *
  * 更新底圖標註（places / mountain-peaks / pois-*）與自建 POI 標註的 text-field。
  */
-export function useMapLanguage(map: MapLibreMap | null, lang: Lang): void {
+export function useMapLanguage(
+  map: MapLibreMap | null,
+  lang: Lang,
+  bilingual = false,
+): void {
   useEffect(() => {
     if (!map) return
 
@@ -72,7 +76,10 @@ export function useMapLanguage(map: MapLibreMap | null, lang: Lang): void {
       let n = 0
       for (const id of LABEL_LAYER_IDS) {
         if (!map.getLayer(id)) continue
-        map.setLayoutProperty(id, 'text-field', labelExpression(lang))
+        // POI 層（pois-*）由官方中文名索引處理（useOfficialNames），
+        // 這裡只改地名層 —— 否則會覆蓋掉索引的 match 表達式。
+        if (id.startsWith('pois-')) continue
+        map.setLayoutProperty(id, 'text-field', labelExpression(lang, bilingual))
         n += 1
       }
       // 自建 POI 標註（已打卡 / 未打卡）
@@ -95,7 +102,7 @@ export function useMapLanguage(map: MapLibreMap | null, lang: Lang): void {
       map.off('load', onLoad)
       map.off('styledata', onLoad)
     }
-  }, [map, lang])
+  }, [map, lang, bilingual])
 }
 
 /**

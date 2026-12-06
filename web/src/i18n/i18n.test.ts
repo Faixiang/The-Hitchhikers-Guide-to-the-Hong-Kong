@@ -4,6 +4,7 @@ import {
   LANGS,
   LABEL_LAYER_IDS,
   LANG_NAMES,
+  LANG_NAME_FIELDS,
   detectLang,
   getMessages,
   interpolate,
@@ -206,11 +207,35 @@ describe('labelExpression', () => {
   it('prefers the target language then falls back', () => {
     for (const lang of ['zh-Hant', 'zh-Hans', 'en', 'ja'] as const) {
       const serialized = JSON.stringify(labelExpression(lang))
-      expect(serialized).toContain('name:' + lang)
-      // fallback 鏈：目標語言 → name:en → name
-      expect(serialized).toContain('name:en')
       expect(serialized).toContain('"name"')
+      // 每個語言至少有一個對應欄位
+      expect(LANG_NAME_FIELDS[lang].length).toBeGreaterThan(0)
+      for (const field of LANG_NAME_FIELDS[lang]) {
+        expect(serialized).toContain(field)
+      }
     }
+  })
+
+  it('繁體中文優先用 name:zh（實測覆蓋率 96.5%，非 name:zh-Hant 的 12.8%）', () => {
+    const serialized = JSON.stringify(labelExpression('zh-Hant'))
+    expect(serialized).toContain('name:zh')
+    // name:zh-Hant 只是次要備援
+    expect(LANG_NAME_FIELDS['zh-Hant'][0]).toBe('name:zh')
+    expect(LANG_NAME_FIELDS['zh-Hant']).toContain('name:zh-Hant')
+  })
+
+  it('單語模式不得出現 concat', () => {
+    for (const lang of ['zh-Hant', 'zh-Hans', 'en', 'ja'] as const) {
+      expect(JSON.stringify(labelExpression(lang, false))).not.toContain('concat')
+    }
+  })
+
+  it('雙語模式以分隔符拼接，且僅非英文語言生效', () => {
+    const zh = JSON.stringify(labelExpression('zh-Hant', true))
+    expect(zh).toContain('concat')
+    expect(zh).toContain('name:latin')
+    // 英文主語言不需要雙語（本身就是英文）
+    expect(JSON.stringify(labelExpression('en', true))).not.toContain('concat')
   })
 
   it('label layer ids are declared', () => {

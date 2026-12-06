@@ -134,6 +134,9 @@ export const en: Messages = {
   'settings.dimOutsideHint': 'Dim areas beyond the Hong Kong jurisdiction to keep focus on the city',
   'settings.showTerrain': 'Terrain',
   'settings.showTerrainHint': 'Hills in 3D view. Turning it off reduces network requests and speeds up first load',
+  'lang.choose': 'Choose language',
+  'lang.bilingual': 'Bilingual labels',
+  'lang.bilingualHint': 'Show place names as "中文 · English"',
 
   'settings.theme': 'Theme',
   'settings.themeAuto': 'Auto (by time)',

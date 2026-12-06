@@ -60,7 +60,8 @@ import {
 } from './core/data/storage'
 import { applyTheme, currentHour, resolveTheme, watchThemeChange } from './design/theme'
 import type { ThemeName } from './design/tokens'
-import { LANG_NAMES, detectLangFromNavigator, nextLang, resolvePoiName, t, type Lang } from './i18n'
+import { detectLangFromNavigator, resolvePoiName, t, type Lang } from './i18n'
+import { LanguagePicker } from './features/settings/LanguagePicker'
 
 /** 桌面佈局的最小寬度（px）。低於此值視為行動／平板佈局。 */
 export const DESKTOP_MIN_WIDTH = 900
@@ -153,7 +154,6 @@ export function App() {
 
   // --- 地圖顯示控制 ---
   useMapTheme(map, theme)
-  useMapLanguage(map, lang)
   const is3dView = useIs3dView(map)
   const mapPitch = useMapPitch(map)
   use3dBuildings(map, settings.show3dBuildings)
@@ -167,6 +167,9 @@ export function App() {
   const outsideMask = useOutsideMask(map, settings.dimOutside)
   // 官方中文名索引（S10）：補上底圖缺中文名的 POI
   useOfficialNames(map)
+  // 語言表達式在官方名稱索引之後套用 —— 索引只處理 POI 層，
+  // 地名層由 labelExpression 處理（底圖 name:zh 覆蓋率 96.5%）
+  useMapLanguage(map, lang, settings.bilingualLabels)
 
   const {
     dataset,
@@ -456,9 +459,21 @@ export function App() {
     }
   }, [labelMode, settings, handleSettingsChange])
 
-  const handleCycleLang = useCallback(() => {
-    handleSettingsChange({ ...settings, lang: nextLang(lang) })
-  }, [settings, lang, handleSettingsChange])
+  /** 切換語言（語言選擇器）。 */
+  const handleChangeLang = useCallback(
+    (next: Lang) => {
+      handleSettingsChange({ ...settings, lang: next })
+    },
+    [settings, handleSettingsChange],
+  )
+
+  /** 切換雙語標註。 */
+  const handleChangeBilingual = useCallback(
+    (bilingual: boolean) => {
+      handleSettingsChange({ ...settings, bilingualLabels: bilingual })
+    },
+    [settings, handleSettingsChange],
+  )
 
   // 佈局切換時同步面板狀態：桌面展開、行動收合
   useEffect(() => {
@@ -476,6 +491,7 @@ export function App() {
     <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
       <GuideMap
         terrain={settings.showTerrain}
+        bilingual={settings.bilingualLabels}
         onReady={setMap}
         exposeAs="__wanyouMap"
         theme={theme}
@@ -523,15 +539,12 @@ export function App() {
         >
           {t('map.layers', lang)}
         </button>
-        <button
-          type="button"
-          className="view-toggle view-toggle-text"
-          onClick={handleCycleLang}
-          title={`${t('map.language', lang)}: ${LANG_NAMES[lang]}`}
-          aria-label={`${t('map.language', lang)}: ${LANG_NAMES[lang]}`}
-        >
-          {lang === 'zh-Hant' ? '繁' : lang === 'zh-Hans' ? '简' : lang === 'en' ? 'EN' : '日'}
-        </button>
+        <LanguagePicker
+          lang={lang}
+          bilingual={settings.bilingualLabels}
+          onChangeLang={handleChangeLang}
+          onChangeBilingual={handleChangeBilingual}
+        />
       </div>
 
       <div className="map-overlay panel-toggle-wrap">

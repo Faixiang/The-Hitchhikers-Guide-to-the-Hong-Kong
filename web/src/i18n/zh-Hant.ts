@@ -142,6 +142,9 @@ export const zhHant = {
   'settings.dimOutsideHint': '將香港管轄範圍以外的地區淡化，聚焦香港',
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D 視角的山巒起伏。關閉可減少網路請求，首屏更快',
+  'lang.choose': '選擇語言',
+  'lang.bilingual': '雙語標註',
+  'lang.bilingualHint': '地名顯示為「中文 · English」',
 
   'settings.theme': '主題',
   'settings.themeAuto': '自動（依時間）',

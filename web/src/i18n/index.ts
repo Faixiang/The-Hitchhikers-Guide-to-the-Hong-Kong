@@ -18,11 +18,21 @@ export type Lang = 'zh-Hant' | 'zh-Hans' | 'en' | 'ja'
 export const LANGS: readonly Lang[] = ['zh-Hant', 'zh-Hans', 'en', 'ja']
 
 /** 語言顯示名稱。 */
-export const LANG_NAMES: Record<Lang, string> = {
-  'zh-Hant': '繁體中文',
-  'zh-Hans': '简体中文',
-  en: 'English',
-  ja: '日本語',
+/**
+ * 各語言的顯示名稱。
+ *
+ * - `name`：該語言自己的名稱（用母語者看得懂的方式）
+ * - `short`：極簡代碼（用於緊湊的按鈕）
+ * - `native`：使用者可能會用的第二語言（用於英文介面的參考）
+ */
+export const LANG_NAMES: Record<
+  Lang,
+  { name: string; short: string; native: string }
+> = {
+  'zh-Hant': { name: '繁體中文', short: '繁', native: 'Chinese (Traditional)' },
+  'zh-Hans': { name: '简体中文', short: '简', native: 'Chinese (Simplified)' },
+  en: { name: 'English', short: 'EN', native: 'English' },
+  ja: { name: '日本語', short: '日', native: 'Japanese' },
 }
 
 const MESSAGES: Record<Lang, Messages> = {
@@ -156,17 +166,75 @@ export function resolvePoiName(
 }
 
 /**
- * 產生底圖標註的 MapLibre text-field 表達式（單語）。
+ * 各語言對應的底圖欄位名。
  *
- * 只顯示目標語言的名稱，不再附加英文（設計變更：內部測試結論）。
+ * ## 為何中文要用 `name:zh` 而非 `name:zh-Hant`
  *
- * 雙語的問題：拼接會讓英文名重複出現（例如「M+」顯示成兩行「M+」），
- * 且在密集區域大幅增加標註高度，難以閱讀。
+ * 實測（OpenFreeMap planet，中環附近 1733 個 place + 335 個 mountain_peak）：
  *
- * fallback 鏈：`name:<lang>` → `name:en` → `name`
+ * | 欄位 | 有值 | 覆蓋率 |
+ * |---|---|---|
+ * | `name` | 1733 | 100% |
+ * | `name:nonlatin` | 1733 | 100% |
+ * | **`name:zh`** | **1672** | **96.5%** |
+ * | `name:zh-Hant` | 222 | **12.8%** |
+ * | `name:ja` | 265 | 15.3% |
+ *
+ * 舊版查 `name:zh-Hant`，導致 83% 的地名回退到英文 —— 這就是
+ * 「中文介面下地區地點仍顯示英文」的根因。
+ *
+ * 改用 `name:zh` 後覆蓋率從 12.8% 升到 96.5%。
+ *
+ * 註：`name:zh` 在 OpenFreeMap 裡是**繁體**（實測「馬鞍山」「柏架山」）。
+ * 若將來資料源改用簡體，需改回 `name:zh-Hans`。
  */
-export function labelExpression(lang: Lang): unknown[] {
-  return ['coalesce', ['get', `name:${lang}`], ['get', 'name:en'], ['get', 'name']]
+export const LANG_NAME_FIELDS: Record<Lang, string[]> = {
+  'zh-Hant': ['name:zh', 'name:zh-Hant', 'name:nonlatin'],
+  'zh-Hans': ['name:zh-Hans', 'name:zh', 'name:nonlatin'],
+  en: ['name:en', 'name:latin'],
+  ja: ['name:ja', 'name'],
+}
+
+/**
+ * 產生底圖標註的 MapLibre text-field 表達式。
+ *
+ * @param lang 主語言
+ * @param bilingual 是否附加英文名（雙語模式）
+ *
+ * ## 雙語模式的拼接
+ *
+ * 舊版（v0.2 之前）曾把中英拼接在一起，實測有兩個問題：
+ * 1. 英文名重複出現（例如「M+」顯示成兩行「M+」）
+ * 2. 密集區域大幅增加標註高度，難以閱讀
+ *
+ * 因此 v0.2 改為單語。v1.0 重新提供雙語選項，但**改用分隔符拼接**
+ * （`中文 · English`）而非直接相鄰，避免上述問題；
+ * 且英文只取 `name:latin`（純英文名），不會出現「馬鞍山 Ma On Shan」這種
+ * 已含中文的欄位被重複拼接。
+ */
+export function labelExpression(lang: Lang, bilingual = false): unknown[] {
+  const fields = LANG_NAME_FIELDS[lang]
+
+  // 單語：coalesce 回退鏈
+  const single: unknown[] = ['coalesce']
+  for (const f of fields) single.push(['get', f])
+  single.push(['get', 'name'])
+
+  if (!bilingual) return single
+
+  // 雙語：主語言 · 英文（僅當主語言不是英文時）
+  if (lang === 'en') return single
+
+  const latin = ['coalesce', ['get', 'name:latin'], ['get', 'name:en']]
+
+  return [
+    'case',
+    // 沒有英文名 → 只顯示主語言
+    ['==', ['get', 'name:latin'], ''],
+    single,
+    // 有英文名 → 「主語言 · English」
+    ['concat', single, ' · ', latin],
+  ]
 }
 
 /** 需隨語言更新 text-field 的圖層 id。 */

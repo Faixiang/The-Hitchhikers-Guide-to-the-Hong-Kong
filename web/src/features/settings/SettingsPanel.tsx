@@ -234,11 +234,11 @@ export function SettingsPanel({
                 className={lang === code ? 'settings-seg is-active' : 'settings-seg'}
                 onClick={() => onSettingsChange({ ...settings, lang: code })}
               >
-                {LANG_NAMES[code]}
+                {LANG_NAMES[code].name}
               </button>
             ))}
           </div>
-          <p className="settings-hint">{t('settings.language', lang)}：{LANG_NAMES[lang]}</p>
+          <p className="settings-hint">{t('settings.language', lang)}：{LANG_NAMES[lang].name}</p>
         </section>
 
         {/* 地圖顯示（設計規格 §7）*/}
