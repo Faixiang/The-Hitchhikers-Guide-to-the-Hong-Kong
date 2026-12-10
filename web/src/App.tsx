@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-/** 十八區總覽的虛擬 districtView 值。 */
-const OVERVIEW_ID = '__overview__'
-/** 景觀分類頁的虛擬 districtView 值。 */
-const LANDSCAPE_ID = '__landscape__'
 import type { Map as MapLibreMap, MapMouseEvent } from 'maplibre-gl'
 import { GuideMap } from './features/map/GuideMap'
 import { usePoiLayer } from './features/map/usePoiLayer'
@@ -22,6 +18,12 @@ import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
+import { BottomSheet, type SheetSnap } from './features/layout/BottomSheet'
+import { SidePanel } from './features/layout/SidePanel'
+import { ToolBar } from './features/layout/ToolBar'
+import { ToolBarItems } from './features/layout/ToolBarItems'
+import { ContentPanel, contentPanelTitle } from './features/layout/ContentPanel'
+import { useBreakpoint } from './features/layout/useBreakpoint'
 import { useCompass } from './features/location/useCompass'
 import { useCompassLayer } from './features/map/useCompassLayer'
 import { useDistrictTint } from './features/map/useDistrictTint'
@@ -33,11 +35,7 @@ import { useLandmarkLayer, LANDMARK_LAYER } from './features/map/useLandmarkLaye
 import { useLazyTerrain } from './features/map/useLazyTerrain'
 import { districtInfoMap, loadBundledDistrictInfo } from './core/data/districtInfo'
 import { POI_LIT_LAYER, POI_UNLIT_LAYER } from './features/map/poiLayer'
-import { UnlockPanel } from './features/progress/UnlockPanel'
 import { LandmarkCard } from './features/progress/LandmarkCard'
-import { DistrictPage } from './features/district/DistrictPage'
-import { DistrictOverview } from './features/district/DistrictOverview'
-import { LandscapePage } from './features/district/LandscapePage'
 import { LandmarkSearchPanel } from './features/search/LandmarkSearchPanel'
 import { SettingsPanel, backupFileName, downloadJson } from './features/settings/SettingsPanel'
 import { CheckInPromptCard } from './features/checkin/CheckInPromptCard'
@@ -68,30 +66,9 @@ import {
 import { applyTheme, currentHour, resolveTheme, watchThemeChange } from './design/theme'
 import type { ThemeName } from './design/tokens'
 import { detectLangFromNavigator, resolvePoiName, t, type Lang } from './i18n'
-import { LanguagePicker } from './features/settings/LanguagePicker'
 
 /** 桌面佈局的最小寬度（px）。低於此值視為行動／平板佈局。 */
 export const DESKTOP_MIN_WIDTH = 900
-
-/** 判斷目前是否為桌面佈局。 */
-function useIsDesktop(): boolean {
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth >= DESKTOP_MIN_WIDTH : true,
-  )
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-    const mq = window.matchMedia(`(min-width: ${DESKTOP_MIN_WIDTH}px)`)
-    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches)
-    setIsDesktop(mq.matches)
-    mq.addEventListener('change', onChange)
-    return () => {
-      mq.removeEventListener('change', onChange)
-    }
-  }, [])
-
-  return isDesktop
-}
 
 /** 依設定解析目前應使用的主題。 */
 function resolveFromSettings(s: GuideSettings): ThemeName {
@@ -132,9 +109,14 @@ export function App() {
   const [settings, setSettings] = useState<GuideSettings>(() => loadSettings())
   const [labelMode, setLabelMode] = useState<LabelMode>('minimal')
 
-  const isDesktop = useIsDesktop()
-  // 桌面預設展開探索度面板；行動預設收合（避免蓋掉地圖）
-  const [panelOpen, setPanelOpen] = useState(isDesktop)
+  // --- 裝置形態（v1.2）---
+  const breakpoint = useBreakpoint()
+  // 手機：底部抽屜的段位（peek / half / full）
+  const [sheetSnap, setSheetSnap] = useState<SheetSnap>('half')
+  // 平板：側欄是否展開（可摺疊成 icon rail）
+  const [sideExpanded, setSideExpanded] = useState(true)
+  // 內容面板是否開啟
+  const [panelOpen, setPanelOpen] = useState(breakpoint !== 'phone')
 
   // --- 主題（設計規格 §5）---
   const [theme, setTheme] = useState<ThemeName>(() => resolveFromSettings(loadSettings()))
@@ -216,17 +198,6 @@ export function App() {
   }, [])
 
   /** 目前地區頁的資料。 */
-  const districtViewData = useMemo(() => {
-    if (!districtView) return null
-    const row = districtRows.find((r) => r.district.id === districtView)
-    if (!row) return null
-    return {
-      info: districtInfos.get(row.district.id),
-      row,
-      landmarks: landmarks.filter((lm) => lm.district === row.district.id),
-    }
-  }, [districtView, districtRows, districtInfos, landmarks])
-
   // --- v1.0 解鎖可見性（§2.6）---
   // 未解鎖地區的 POI 隱藏；已解鎖地區或已解鎖地標範圍內的 POI 顯示。
   const unlockedDistrictCodes = useMemo(
@@ -517,6 +488,13 @@ export function App() {
     }
   }, [labelMode, settings, handleSettingsChange])
 
+  /** 切換內容面板（工具列上的探索度入口）。 */
+  const handleTogglePanel = useCallback(() => {
+    setPanelOpen((v) => !v)
+    // 重新開啟時回到探索度首頁
+    if (panelOpen) setDistrictView(null)
+  }, [panelOpen])
+
   /** 切換語言（語言選擇器）。 */
   const handleChangeLang = useCallback(
     (next: Lang) => {
@@ -533,10 +511,13 @@ export function App() {
     [settings, handleSettingsChange],
   )
 
-  // 佈局切換時同步面板狀態：桌面展開、行動收合
+  // 裝置形態改變時：手機預設收合（抽屜不擋地圖），寬螢幕預設展開
+  //
+  // ⚠️ 舊版無條件重設面板狀態，導致 iPad 旋轉螢幕時
+  // 使用者正在看的內容被強制關閉。
   useEffect(() => {
-    setPanelOpen(isDesktop)
-  }, [isDesktop])
+    setPanelOpen(breakpoint !== 'phone')
+  }, [breakpoint])
 
   const labelModeTitle =
     labelMode === 'minimal'
@@ -594,121 +575,97 @@ export function App() {
         />
       </div>
 
-      <div className="map-overlay view-toggle-wrap">
-        <button
-          type="button"
-          className="view-toggle view-toggle-text"
-          onClick={handleCycleLabelMode}
-          title={labelModeTitle}
-          aria-label={labelModeTitle}
-        >
-          {t('map.layers', lang)}
-        </button>
-        <LanguagePicker
+      {/* --- 工具列（v1.2）--- */}
+      {/* 工具列承載「操作」而非「內容」；探索度面板在窄螢幕改由底部抽屜承載。 */}
+      <ToolBar align={breakpoint === 'phone' ? 'bottom' : 'corner'}>
+        <ToolBarItems
           lang={lang}
-          englishLabels={settings.englishLabels}
+          settings={settings}
+          tracking={tracking}
+          percentLabel={unlockProgress.percentLabel}
+          panelOpen={panelOpen}
+          onToggleTracking={handleToggleTracking}
+          onCycleLabelMode={handleCycleLabelMode}
+          labelModeTitle={labelModeTitle}
           onChangeLang={handleChangeLang}
           onChangeEnglishLabels={handleChangeEnglishLabels}
+          onTogglePanel={handleTogglePanel}
         />
-      </div>
+      </ToolBar>
 
-      <div className="map-overlay panel-toggle-wrap">
-        <button
-          type="button"
-          className={panelOpen ? 'panel-toggle' : 'panel-toggle panel-toggle-prominent'}
-          onClick={() => setPanelOpen((v) => !v)}
-          aria-expanded={panelOpen}
-          title={
-            panelOpen
-              ? t('progress.hideHint', lang)
-              : t('progress.expandHint', lang, { percent: unlockProgress.percentLabel })
+      {location.error && (
+        <p className="location-hint location-hint-float" role="status">
+          {location.error}
+        </p>
+      )}
+
+      {/* --- 內容面板（v1.2）--- */}
+      {/* 手機：底部抽屜；iPad/PC：側欄 */}
+      {panelOpen && !settingsOpen && breakpoint === 'phone' && (
+        <BottomSheet
+          open={panelOpen}
+          snap={sheetSnap}
+          onSnapChange={setSheetSnap}
+          onClose={() => setPanelOpen(false)}
+          title={contentPanelTitle(districtView, lang)}
+        >
+          <ContentPanel
+            lang={lang}
+            progress={unlockProgress}
+            districts={districtRows}
+            districtInfos={districtInfos}
+            landmarks={landmarks}
+            unlockedIds={unlockedIdSet}
+            view={districtView}
+            onChangeView={setDistrictView}
+            landscapeType={landscapeType}
+            onChangeLandscapeType={setLandscapeType}
+            onSelectLandmark={(lm) => {
+              setSelectedLandmark(lm)
+              setDistrictView(null)
+            }}
+            onClose={() => setPanelOpen(false)}
+          />
+        </BottomSheet>
+      )}
+
+      {panelOpen && !settingsOpen && breakpoint !== 'phone' && (
+        <SidePanel
+          expanded={sideExpanded}
+          onToggle={() => setSideExpanded((v) => !v)}
+          collapsible={breakpoint === 'tablet'}
+          label={contentPanelTitle(districtView, lang)}
+          rail={
+            <button
+              type="button"
+              className="tool-btn tool-btn-explore"
+              onClick={() => setSideExpanded(true)}
+              aria-label={t('progress.title', lang)}
+            >
+              <span className="tool-btn-icon" aria-hidden="true">
+                ◐
+              </span>
+            </button>
           }
         >
-          {panelOpen
-            ? t('progress.hide', lang)
-            : t('progress.show', lang, { percent: unlockProgress.percentLabel })}
-        </button>
-        <button
-          type="button"
-          className="panel-toggle"
-          onClick={() => setSettingsOpen((v) => !v)}
-          aria-expanded={settingsOpen}
-        >
-          {t('settings.open', lang)}
-        </button>
-      </div>
-
-      <div className="map-overlay location-toggle-wrap">
-        <button
-          type="button"
-          className={tracking ? 'location-toggle is-on' : 'location-toggle'}
-          onClick={handleToggleTracking}
-          aria-pressed={tracking}
-          title={t('location.hint', lang)}
-        >
-          {tracking ? t('location.tracking', lang) : t('location.enable', lang)}
-        </button>
-        {location.error && (
-          <p className="location-hint" role="status">
-            {location.error}
-          </p>
-        )}
-      </div>
-
-      {panelOpen && !settingsOpen && (
-        <div className="map-overlay progress-panel-wrap">
-          {districtView === LANDSCAPE_ID && (
-            <LandscapePage
-              landmarks={landmarks}
-              unlockedIds={unlockedIdSet}
-              selected={landscapeType}
-              onSelectType={setLandscapeType}
-              onSelectLandmark={(lm) => {
-                setSelectedLandmark(lm)
-                setDistrictView(null)
-              }}
-              onClose={() => setDistrictView(null)}
-              lang={lang}
-            />
-          )}
-          {districtView === OVERVIEW_ID && (
-            <DistrictOverview
-              rows={districtRows}
-              infos={districtInfos}
-              unlockedIds={unlockedIdSet}
-              onSelectDistrict={setDistrictView}
-              onClose={() => setDistrictView(null)}
-              lang={lang}
-            />
-          )}
-          {districtView !== OVERVIEW_ID && districtView && districtViewData?.info && (
-            <DistrictPage
-              info={districtViewData.info}
-              landmarks={districtViewData.landmarks}
-              unlockedIds={unlockedIdSet}
-              earned={districtViewData.row.earned}
-              required={districtViewData.row.required}
-              districtUnlocked={districtViewData.row.unlocked}
-              onSelectLandmark={(lm) => {
-                setSelectedLandmark(lm)
-                setDistrictView(null)
-              }}
-              onClose={() => setDistrictView(null)}
-              lang={lang}
-            />
-          )}
-          {districtView === null && (
-            <UnlockPanel
-              progress={unlockProgress}
-              districts={districtRows}
-              onSelectDistrict={setDistrictView}
-              onShowOverview={() => setDistrictView(OVERVIEW_ID)}
-              onShowLandscape={() => setDistrictView(LANDSCAPE_ID)}
-              onClose={() => setPanelOpen(false)}
-              lang={lang}
-            />
-          )}
-        </div>
+          <ContentPanel
+            lang={lang}
+            progress={unlockProgress}
+            districts={districtRows}
+            districtInfos={districtInfos}
+            landmarks={landmarks}
+            unlockedIds={unlockedIdSet}
+            view={districtView}
+            onChangeView={setDistrictView}
+            landscapeType={landscapeType}
+            onChangeLandscapeType={setLandscapeType}
+            onSelectLandmark={(lm) => {
+              setSelectedLandmark(lm)
+              setDistrictView(null)
+            }}
+            onClose={() => setPanelOpen(false)}
+          />
+        </SidePanel>
       )}
 
       {settingsOpen && (

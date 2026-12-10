@@ -1,24 +1,14 @@
 /* 探索度面板、POI 卡片與浮層按鈕（S2） */
 
-/* --- 浮層定位 --- */
-
-.progress-panel-wrap {
-  top: 12px;
-  left: 12px;
-}
-
-.panel-toggle-wrap {
-  left: 12px;
-  bottom: 32px;
-  display: flex;
-  gap: 8px;
-  /* 避開左下角的比例尺控件（MapLibre ScaleControl） */
-  margin-left: 68px;
-}
+/* --- 浮層定位 ---
+ * 舊版在此硬編碼各浮層的 bottom（32/60/104px），
+ * 那是手動避開 MapLibre 署名欄的估計值 —— 不同裝置高度不同，容易重疊。
+ * v1.2 改由 layout.css 的 --safe-bottom / --toolbar-height 統一計算。
+ */
 
 .poi-card-wrap {
   left: 50%;
-  bottom: 32px;
+  bottom: calc(var(--safe-bottom) + 8px);
   transform: translateX(-50%);
   width: min(360px, calc(100vw - 24px));
 }
@@ -467,21 +457,13 @@
     padding: 4px 0;
   }
 
-  /* 底部控件往上移，避開 MapLibre 署名欄（行動端會換行變高，約 44px） */
-  .panel-toggle-wrap {
-    bottom: 60px;
-  }
-
-  .view-toggle-wrap {
-    bottom: 60px;
-  }
-
+  /* 浮動卡片往上移，避開底部工具列（layout.css 的 --toolbar-height） */
   .poi-card-wrap {
-    bottom: 104px;
+    bottom: calc(var(--toolbar-height) + 16px);
   }
 
   .checkin-card-wrap {
-    bottom: 104px;
+    bottom: calc(var(--toolbar-height) + 16px);
   }
 
   .toast-gold {
@@ -750,18 +732,7 @@
   color: var(--ink-tertiary);
 }
 
-/* 設定開啟時，兩個按鈕並排 */
-.panel-toggle-wrap {
-  display: flex;
-  gap: 8px;
-}
-
 @media (max-width: 640px) {
-  .panel-toggle-wrap {
-    margin-left: 0;
-    bottom: 60px;
-  }
-
   .settings-panel-wrap {
     top: 68px;
     left: 12px;
