@@ -38,6 +38,7 @@ import {
 } from './userLayer'
 import { COMPASS_LAYER } from './useCompassLayer'
 import { DISTRICT_TINT_LAYER, DISTRICT_TINT_SOURCE } from './useDistrictTint'
+import { buildingColorExpression } from './buildingTint'
 
 /** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
 export const HK_CENTER: [number, number] = [114.1772, 22.3027]
@@ -82,7 +83,19 @@ export const RECENTER_DURATION_MS = 900
  * → 加上 0.15° 的緩衝 → lng[113.67, 114.65] lat[21.99, 22.72]
  */
 export const MIN_ZOOM = 2
-export const MAX_ZOOM = 14
+
+/**
+ * 最大縮放級別。
+ *
+ * v1.2：原設為 14（底圖的實際上限），但使用者反饋「想看地圖細節卻被鎖住」。
+ *
+ * 實測 PMTiles（hk-buildings）實際支援 **z13–z16**，
+ * 而 3D 建築正是要看細節的地方 —— 鎖在 z14 等於看不到建築細節。
+ *
+ * 底圖（OpenFreeMap planet）只到 z14，超過時 MapLibre 會放大 z14 瓦片
+ * 而不會請求不存在的層級（實測確認，無 404）。
+ */
+export const MAX_ZOOM = 16
 
 /** 地圖的軟邊界（[西南角, 東北角]）。 */
 export const HK_MAX_BOUNDS: [[number, number], [number, number]] = [
@@ -409,9 +422,13 @@ export function buildStyle(
         minzoom: EXTRUSION_MIN_ZOOM,
         ...(village ? { filter: village } : {}),
         paint: {
-          'fill-extrusion-color': c.building3d,
+          // 分層配色（依 BuildingBlockType）—— 見 buildingTint.ts
+          'fill-extrusion-color': buildingColorExpression(theme),
           'fill-extrusion-height': ['coalesce', ['get', 'height_m'], 0],
-          'fill-extrusion-base': ['coalesce', ['get', 'base_height_m'], 0],
+          // ⚠️ 欄位名是 BaseHeight（不是 base_height_m）。
+          // 原先讀錯欄位 → 基座高度一直為 0 → 建築從地面拉起，
+          // 坐落於基座上的建築會整棟浮空。
+          'fill-extrusion-base': ['coalesce', ['get', 'BaseHeight'], 0],
           'fill-extrusion-opacity': 0.92,
         },
       },

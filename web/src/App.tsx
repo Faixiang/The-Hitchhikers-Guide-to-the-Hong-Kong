@@ -18,6 +18,7 @@ import { useDistrictsLayer } from './features/map/useDistrictsLayer'
 import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
+import { useBuildingTint } from './features/map/useBuildingTint'
 import { BottomSheet, type SheetSnap } from './features/layout/BottomSheet'
 import { SidePanel } from './features/layout/SidePanel'
 import { ToolBar } from './features/layout/ToolBar'
@@ -145,6 +146,8 @@ export function App() {
 
   // --- 地圖顯示控制 ---
   useMapTheme(map, theme)
+  // 3D 建築分層配色（依 BuildingBlockType）
+  useBuildingTint(map, theme)
   const is3dView = useIs3dView(map)
   const mapPitch = useMapPitch(map)
   use3dBuildings(map, settings.show3dBuildings)
