@@ -1,0 +1,1569 @@
+{
+  "source": "香港旅遊發展局 Hong Kong Tourism Board",
+  "sourceUrl": "https://www.discoverhongkong.com/tc/attractions.html",
+  "generatedAt": "2026-12-11T19:25:45.150Z",
+  "count": 233,
+  "spots": [
+    {
+      "slug": "travel.guide-ice-house-street",
+      "name": "九如坊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kowloon-king-george-v-memorial-park",
+      "name": "九龍英皇佐治五世公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-harbour-grand-kowloon",
+      "name": "九龍海逸君綽酒店",
+      "region": "kowloon-city",
+      "regionName": "九龍城",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kowloon-walled-city-park",
+      "name": "九龍海逸君綽酒店",
+      "region": "kowloon-city",
+      "regionName": "九龍城",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-peking-road",
+      "name": "九龍海逸君綽酒店",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-museum-of-art",
+      "name": "九龍寨城公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tai-wo-tang",
+      "name": "大和堂",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-chiu-chow-hop-shing-dessert",
+      "name": "大和堂",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-tai-mei-tuk",
+      "name": "大美督",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-tai-mo-shan",
+      "name": "大帽山",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-the-mills",
+      "name": "大帽山",
+      "region": "new-territories",
+      "regionName": "新界",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-dragon-s-back",
+      "name": "大潭水塘",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-tai-o",
+      "name": "大澳",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-tai-o-village",
+      "name": "大澳土產市場",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-stanley-main-street",
+      "name": "大澳漁村",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-central-mid-levels-escalator",
+      "name": "大館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lantau-island",
+      "name": "大嶼山",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-siu-sai-wan-promenade",
+      "name": "小西灣海濱花園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-international-commerce-centre",
+      "name": "山頂凌霄閣",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-big-buddha",
+      "name": "中國銀行大廈",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-center",
+      "name": "中環中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-pavilion",
+      "name": "中環中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-clock-tower",
+      "name": "中環街市",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-central-plaza",
+      "name": "中環廣場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cheung-kong-center",
+      "name": "中環廣場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cycling-yuen-long",
+      "name": "元朗單車徑",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-ping-shan-heritage-trail",
+      "name": "元朗單車徑",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-luk-on-kui",
+      "name": "六安居",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-west-kowloon-cultural-district",
+      "name": "天際100香港觀景台",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ngong-ping-360",
+      "name": "天壇大佛",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-hong-kong-observation-wheel",
+      "name": "天壇大佛",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cullinan-sky-mall",
+      "name": "天璽•天Mall",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-kowloon-city-market",
+      "name": "天璽•天Mall",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-the-peak",
+      "name": "太平山頂",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-peak-tower",
+      "name": "太平山頂",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-a-symphony-of-lights",
+      "name": "幻彩詠香江",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-victoria-park",
+      "name": "幻彩詠香江",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-finger-hill",
+      "name": "手指山",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-leather-factory",
+      "name": "手指山",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-old-yau-ma-tei-police-station",
+      "name": "文武廟",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-man-kam-to",
+      "name": "文錦渡",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-museum-of-illusions-hong-kong",
+      "name": "文錦渡",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tank-lane",
+      "name": "水池巷",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tsing-fung-street",
+      "name": "水池巷",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lugard-road-lookout",
+      "name": "北京道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-urban-council-centenary-garden",
+      "name": "市政局百周年紀念花園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-gage-street",
+      "name": "市政局百周年紀念花園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-bridges-street",
+      "name": "必列者士街",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-stone-houses-family-garden",
+      "name": "石屋家園",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-aberdeen-harbour",
+      "name": "石澳泳灘",
+      "region": "hong-kong-island",
+      "regionName": "香港島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cyberport",
+      "name": "交易廣場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hopewell-centre",
+      "name": "合和中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-central-pier",
+      "name": "尖沙咀海濱花園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-pmq",
+      "name": "百老匯電影中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-dockyard",
+      "name": "百味村",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-west-9-zone-kids",
+      "name": "西九匯",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-west-kowloon-waterfront-promenade",
+      "name": "西九龍海濱長廊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-east-coast-boardwalk",
+      "name": "西九龍海濱長廊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-sai-kung-seafood-street",
+      "name": "西貢海鮮街",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-hong-kong-unesco-global-geopark",
+      "name": "西貢海鮮街",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-lee-tung-avenue",
+      "name": "利東街",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-happy-valley-racecourse",
+      "name": "利東街",
+      "region": "hong-kong-island",
+      "regionName": "香港島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-sung-wong-toi",
+      "name": "宋王臺",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-kai-tak-mall",
+      "name": "宋王臺",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-wong-tai-sin-temple",
+      "name": "志蓮淨苑及南蓮園池",
+      "region": "kowloon",
+      "regionName": "九龍",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-sha-tin-marriage-registry",
+      "name": "沙田婚姻登記處",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-russell-street",
+      "name": "沙田婚姻登記處",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cycling-sha-tin",
+      "name": "沙田單車徑",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-lau-shui-heung-reservoir",
+      "name": "沙頭角",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-stanley",
+      "name": "赤柱",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-shek-o-beach",
+      "name": "赤柱",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-broadway-cinematheque",
+      "name": "赤柱大街",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-macpherson-stadium",
+      "name": "赤柱市集",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-argyle-street-footbridge",
+      "name": "亞皆老街行人天橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-peng-chau",
+      "name": "坪洲",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-pavia",
+      "name": "帕維亞意大利餐廳",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-hsbc-main-building",
+      "name": "怡和大廈",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-yee-wo-street-circular-footbridge",
+      "name": "怡和街行人天橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ngong-ping",
+      "name": "昂坪",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-disneyland",
+      "name": "昂坪360",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-east-coast-park-precinct",
+      "name": "昂坪360",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-jackson-road",
+      "name": "昃臣道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tsim-sha-tsui-promenade",
+      "name": "東岸公園主題區",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-jardine-house",
+      "name": "東岸板道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-eastar-restaurant",
+      "name": "東星餐廳",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-yau-ma-tei-market",
+      "name": "油麻地街市",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-museum-of-the-war-of-resistance-and-coastal-defence",
+      "name": "油街實現",
+      "region": "hong-kong-island",
+      "regionName": "香港島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-fa-yuen-street-footbridge",
+      "name": "花園街行人天橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-golden-thai-bbq",
+      "name": "金泰燒烤",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-chi-lin-nunnery-and-nan-lian-garden",
+      "name": "金紫荊廣場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-golden-hall-dessert",
+      "name": "金滿堂甜品",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-exchange-square",
+      "name": "長江集團中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cheung-chau",
+      "name": "長洲",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-cheung-chau-sai-tai-road",
+      "name": "長洲西堤道",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tung-wan",
+      "name": "長洲東灣泳灘",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-tsing-yi-promenade",
+      "name": "青衣海濱公園",
+      "region": "new-territories",
+      "regionName": "新界",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tai-o-promenade",
+      "name": "青衣海濱公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tsing-ma-bridge",
+      "name": "青馬大橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hau-wong-temple",
+      "name": "侯王廟",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-sha-tin-racecourse",
+      "name": "前九廣鐵路鐘樓",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lamma-island",
+      "name": "南丫島",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-the-hong-kong-museum-of-history",
+      "name": "南豐紗廠",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tong-lau-experience-room",
+      "name": "城市藝坊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-competition-pavilion",
+      "name": "威靈頓街",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-central-government-offices",
+      "name": "政府總部",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-temple-street-night-market",
+      "name": "星光大道",
+      "region": "kowloon",
+      "regionName": "九龍",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-victoria-harbour",
+      "name": "星光大道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-park-lane-shoppers-boulevard",
+      "name": "柏麗購物大道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-princes-terrace",
+      "name": "柏麗購物大道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lions-point-view-pavillion",
+      "name": "洋紫荊維港遊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lung-yeuk-tau-heritage-trail",
+      "name": "流水響水塘",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-huanggang-port",
+      "name": "皇崗口岸",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lan-kwai-fong",
+      "name": "皇崗口岸",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-arsenal-street",
+      "name": "軍器廠街",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kowloon-peak",
+      "name": "飛鵝山",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-madame-tussauds-hong-kong",
+      "name": "香港大富翁夢想世界™",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-science-museum",
+      "name": "香港大會堂",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-m-plus",
+      "name": "香港太空館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-victoria-harbour-hk-island-section",
+      "name": "香港幻覺博物館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-dukling",
+      "name": "香港水上的士",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-aberdeen-promenade",
+      "name": "香港仔海濱公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-space-museum",
+      "name": "香港半島酒店",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-international-airport",
+      "name": "香港西九龍站",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-water-world-ocean-park",
+      "name": "香港杜莎夫人蠟像館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-soho-east",
+      "name": "香港科學園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ocean-park-hong-kong",
+      "name": "香港挪亞方舟",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-macau-ferry-terminal",
+      "name": "香港國際機場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-palace-museum",
+      "name": "香港會議展覽中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-peak-tram",
+      "name": "香港摩天輪",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-legoland",
+      "name": "香港樂高®探索中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-monopoly-dreams",
+      "name": "香港樂高®探索中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-western-market",
+      "name": "香港歷史博物館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-central-market",
+      "name": "香港藝術館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kai-tak-sports-park",
+      "name": "香港體育館",
+      "region": "kowloon-city",
+      "regionName": "九龍城",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-coliseum",
+      "name": "香港體育館",
+      "region": "kowloon-city",
+      "regionName": "九龍城",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-city-hall",
+      "name": "香港體育館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-heung-yuen-wai",
+      "name": "香園圍",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-wellington-street",
+      "name": "唐樓體驗館",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-thai-vegetarian-food",
+      "name": "泰國素食",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-hamataki",
+      "name": "浜滝",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-ho-kee-dessert",
+      "name": "浩記甜品",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-hk-skypier",
+      "name": "海天客運碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ozone",
+      "name": "海運觀點",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cha-kwo-ling-promenade",
+      "name": "茶果嶺海濱公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-shing-mun-reservoir",
+      "name": "馬灣1868",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-wai-yip-pedestrian-bridge",
+      "name": "偉業街行人天橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-peninsula",
+      "name": "國際金融中心二期",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cheung-po-tsai-cave",
+      "name": "張保仔洞",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-k11-musea",
+      "name": "張保仔號",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-sky100-hong-kong-observation-deck",
+      "name": "啟德郵輪碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-cattle-depot-artist-village",
+      "name": "啟德零售館",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-kai-tak-cruise-terminal",
+      "name": "啟德體育園",
+      "region": "kowloon-city",
+      "regionName": "九龍城",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-che-kung-temple",
+      "name": "啟德體育園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-silvermine-bay-ferry-pier",
+      "name": "梅窩碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-south-china-athletic-association",
+      "name": "梅窩碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-salisbury-garden",
+      "name": "梳士巴利花園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-shenzhen-bay",
+      "name": "深圳灣",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-zhuhai-macao-bridge",
+      "name": "深圳灣",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hkcdba-shek-mun-training-centre",
+      "name": "清風街",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-islam-food",
+      "name": "清真牛肉館",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-cheung-hing-coffee-shop",
+      "name": "祥興咖啡室",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-tso-choi-restaurant",
+      "name": "粗菜館",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-fishtail-rock",
+      "name": "魚尾石",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-macpherson-playground",
+      "name": "麥花臣遊樂場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lucky-plaza",
+      "name": "麥花臣遊樂場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-db-plaza-and-d-deck",
+      "name": "愉景廣場及D'Deck",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-discovery-bay",
+      "name": "愉景灣",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-hong-kong-west-kowloon-station",
+      "name": "港珠澳大橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-wing-lai-yuen-restaurant",
+      "name": "詠藜園四川擔擔麵",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-golden-bauhinia-square",
+      "name": "跑馬地馬場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-xiqu-centre",
+      "name": "黃大仙祠",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-golden-beach",
+      "name": "黃金泳灘",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-the-whampoa",
+      "name": "黃埔天地",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-pimary-and-co",
+      "name": "黃埔天地",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-dialogue-in-the-dark",
+      "name": "黑暗中對話",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-stanley-market",
+      "name": "黑暗中對話",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-yuen-yuen-institute",
+      "name": "圓玄學院",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-noah-s-ark-hong-kong",
+      "name": "圓玄學院",
+      "region": "new-territories",
+      "regionName": "新界",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-san-po-kong",
+      "name": "新蒲崗",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-legislative-council-complex",
+      "name": "滙豐總行大廈",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ocean-terminal-deck",
+      "name": "獅子亭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lok-ma-chau-spur-line",
+      "name": "落馬洲支線",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kui-fat-restaurant",
+      "name": "鉅發冰室",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kau-u-fong",
+      "name": "鉅發冰室",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lui-seng-chun",
+      "name": "雷生春",
+      "region": "kowloon",
+      "regionName": "九龍"
+    },
+    {
+      "slug": "travel.guide-kadoorie-farm-botanic-garden",
+      "name": "嘉道理農場暨植物園",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-lam-tsuen-wishing-tree",
+      "name": "嘉道理農場暨植物園",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-lamma-island-family-trail",
+      "name": "榕樹灣大街",
+      "region": "outlying-islands",
+      "regionName": "離島"
+    },
+    {
+      "slug": "travel.guide-star-ferry-pier",
+      "name": "維多利亞港",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-thonglor",
+      "name": "銅羅",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-tai-kwun",
+      "name": "廟街夜市",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-canton-road",
+      "name": "廣東道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lok-hau-fook-restaurant",
+      "name": "樂口福酒家",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-butterfly-beach",
+      "name": "蝴蝶灣泳灘",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-city-art-square",
+      "name": "盧吉道觀景台",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-apliu-street",
+      "name": "鴨寮街",
+      "region": "kowloon",
+      "regionName": "九龍"
+    },
+    {
+      "slug": "travel.guide-ex-sham-shui-po-service-reservoir",
+      "name": "鴨寮街",
+      "region": "kowloon",
+      "regionName": "九龍"
+    },
+    {
+      "slug": "travel.guide-harbour-cruise-bauhinia",
+      "name": "鴨靈號",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-oi",
+      "name": "龍脊",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-lung-kwu-tan",
+      "name": "龍鼓灘",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-ap-chau-kat-o",
+      "name": "龍躍頭文物徑",
+      "region": "new-territories",
+      "regionName": "新界"
+    },
+    {
+      "slug": "travel.guide-nathan-road",
+      "name": "彌敦道",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-po-lin-monastery",
+      "name": "戲曲中心",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-henderson",
+      "name": "環球貿易廣場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-pok-fu-lam-reservoir",
+      "name": "薄扶林水塘",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-bank-of-china-building",
+      "name": "舊中國銀行大廈",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-avenue-of-stars",
+      "name": "舊油麻地警署",
+      "region": "kowloon",
+      "regionName": "九龍",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lei-yue-mun-viewing-platform",
+      "name": "鯉魚門觀景台",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-lo-wu",
+      "name": "羅湖",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-china-ferry-terminal",
+      "name": "羅湖",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-aqua-luna",
+      "name": "藝術公園",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-ngong-ping-village",
+      "name": "寶蓮禪寺",
+      "region": "outlying-islands",
+      "regionName": "離島",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-water-taxi",
+      "name": "寶蓮禪寺",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-quarry-bay-park-and-playground",
+      "name": "蘇豪東",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-joypolis-sports",
+      "name": "鰂魚涌公園遊樂場",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-quarry-bay-market-footbridge",
+      "name": "鰂魚涌街市天橋",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-artlane",
+      "name": "蘭桂坊",
+      "region": "hong-kong-island",
+      "regionName": "香港島"
+    },
+    {
+      "slug": "travel.guide-man-mo-temple",
+      "name": "蘭桂坊",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-wanchai-market",
+      "name": "灣仔街市",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-wanchai-ferry-pier",
+      "name": "灣仔碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-bank-of-china-tower",
+      "name": "灣仔碼頭",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-kwun-tong-promenade",
+      "name": "觀塘海濱花園",
+      "region": "kowloon",
+      "regionName": "九龍",
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-airside",
+      "name": "AIRSIDE",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-aqua",
+      "name": "Aqua",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-hong-kong-convention-and-exhibition-centre",
+      "name": "M+",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-art-park",
+      "name": "Ozone",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-festival-walk",
+      "name": "Pimary & Co.",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-rings-coffee",
+      "name": "Rings Coffee",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-t-park",
+      "name": "T·PARK [源·區]",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-two-international-finance-centre",
+      "name": "The Henderson",
+      "region": null,
+      "regionName": null,
+      "category": "主題樂園及娛樂"
+    },
+    {
+      "slug": "travel.guide-the-twins",
+      "name": "The Twins雙子匯",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    },
+    {
+      "slug": "travel.guide-fuk-wing-street",
+      "name": "YHA美荷樓青年旅舍",
+      "region": "kowloon",
+      "regionName": "九龍"
+    },
+    {
+      "slug": "travel.guide-yoi-coffee-bakery",
+      "name": "YOI Coffee & Bakery",
+      "region": "kowloon-city",
+      "regionName": "九龍城"
+    }
+  ]
+}
