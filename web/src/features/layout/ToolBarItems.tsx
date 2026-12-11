@@ -24,6 +24,8 @@ export interface ToolBarItemsProps {
   panelOpen: boolean
   /** 切換定位。 */
   onToggleTracking: () => void
+  /** 回到香港中心與預設視角。 */
+  onRecenter: () => void
   /** 切換標註分組。 */
   onCycleLabelMode: () => void
   /** 切換標註分組的標題。 */
@@ -43,6 +45,7 @@ export function ToolBarItems({
   percentLabel,
   panelOpen,
   onToggleTracking,
+  onRecenter,
   onCycleLabelMode,
   labelModeTitle,
   onChangeLang,
@@ -78,6 +81,19 @@ export function ToolBarItems({
           ◈
         </span>
         <span className="tool-btn-label">{t('map.layers', lang)}</span>
+      </button>
+
+      <button
+        type="button"
+        className="tool-btn tool-btn-recenter"
+        onClick={onRecenter}
+        title={t('map.recenter', lang)}
+        aria-label={t('map.recenter', lang)}
+      >
+        <span className="tool-btn-icon" aria-hidden="true">
+          ⌖
+        </span>
+        <span className="tool-btn-label">{t('map.recenter', lang)}</span>
       </button>
 
       <LanguagePicker

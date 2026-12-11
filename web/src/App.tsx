@@ -44,7 +44,7 @@ import { useAutoUnlock } from './features/checkin/useAutoUnlock'
 import { UnlockPromptCard } from './features/checkin/UnlockPromptCard'
 import { AsciiGlobe } from './features/loader/AsciiGlobe'
 import { useMapLoader } from './features/loader/useMapLoader'
-import { HK_CENTER, START_ZOOM } from './features/map/mapStyle'
+import { DEFAULT_VIEW, HK_CENTER, RECENTER_DURATION_MS, START_ZOOM } from './features/map/mapStyle'
 import { useLocation } from './features/location/useLocation'
 import { useAppState, useEnabledPoints } from './state/useAppState'
 import { CheckInMethod, type PoiPoint } from './core/model/Model'
@@ -477,6 +477,24 @@ export function App() {
     reloadDataset()
   }, [reloadDataset])
 
+  /**
+   * 回到香港中心與預設視角（v1.2）。
+   *
+   * 完整回到「剛打開網頁時的畫面」：香港中心 + 預設縮放 + 2D 俯視 + 正北。
+   * 不影響解鎖狀態與面板開闔。
+   */
+  const handleRecenter = useCallback(() => {
+    if (!map) return
+    map.easeTo({
+      center: DEFAULT_VIEW.center,
+      zoom: DEFAULT_VIEW.zoom,
+      pitch: DEFAULT_VIEW.pitch,
+      bearing: DEFAULT_VIEW.bearing,
+      duration: RECENTER_DURATION_MS,
+      essential: true,
+    })
+  }, [map])
+
   // --- 快速開關 ---
   // 快速開關是「快捷預設值」：切換時寫入設定頁的餐飲/購物開關。
   const handleCycleLabelMode = useCallback(() => {
@@ -585,6 +603,7 @@ export function App() {
           percentLabel={unlockProgress.percentLabel}
           panelOpen={panelOpen}
           onToggleTracking={handleToggleTracking}
+          onRecenter={handleRecenter}
           onCycleLabelMode={handleCycleLabelMode}
           labelModeTitle={labelModeTitle}
           onChangeLang={handleChangeLang}

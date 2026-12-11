@@ -73,6 +73,7 @@ export const ja: Messages = {
   'view.2d': '2D',
 
   'map.layers': 'ラベル',
+  'map.recenter': '香港に戻る',
   'map.layersMinimal': 'ラベル：主要のみ',
   'map.layersAll': 'ラベル：すべて',
   'map.layersNone': 'ラベル：非表示',

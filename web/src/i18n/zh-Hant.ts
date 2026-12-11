@@ -78,6 +78,7 @@ export const zhHant = {
 
   // 地圖顯示（快速開關）
   'map.layers': '標註',
+  'map.recenter': '回到香港',
   'map.layersMinimal': '標註：精簡',
   'map.layersAll': '標註：全部',
   'map.layersNone': '標註：隱藏',

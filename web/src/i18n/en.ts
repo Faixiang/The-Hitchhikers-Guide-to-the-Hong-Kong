@@ -68,6 +68,7 @@ export const en: Messages = {
   'view.2d': '2D',
 
   'map.layers': 'Labels',
+  'map.recenter': 'Recenter',
   'map.layersMinimal': 'Labels: essential',
   'map.layersAll': 'Labels: all',
   'map.layersNone': 'Labels: hidden',

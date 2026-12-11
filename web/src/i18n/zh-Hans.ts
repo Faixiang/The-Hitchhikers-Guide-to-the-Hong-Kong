@@ -67,6 +67,7 @@ export const zhHans: Messages = {
   'view.2d': '2D',
 
   'map.layers': '标注',
+  'map.recenter': '回到香港',
   'map.layersMinimal': '标注：精简',
   'map.layersAll': '标注：全部',
   'map.layersNone': '标注：隐藏',

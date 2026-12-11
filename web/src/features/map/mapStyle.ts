@@ -46,6 +46,24 @@ export const HK_CENTER: [number, number] = [114.1772, 22.3027]
 export const START_ZOOM = 11
 
 /**
+ * 預設視角（v1.2）。
+ *
+ * 「回到香港」按鈕用它把地圖調回預設狀態。
+ *
+ * pitch = 0（2D 俯視）、bearing = 0（正北）——
+ * 完整回到「剛打開網頁時看到的那個畫面」。
+ */
+export const DEFAULT_VIEW = {
+  center: HK_CENTER,
+  zoom: START_ZOOM,
+  pitch: 0,
+  bearing: 0,
+} as const
+
+/** 「回到香港」的動畫時長（毫秒）。 */
+export const RECENTER_DURATION_MS = 900
+
+/**
  * 地圖範圍鎖定（v1.1）。
  *
  * ## 縮放上下限
