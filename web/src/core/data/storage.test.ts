@@ -4,6 +4,7 @@ import {
   ACCURACY_MIN_M,
   BACKUP_FORMAT_VERSION,
   DEFAULT_SETTINGS,
+  SETTINGS_VERSION,
   clearCheckIns,
   clearCustomDataset,
   exportBackup,
@@ -146,6 +147,37 @@ describe('storage / settings', () => {
     const s = loadSettings()
     expect(s.accuracyThresholdM).toBe(80)
     expect(s.manualModeOnly).toBe(true)
+  })
+
+  it('境外淡化預設關閉（v2）', () => {
+    // 使用者 2026-12-12 要求「境外陸地恢復正常」
+    expect(DEFAULT_SETTINGS.dimOutside).toBe(false)
+    expect(loadSettings().dimOutside).toBe(false)
+  })
+
+  it('v1 → v2 遷移：舊設置的 dimOutside 一律降為 false', () => {
+    // 模擬舊用戶的 localStorage（沒有 settingsVersion，且 dimOutside=true）
+    const legacy = { ...DEFAULT_SETTINGS, dimOutside: true }
+    delete (legacy as Partial<typeof legacy>).settingsVersion
+    localStorage.setItem('wanyou.settings.v1', JSON.stringify(legacy))
+    const s = loadSettings()
+    expect(s.dimOutside).toBe(false)
+    expect(s.settingsVersion).toBe(SETTINGS_VERSION)
+  })
+
+  it('遷移後寫回版本號，不重複降級', () => {
+    const legacy = { ...DEFAULT_SETTINGS, dimOutside: true }
+    delete (legacy as Partial<typeof legacy>).settingsVersion
+    localStorage.setItem('wanyou.settings.v1', JSON.stringify(legacy))
+    loadSettings()
+    // 寫回後應帶版本號
+    const raw = JSON.parse(localStorage.getItem('wanyou.settings.v1')!)
+    expect(raw.settingsVersion).toBe(SETTINGS_VERSION)
+    expect(raw.dimOutside).toBe(false)
+
+    // 使用者自己開啟後，不應被再次降級
+    saveSettings({ ...DEFAULT_SETTINGS, dimOutside: true, settingsVersion: SETTINGS_VERSION })
+    expect(loadSettings().dimOutside).toBe(true)
   })
 
   it('round trips new display fields', () => {

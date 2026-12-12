@@ -135,6 +135,14 @@ export interface GuideSettings {
   showDistricts: boolean
   /** 是否淡化香港以外的地區。 */
   dimOutside: boolean
+  /**
+   * 設置結構版本（用於一次性遷移）。
+   *
+   * v2：2026-12-12 —— 使用者要求「境外陸地恢復正常」，
+   *     境外淡化的預設改為**關閉**。
+   *     讀到 v1（無版本號）的舊設置時，一律把 dimOutside 設為 false。
+   */
+  settingsVersion: number
   /** 是否載入地形（3D 視角的山巒起伏）。關閉可省下約 17 個請求。 */
   showTerrain: boolean
   /** 地名是否雙語（顯示「中文 · English」）。僅對非英文主語言有效。 */
@@ -147,6 +155,13 @@ export interface GuideSettings {
   lang: Lang | null
 }
 
+/**
+ * 設置結構版本。
+ *
+ * v2 = 境外淡化預設關閉（2026-12-12）。
+ */
+export const SETTINGS_VERSION = 2
+
 export const DEFAULT_SETTINGS: GuideSettings = {
   accuracyThresholdM: 150,
   manualModeOnly: false,
@@ -158,11 +173,12 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   showShoppingLabels: false,
   buildingFilter: 'hide-village',
   showDistricts: true,
-  dimOutside: true,
+  dimOutside: false,
   showTerrain: true,
   englishLabels: false,
   showCompass: false,
   lang: null,
+  settingsVersion: SETTINGS_VERSION,
 }
 
 /** 精度門限的允許範圍（米）。 */
@@ -203,6 +219,18 @@ function clampInt(v: unknown, min: number, max: number, fallback: number): numbe
 export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined): GuideSettings {
   if (raw === null || raw === undefined) return { ...DEFAULT_SETTINGS }
 
+  /**
+   * 一次性遷移：v1 → v2。
+   *
+   * v2（2026-12-12）：使用者要求「境外陸地恢復正常」，
+   * 境外淡化（dimOutside）改為**預設關閉**。
+   *
+   * 舊用戶的 localStorage 裡已經存著 dimOutside: true，
+   * 只改 DEFAULT_SETTINGS 對他們無效 —— 因此這裡強制降為 false。
+   * 降版後的使用者仍可自行在設定頁開啟。
+   */
+  const isLegacy = typeof raw.settingsVersion !== 'number' || raw.settingsVersion < 2
+
   return {
     accuracyThresholdM: clampInt(
       raw.accuracyThresholdM,
@@ -236,8 +264,11 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       : DEFAULT_SETTINGS.buildingFilter,
     showDistricts:
       typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
-    dimOutside:
-      typeof raw.dimOutside === 'boolean' ? raw.dimOutside : DEFAULT_SETTINGS.dimOutside,
+    dimOutside: isLegacy
+      ? false
+      : typeof raw.dimOutside === 'boolean'
+        ? raw.dimOutside
+        : DEFAULT_SETTINGS.dimOutside,
     showTerrain:
       typeof raw.showTerrain === 'boolean' ? raw.showTerrain : DEFAULT_SETTINGS.showTerrain,
     englishLabels:
@@ -248,6 +279,7 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       typeof raw.showCompass === 'boolean' ? raw.showCompass : DEFAULT_SETTINGS.showCompass,
     // lang 允許 null（自動偵測）；其他非法值一律回退 null
     lang: isLang(raw.lang) ? raw.lang : null,
+    settingsVersion: SETTINGS_VERSION,
   }
 }
 
@@ -259,7 +291,17 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
  */
 export function loadSettings(): GuideSettings {
   const raw = readJson<Partial<GuideSettings>>(STORAGE_KEYS.settings)
-  return normalizeSettings(raw)
+  const normalized = normalizeSettings(raw)
+  /**
+   * 一次性遷移需要寫回。
+   *
+   * 若舊設置（無 settingsVersion）被降級過，寫回後就會帶上版本號，
+   * 下次載入不會重複遷移 —— 使用者之後的選擇也不會被覆蓋。
+   */
+  if (typeof raw?.settingsVersion !== 'number' || raw.settingsVersion < SETTINGS_VERSION) {
+    writeJson(STORAGE_KEYS.settings, normalized)
+  }
+  return normalized
 }
 
 export function saveSettings(settings: GuideSettings): boolean {
