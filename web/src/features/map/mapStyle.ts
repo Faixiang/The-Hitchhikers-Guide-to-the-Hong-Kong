@@ -311,20 +311,6 @@ export function buildStyle(
         'source-layer': BASEMAP_LAYERS.park,
         paint: { 'fill-color': c.park, 'fill-opacity': 0.7 },
       },
-      {
-        id: 'water',
-        type: 'fill',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.water,
-        paint: { 'fill-color': c.water },
-      },
-      {
-        id: 'waterway',
-        type: 'line',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.waterway,
-        paint: { 'line-color': c.waterway, 'line-width': 1 },
-      },
       // --- 十八區（S8）---
       // 填色 + 邊界線；顏色按 DC_CODE 對應（見 districts.ts）。
       // 位置：底圖地表層之上、道路之下。
@@ -359,7 +345,7 @@ export function buildStyle(
         },
       },
       // --- 境外遮罩（v1.1：全黑）---
-      // 反向遮罩：世界矩形挖掉香港管轄範圍，境外覆蓋。
+      // 反向遮罩：世界矩形挖掉香港陸地，境外覆蓋。
       // v1.1 改為**全黑不透明** —— 境外完全不可見，讓視線只聚焦香港。
       // 位置：分區之上、POI 與 3D 建築之下。
       {
@@ -370,6 +356,34 @@ export function buildStyle(
           'fill-color': '#000000',
           'fill-opacity': 1,
         },
+      },
+      // --- 水體層（v1.3：移到遮罩之後）---
+      //
+      // 為何要移：**境外海面也該是藍色的**，不該被塗黑。
+      //
+      // 實測確認（關掉 water 層時連境外海都變成米色背景）：
+      //   海洋是由底圖的 water 圖層畫的，境外海域也有 water 資料。
+      //
+      // 因此把 water / waterway 移到境外遮罩**之後**，
+      // 讓底圖把海面畫回藍色，蓋掉遮罩的黑 —— 境外只剩「陸地」是黑的。
+      //
+      // 曾試過把遮罩的洞改成純陸地界線（OSM natural=coastline），
+      // 但新界 mainland 的海岸線在與深圳接壤處中斷（OSM 該段是
+      // boundary=administrative 而非 coastline），無法閉合成環 ——
+      // 缺了 1000+ km² 的新界。境外海變藍靠的是圖層順序，不是洞的形狀。
+      {
+        id: 'water',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.water,
+        paint: { 'fill-color': c.water },
+      },
+      {
+        id: 'waterway',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.waterway,
+        paint: { 'line-color': c.waterway, 'line-width': 1 },
       },
       // --- 香港提亮層（v1.1）---
       // 深色主題下，全黑遮罩會讓香港也跟著變暗。

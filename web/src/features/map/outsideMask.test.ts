@@ -85,7 +85,12 @@ describe('buildOutsideMask', () => {
 })
 
 describe('遮罩常數', () => {
-  it('使用陸地界線（不含海域）', () => {
+  it('使用香港管轄範圍（含海域）', () => {
+    // 遮罩的「洞」用 relation 913110（含海域）。
+    //
+    // 曾試過改用純陸地界線（OSM coastline），但新界 mainland 的海岸線
+    // 在與深圳接壤處中斷，無法閉合成環（缺 1000+ km²）。
+    // 境外海要變藍，靠的是圖層順序（water 在遮罩之後），不是靠洞的形狀。
     expect(HK_LAND_URL).toBe('./data/hk-land.json')
   })
 

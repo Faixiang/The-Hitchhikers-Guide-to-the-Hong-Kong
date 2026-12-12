@@ -7,9 +7,13 @@ import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
  * 需求：主題是香港，視線應聚焦在香港，境外需淡化。
  *
  * v1.1：使用者反饋「海面不用劃入，黑色區域太突入了」——
- * 因此遮罩改用**香港陸地界線**（hk-land.json，OSM relation 913110）
- * 而非含海域的管轄範圍（hk-jurisdiction.json）。
- * 境外（含境外海面）全部覆蓋為黑色，只有香港陸地保持可見。
+ * 因此遮罩改用**香港管轄範圍**（hk-land.json，OSM relation 913110）。
+ *
+ * v1.3：使用者再反饋「除香港地區以外的**海洋也是黑色**」——
+ * 根因是遮罩層在底圖的 water 圖層**之前**，把境外海面一併塗黑。
+ * 修正：把 water / waterway 移到遮罩層**之後**，
+ *       讓底圖把海面畫回藍色 —— 境外只剩「陸地」是黑的。
+ *       （洞仍用含海域的管轄範圍；境外海變藍靠的是圖層順序，不是洞的形狀。）
  *
  * 實作手法：MapLibre 的 fill-extrusion 不支援圖案，無法直接畫「黑白條紋」。
  * 因此採用**反向遮罩**策略：
@@ -25,9 +29,17 @@ import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
  */
 
 /**
- * 香港**陸地**界線 GeoJSON 的路徑（相對於網站根）。
+ * 香港**管轄範圍** GeoJSON 的路徑（相對於網站根）。
  *
- * v1.1 起改用此檔（不含海域）—— 使用者反饋海面不該被劃入黑色區。
+ * 含海域（OSM relation 913110，含「粤港界」20 條 maritime way）。
+ *
+ * 為何不用「純陸地」界線：
+ *   曾試過用 OSM natural=coastline 產生純陸地外框，但新界 mainland 的
+ *   海岸線在與深圳接壤處中斷（OSM 該段是 boundary=administrative 而非
+ *   coastline），無法閉合成環 —— 缺了 1000+ km² 的新界。
+ *   而本遮罩的最終效果**不取決於**洞是「陸地」還是「陸地+海域」：
+ *   只要底圖的 water 圖層位於遮罩**之後**，境外海面就會被畫回藍色。
+ *   （實測：關掉 water 圖層時連境外海都變成米色背景 → 海洋確實由 water 層畫）
  */
 export const HK_LAND_URL = './data/hk-land.json'
 
