@@ -123,6 +123,12 @@ function getHtml(url, tries = 2) {
 /** 從地點頁抽出 addr 與 tags。 */
 function extractDetail(html) {
   const addrMatch = html.match(/"addr":"([^"]{2,120})"/)
+  // 座標：<meta class="swiftype" name="location" content="lat,lng">
+  const locMatch = html.match(
+    /name="location"[^>]*content="(-?[0-9.]+),(-?[0-9.]+)"/,
+  )
+  const lat = locMatch ? Number(locMatch[1]) : null
+  const lng = locMatch ? Number(locMatch[2]) : null
   const tags = [
     ...new Set(
       [...html.matchAll(/class="swiftype" name="tags"[^>]*content="([^"]+)"/g)].map(
@@ -133,6 +139,8 @@ function extractDetail(html) {
   const typeMatch = html.match(/"type":"([^"]{2,60})"/)
   return {
     addr: addrMatch ? addrMatch[1] : null,
+    lat,
+    lng,
     tags,
     type: typeMatch ? typeMatch[1] : null,
   }
@@ -149,7 +157,16 @@ function main() {
     i++
     const html = getHtml(`${BASE}/tc/place-to-go/${s.slug}.html`)
     if (!html) {
-      detailed.push({ ...s, addr: null, tags: [], type: null, district: null, districtSource: null })
+      detailed.push({
+        ...s,
+        addr: null,
+        lat: null,
+        lng: null,
+        tags: [],
+        type: null,
+        district: null,
+        districtSource: null,
+      })
     } else {
       const d = extractDetail(html)
       // 優先用 tags（精確的十八區代碼），再退回地址比對

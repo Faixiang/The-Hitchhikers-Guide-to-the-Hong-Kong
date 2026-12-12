@@ -1,6 +1,6 @@
 {
   "source": "香港旅遊發展局 Hong Kong Tourism Board",
-  "generatedAt": "2026-12-11T19:44:15.753Z",
+  "generatedAt": "2026-12-11T20:02:33.799Z",
   "count": 190,
   "spots": [
     {
@@ -10,6 +10,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28047745257674,
+      "lng": 114.15793369604202,
       "tags": [
         "cinematic-spots",
         "malls-and-outlets",
@@ -48,6 +50,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.305394952737384,
+      "lng": 114.16781016720658,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -75,6 +79,8 @@
       "regionName": "九龍城",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.302915356615976,
+      "lng": 114.19241692673147,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -113,6 +119,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29361480517811,
+      "lng": 114.17213508192181,
       "tags": [
         "kowloon",
         "art-lover",
@@ -137,6 +145,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.32868362338722,
+      "lng": 114.18937977885787,
       "tags": [
         "photogenic",
         "kowloon",
@@ -161,6 +171,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.471109578715062,
+      "lng": 114.23260358032906,
       "tags": [
         "outdoors",
         "family-friendly",
@@ -181,6 +193,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.409559,
+      "lng": 114.140567,
       "tags": [
         "photogenic",
         "adventure-seeker",
@@ -213,6 +227,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": null,
+      "lat": 22.236053931,
+      "lng": 114.2440403316,
       "tags": [
         "adventure-seeker",
         "photogenic",
@@ -224,11 +240,12 @@
         "hikes-and-trails"
       ],
       "type": null,
-      "district": "C",
-      "districtSource": "tags",
+      "district": "D",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-dragon-s-back"
-      ]
+      ],
+      "tagDistrict": "C"
     },
     {
       "slug": "travel.guide-tai-o",
@@ -236,6 +253,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "離島大嶼山大澳",
+      "lat": 22.2523759072,
+      "lng": 113.8663088763,
       "tags": [
         "outlying-islands",
         "outdoors",
@@ -260,6 +279,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.25586314445085,
+      "lng": 113.86141036947791,
       "tags": [
         "photogenic",
         "outlying-islands",
@@ -287,6 +308,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.218765469087117,
+      "lng": 114.2110452223897,
       "tags": [
         "themed-streets",
         "hong-kong-island",
@@ -309,6 +332,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283872,
+      "lng": 114.154966,
       "tags": [
         "photogenic",
         "central",
@@ -334,6 +359,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "香港大嶼山昂坪",
+      "lat": 22.2472946908,
+      "lng": 113.9176639087,
       "tags": [
         "outlying-islands",
         "outdoors",
@@ -357,6 +384,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.26537491301591,
+      "lng": 114.25215972474423,
       "tags": [
         "siu-sai-wan",
         "promenades",
@@ -378,6 +407,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.3035719246657,
+      "lng": 114.16019069590956,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -402,6 +433,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.254006550993928,
+      "lng": 113.90497299696561,
       "tags": [
         "cinematic-spots",
         "ngong-ping",
@@ -431,6 +464,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.284808802367873,
+      "lng": 114.1547561535804,
       "tags": [
         "central",
         "hong-kong-island",
@@ -459,6 +494,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29357707197745,
+      "lng": 114.169548762395,
       "tags": [
         "photogenic",
         "kowloon",
@@ -482,6 +519,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.279989122778186,
+      "lng": 114.17373892875725,
       "tags": [
         "wan-chai",
         "photogenic",
@@ -505,6 +544,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.4451746735,
+      "lng": 114.0234797403,
       "tags": [
         "adventure-seeker",
         "outdoors",
@@ -531,6 +572,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.287662761966676,
+      "lng": 114.14689269604229,
       "tags": [
         "cultural-explorer",
         "cinematic-spots",
@@ -559,6 +602,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": "九龍尖沙咀柯士甸道西88號",
+      "lat": 22.3002965117,
+      "lng": 114.1559028961,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -585,6 +630,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.25613476021988,
+      "lng": 113.90559913730212,
       "tags": [
         "outlying-islands",
         "lantau-island",
@@ -617,6 +664,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.332203807,
+      "lng": 114.1995100221,
       "tags": [
         "kowloon",
         "malls-and-outlets",
@@ -642,6 +691,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": "香港島山頂甘道27號",
+      "lat": 22.2758843599,
+      "lng": 114.1455325823,
       "tags": [
         "photogenic",
         "cinematic-spots",
@@ -672,6 +723,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.293080974976856,
+      "lng": 114.17394274412548,
       "tags": [
         "wan-chai",
         "cinematic-spots",
@@ -684,12 +737,13 @@
         "nature-and-parks"
       ],
       "type": null,
-      "district": "B",
-      "districtSource": "tags",
+      "district": "E",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-a-symphony-of-lights",
         "travel.guide-victoria-park"
-      ]
+      ],
+      "tagDistrict": "B"
     },
     {
       "slug": "travel.guide-finger-hill",
@@ -697,6 +751,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": null,
+      "lat": 22.28372602183685,
+      "lng": 114.04409921322261,
       "tags": [
         "outlying-islands",
         "adventure-seeker",
@@ -726,6 +782,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30980343579764,
+      "lng": 114.1688549289573,
       "tags": [
         "west-kowloon",
         "photogenic",
@@ -752,6 +810,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.5375210494,
+      "lng": 114.1287081691,
       "tags": [
         "transport-hub",
         "north-district",
@@ -783,6 +843,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.284341272471227,
+      "lng": 114.14937392487838,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -820,6 +882,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.278194016968815,
+      "lng": 114.14677510202256,
       "tags": [
         "photogenic",
         "the-peak",
@@ -843,6 +907,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.297721984939542,
+      "lng": 114.17694784022298,
       "tags": [
         "cultural-explorer",
         "kowloon",
@@ -880,6 +946,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283835669210372,
+      "lng": 114.15006935371443,
       "tags": [
         "cultural-explorer",
         "cinematic-spots",
@@ -907,6 +975,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.333139259441744,
+      "lng": 114.18708741986052,
       "tags": [
         "kowloon",
         "historic-sites",
@@ -914,11 +984,12 @@
         "kowloon-city"
       ],
       "type": null,
-      "district": "G",
-      "districtSource": "tags",
+      "district": "H",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-stone-houses-family-garden"
-      ]
+      ],
+      "tagDistrict": "G"
     },
     {
       "slug": "travel.guide-aberdeen-harbour",
@@ -927,6 +998,8 @@
       "regionName": "香港島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2471636903,
+      "lng": 114.149472812,
       "tags": [
         "promenades",
         "hong-kong-island",
@@ -950,6 +1023,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.26218673289783,
+      "lng": 114.13024935371381,
       "tags": [
         "cinematic-spots",
         "pok-fu-lam",
@@ -986,6 +1061,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.27474779012938,
+      "lng": 114.17167165173042,
       "tags": [
         "wan-chai",
         "hong-kong-island",
@@ -1006,6 +1083,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.286159173133193,
+      "lng": 114.16228930953395,
       "tags": [
         "cinematic-spots",
         "promenades",
@@ -1035,6 +1114,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283628376362106,
+      "lng": 114.15173429681988,
       "tags": [
         "art-lover",
         "hong-kong-island",
@@ -1066,6 +1147,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.30152260081618,
+      "lng": 114.18928075358077,
       "tags": [
         "kowloon",
         "global-delicacies",
@@ -1087,6 +1170,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.319106106202945,
+      "lng": 114.16141556720702,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -1112,6 +1197,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29917156701348,
+      "lng": 114.15495807117368,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -1147,6 +1234,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.37957145301736,
+      "lng": 114.27204694232928,
       "tags": [
         "global-delicacies",
         "eat-and-drink",
@@ -1174,6 +1263,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": null,
+      "lat": 22.27595601732387,
+      "lng": 114.17240859405906,
       "tags": [
         "wan-chai",
         "photogenic",
@@ -1204,6 +1295,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.32499598743212,
+      "lng": 114.18932453984196,
       "tags": [
         "kowloon",
         "historic-sites",
@@ -1231,6 +1324,8 @@
       "regionName": "九龍",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.3427542379716,
+      "lng": 114.19324606274246,
       "tags": [
         "photogenic",
         "kowloon",
@@ -1256,6 +1351,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.38070563127942,
+      "lng": 114.18992918255287,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -1296,6 +1393,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.3874630038,
+      "lng": 114.1951516803,
       "tags": [
         "adventure-seeker",
         "outdoors",
@@ -1317,6 +1416,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.4959866254,
+      "lng": 114.1685695876,
       "tags": [
         "adventure-seeker",
         "photogenic",
@@ -1340,6 +1441,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": "香港島赤柱東頭灣道45號",
+      "lat": 22.2201362473,
+      "lng": 114.2128083789,
       "tags": [
         "outdoors",
         "hong-kong-island",
@@ -1366,6 +1469,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.310709283732912,
+      "lng": 114.1689142953052,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -1390,6 +1495,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.318584320465668,
+      "lng": 114.17286499819383,
       "tags": [
         "kowloon",
         "concerts",
@@ -1412,6 +1519,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.320160055757814,
+      "lng": 114.17282335718392,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -1436,6 +1545,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "香港坪洲永安街旁小巷內（在天后廟左後角）",
+      "lat": 22.2850708978,
+      "lng": 114.0390233566,
       "tags": [
         "outlying-islands",
         "outdoors",
@@ -1458,6 +1569,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3303121,
+      "lng": 114.1914147,
       "tags": [
         "kowloon",
         "global-delicacies",
@@ -1478,6 +1591,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28040088048928,
+      "lng": 114.15942941125161,
       "tags": [
         "central",
         "hong-kong-island",
@@ -1500,6 +1615,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.280004316521566,
+      "lng": 114.18611063534439,
       "tags": [
         "photogenic",
         "wan-chai",
@@ -1527,6 +1644,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": "香港大嶼山昂坪",
+      "lat": 22.2560993341,
+      "lng": 113.9053058611,
       "tags": [
         "photogenic",
         "outlying-islands",
@@ -1552,6 +1671,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.313056765539837,
+      "lng": 114.0412638674016,
       "tags": [
         "photogenic",
         "outlying-islands",
@@ -1583,6 +1704,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.281396168200875,
+      "lng": 114.16072376720606,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -1610,6 +1733,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29741208528672,
+      "lng": 114.17832407131252,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -1632,6 +1757,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283207576900303,
+      "lng": 114.15889463823767,
       "tags": [
         "central",
         "hong-kong-island",
@@ -1653,6 +1780,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3286197,
+      "lng": 114.1885916,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -1672,6 +1801,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30876937327442,
+      "lng": 114.16932846350124,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -1697,6 +1828,8 @@
       "regionName": "香港島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2818,
+      "lng": 114.23563,
       "tags": [
         "museums",
         "shau-kei-wan",
@@ -1720,6 +1853,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.321080493532644,
+      "lng": 114.17080125493858,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -1744,6 +1879,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.327698,
+      "lng": 114.1885225,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -1763,6 +1900,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.340612120699543,
+      "lng": 114.20507895767103,
       "tags": [
         "photogenic",
         "kowloon",
@@ -1789,6 +1928,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3285199,
+      "lng": 114.190771,
       "tags": [
         "kowloon",
         "dessert",
@@ -1810,6 +1951,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.284371847865764,
+      "lng": 114.15793105358038,
       "tags": [
         "central",
         "hong-kong-island",
@@ -1830,6 +1973,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "香港離島長洲白社街",
+      "lat": 22.2087782501,
+      "lng": 114.0297580644,
       "tags": [
         "outlying-islands",
         "cheung-chau",
@@ -1855,6 +2000,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.203356373099467,
+      "lng": 114.02208700646871,
       "tags": [
         "outlying-islands",
         "cheung-chau",
@@ -1876,6 +2023,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": null,
+      "lat": 22.210448265203603,
+      "lng": 114.02992995912294,
       "tags": [
         "beaches",
         "outlying-islands",
@@ -1899,6 +2048,8 @@
       "regionName": "新界",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.35515906223752,
+      "lng": 114.120493,
       "tags": [
         "promenades",
         "tsing-yi",
@@ -1925,6 +2076,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28181222299434,
+      "lng": 114.15423889369097,
       "tags": [
         "photogenic",
         "tsing-yi",
@@ -1934,11 +2087,12 @@
         "kwai-tsing"
       ],
       "type": null,
-      "district": "S",
-      "districtSource": "tags",
+      "district": "A",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-tsing-ma-bridge"
-      ]
+      ],
+      "tagDistrict": "S"
     },
     {
       "slug": "travel.guide-hau-wong-temple",
@@ -1946,6 +2100,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.332757335771895,
+      "lng": 114.1874247419528,
       "tags": [
         "kowloon",
         "culture",
@@ -1954,11 +2110,12 @@
         "kowloon-city"
       ],
       "type": null,
-      "district": "G",
-      "districtSource": "tags",
+      "district": "H",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-hau-wong-temple"
-      ]
+      ],
+      "tagDistrict": "G"
     },
     {
       "slug": "travel.guide-sha-tin-racecourse",
@@ -1967,6 +2124,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.400565449366642,
+      "lng": 114.20400255023804,
       "tags": [
         "sports",
         "trend-seeker",
@@ -1991,6 +2150,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "離島南丫島榕樹灣",
+      "lat": 22.2001558933,
+      "lng": 114.1349158081,
       "tags": [
         "outlying-islands",
         "outdoors",
@@ -2014,6 +2175,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.301889743085574,
+      "lng": 114.17725838510842,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -2037,6 +2200,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2833115892198,
+      "lng": 114.151250959184,
       "tags": [
         "cultural-explorer",
         "central",
@@ -2062,6 +2227,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.3025975092758,
+      "lng": 114.154917555715,
       "tags": [
         "west-kowloon",
         "photogenic",
@@ -2088,6 +2255,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28042654134237,
+      "lng": 114.16587072487825,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -2114,6 +2283,8 @@
       "regionName": "九龍",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.306540154576837,
+      "lng": 114.16997631740077,
       "tags": [
         "cinematic-spots",
         "foodie",
@@ -2149,6 +2320,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.300668692760997,
+      "lng": 114.17171221250526,
       "tags": [
         "cultural-explorer",
         "kowloon",
@@ -2183,6 +2356,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.270949728487818,
+      "lng": 114.15079506437195,
       "tags": [
         "photogenic",
         "the-peak",
@@ -2204,6 +2379,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.49923359432786,
+      "lng": 114.15204780152592,
       "tags": [
         "historic-sites",
         "culture",
@@ -2226,6 +2403,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.521899,
+      "lng": 114.0732266,
       "tags": [
         "lok-ma-chau",
         "transport-hub",
@@ -2261,6 +2440,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.278852758996138,
+      "lng": 114.1688818960421,
       "tags": [
         "wan-chai",
         "photogenic",
@@ -2286,6 +2467,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.334126496590155,
+      "lng": 114.21666664015777,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -2312,6 +2495,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.27138094968811,
+      "lng": 114.14973752501679,
       "tags": [
         "the-peak",
         "hong-kong-island",
@@ -2334,6 +2519,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.301050785085796,
+      "lng": 114.17759062289531,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -2357,6 +2544,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30056959992668,
+      "lng": 114.15949857856805,
       "tags": [
         "art-lover",
         "iconic-landmarks",
@@ -2388,6 +2577,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": null,
+      "lng": null,
       "tags": [
         "photogenic",
         "promenades",
@@ -2410,6 +2601,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.295444,
+      "lng": 114.176417,
       "tags": [
         "photogenic",
         "kowloon",
@@ -2436,6 +2629,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.247185708296403,
+      "lng": 114.15570379941373,
       "tags": [
         "promenades",
         "hong-kong-island",
@@ -2457,6 +2652,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.294407101594928,
+      "lng": 114.17191172522426,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -2482,6 +2679,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.313672088847348,
+      "lng": 113.91369610940285,
       "tags": [
         "outlying-islands",
         "lantau-island",
@@ -2505,6 +2704,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.23577696848584,
+      "lng": 114.16806102474332,
       "tags": [
         "hong-kong-island",
         "family-friendly",
@@ -2528,6 +2729,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2867209665,
+      "lng": 114.2235253629,
       "tags": [
         "global-delicacies",
         "foodie",
@@ -2554,6 +2757,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.246726218991437,
+      "lng": 114.17573930661821,
       "tags": [
         "photogenic",
         "hong-kong-island",
@@ -2578,6 +2783,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28983238695596,
+      "lng": 114.15227792289511,
       "tags": [
         "sheung-wan",
         "transport-hub",
@@ -2599,6 +2806,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.301856953042268,
+      "lng": 114.15530488241652,
       "tags": [
         "art-lover",
         "iconic-landmarks",
@@ -2630,6 +2839,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.277813129471824,
+      "lng": 114.15920976219311,
       "tags": [
         "photogenic",
         "the-peak",
@@ -2656,6 +2867,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.294320290152132,
+      "lng": 114.17287519755511,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -2682,6 +2895,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28721,
+      "lng": 114.150489,
       "tags": [
         "photogenic",
         "sheung-wan",
@@ -2709,6 +2924,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.284286285734556,
+      "lng": 114.15546203914776,
       "tags": [
         "art-lover",
         "cinematic-spots",
@@ -2740,6 +2957,8 @@
       "regionName": "九龍城",
       "category": "主題樂園及娛樂",
       "addr": "九龍啟德承啟道38號啟德體育園啟德體藝館",
+      "lat": 22.323031501953256,
+      "lng": 114.19731658302666,
       "tags": [
         "kowloon",
         "concerts",
@@ -2776,6 +2995,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.55046547331226,
+      "lng": 114.15183596727348,
       "tags": [
         "transport-hub",
         "north-district",
@@ -2796,6 +3017,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283550198,
+      "lng": 114.1541068294,
       "tags": [
         "foodie",
         "eat-and-drink",
@@ -2824,6 +3047,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.329470261130233,
+      "lng": 114.19118971173712,
       "tags": [
         "kowloon",
         "global-delicacies",
@@ -2844,6 +3069,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3296514,
+      "lng": 114.1875189,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -2862,6 +3089,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3155249,
+      "lng": 114.1892195,
       "tags": [
         "kowloon",
         "dessert",
@@ -2882,6 +3111,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.31820998571373,
+      "lng": 113.94376499823026,
       "tags": [
         "outlying-islands",
         "lantau-island",
@@ -2904,6 +3135,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30341181984859,
+      "lng": 114.16018726215187,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -2928,6 +3161,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30561,
+      "lng": 114.224096,
       "tags": [
         "kowloon",
         "promenades",
@@ -2947,6 +3182,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.385308155,
+      "lng": 114.1532935034,
       "tags": [
         "adventure-seeker",
         "photogenic",
@@ -2970,6 +3207,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.31759888326837,
+      "lng": 114.21356412652707,
       "tags": [
         "kowloon",
         "kwun-tong",
@@ -2990,6 +3229,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.295213256453916,
+      "lng": 114.17183144563685,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -3015,6 +3256,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": null,
+      "lat": 22.200475048080218,
+      "lng": 114.01767043823527,
       "tags": [
         "outlying-islands",
         "cheung-chau",
@@ -3037,6 +3280,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29420193248774,
+      "lng": 114.1739301679419,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -3061,6 +3306,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.303684607760335,
+      "lng": 114.1603282382382,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -3083,6 +3330,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.320942629051807,
+      "lng": 114.19161208241715,
       "tags": [
         "kowloon",
         "art-lover",
@@ -3107,6 +3356,8 @@
       "regionName": "九龍城",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30620051229399,
+      "lng": 114.21323816005817,
       "tags": [
         "kowloon",
         "transport-hub",
@@ -3136,6 +3387,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.26524827566028,
+      "lng": 114.00212894598198,
       "tags": [
         "photogenic",
         "outlying-islands",
@@ -3170,6 +3423,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.297879267045754,
+      "lng": 114.17747358261619,
       "tags": [
         "cultural-explorer",
         "kowloon",
@@ -3195,6 +3450,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.49931414483153,
+      "lng": 113.94453605121866,
       "tags": [
         "transport-hub",
         "attractions",
@@ -3219,6 +3476,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.397189730796136,
+      "lng": 114.20966795371707,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -3243,6 +3502,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3292138,
+      "lng": 114.1913909,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -3263,6 +3524,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.269480751450132,
+      "lng": 114.18503781138627,
       "tags": [
         "cinematic-spots",
         "foodie",
@@ -3292,6 +3555,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3287845,
+      "lng": 114.1906243,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -3311,6 +3576,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.31482944469491,
+      "lng": 114.1921277900907,
       "tags": [
         "kowloon",
         "outdoors",
@@ -3333,6 +3600,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.318531032183337,
+      "lng": 114.17206916720689,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -3367,6 +3636,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": null,
+      "lat": 22.296056187188327,
+      "lng": 114.0165156233825,
       "tags": [
         "outlying-islands",
         "malls-and-outlets",
@@ -3389,6 +3660,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": "離島大嶼山愉景灣海澄湖畔路88號",
+      "lat": 22.2924232859,
+      "lng": 114.0098205124,
       "tags": [
         "outlying-islands",
         "outdoors",
@@ -3413,6 +3686,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30446055238776,
+      "lng": 114.16490710800085,
       "tags": [
         "west-kowloon",
         "kowloon",
@@ -3434,6 +3709,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.304796475375504,
+      "lng": 114.19067563888429,
       "tags": [
         "kowloon",
         "local-flavours",
@@ -3455,6 +3732,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.284517060116897,
+      "lng": 114.17391990133358,
       "tags": [
         "wan-chai",
         "hong-kong-island",
@@ -3476,6 +3755,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.302323773635663,
+      "lng": 114.16725003823818,
       "tags": [
         "west-kowloon",
         "art-venues-and-galleries",
@@ -3503,6 +3784,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.372239119680373,
+      "lng": 113.98799340271967,
       "tags": [
         "beaches",
         "outdoors",
@@ -3523,6 +3806,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.304764233864045,
+      "lng": 114.1900415492702,
       "tags": [
         "kowloon",
         "malls-and-outlets",
@@ -3551,6 +3836,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.336371523512824,
+      "lng": 114.14903954008884,
       "tags": [
         "sham-shui-po",
         "lai-chi-kok",
@@ -3579,6 +3866,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.383512307438565,
+      "lng": 114.12297208829078,
       "tags": [
         "culture",
         "temples",
@@ -3605,6 +3894,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.336440989542623,
+      "lng": 114.19679372487958,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -3630,6 +3921,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.281180907460566,
+      "lng": 114.16654065727965,
       "tags": [
         "central",
         "hong-kong-island",
@@ -3651,6 +3944,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.294827442450732,
+      "lng": 114.16500136892344,
       "tags": [
         "photogenic",
         "kowloon",
@@ -3673,6 +3968,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.51535775602917,
+      "lng": 114.06570568057285,
       "tags": [
         "transport-hub",
         "attractions",
@@ -3693,6 +3990,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.30818742136199,
+      "lng": 114.16612498473403,
       "tags": [
         "cinematic-spots",
         "foodie",
@@ -3733,6 +4032,8 @@
       "region": "kowloon",
       "regionName": "九龍",
       "addr": null,
+      "lat": 22.32492963389699,
+      "lng": 114.16503851901545,
       "tags": [
         "photogenic",
         "sham-shui-po",
@@ -3742,11 +4043,12 @@
         "culture"
       ],
       "type": null,
-      "district": "F",
-      "districtSource": "tags",
+      "district": "E",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-lui-seng-chun"
-      ]
+      ],
+      "tagDistrict": "F"
     },
     {
       "slug": "travel.guide-kadoorie-farm-botanic-garden",
@@ -3754,6 +4056,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.433307165128028,
+      "lng": 114.11790077520784,
       "tags": [
         "outdoors",
         "family-friendly",
@@ -3778,6 +4082,8 @@
       "region": "outlying-islands",
       "regionName": "離島",
       "addr": null,
+      "lat": 22.214169379748636,
+      "lng": 114.12296634008547,
       "tags": [
         "outlying-islands",
         "adventure-seeker",
@@ -3801,6 +4107,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29377789030028,
+      "lng": 114.16874263558492,
       "tags": [
         "kowloon",
         "tsim-sha-tsui",
@@ -3824,6 +4132,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3286247,
+      "lng": 114.1902953,
       "tags": [
         "kowloon",
         "global-delicacies",
@@ -3844,6 +4154,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.281578589966184,
+      "lng": 114.15397819681989,
       "tags": [
         "art-lover",
         "cinematic-spots",
@@ -3876,6 +4188,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.309243746716387,
+      "lng": 114.16877896720665,
       "tags": [
         "cultural-explorer",
         "kowloon",
@@ -3900,6 +4214,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3279002,
+      "lng": 114.1885371,
       "tags": [
         "kowloon",
         "eat-and-drink",
@@ -3919,6 +4235,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.372850718352566,
+      "lng": 113.9565286519336,
       "tags": [
         "beaches",
         "outdoors",
@@ -3940,6 +4258,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.38141658277799,
+      "lng": 114.1893374535832,
       "tags": [
         "art-lover",
         "art-venues-and-galleries",
@@ -3962,6 +4282,8 @@
       "region": "kowloon",
       "regionName": "九龍",
       "addr": null,
+      "lat": 22.329292,
+      "lng": 114.163164,
       "tags": [
         "themed-streets",
         "sham-shui-po",
@@ -3988,6 +4310,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29462067063134,
+      "lng": 114.20076772883489,
       "tags": [
         "hong-kong-island",
         "north-point",
@@ -4010,6 +4334,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": null,
+      "lat": 22.288933615750288,
+      "lng": 114.19315261125186,
       "tags": [
         "art-venues-and-galleries",
         "art-lover",
@@ -4033,6 +4359,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.3922471032607,
+      "lng": 113.92340853815905,
       "tags": [
         "beaches",
         "outdoors",
@@ -4053,6 +4381,8 @@
       "region": "new-territories",
       "regionName": "新界",
       "addr": null,
+      "lat": 22.5485796631,
+      "lng": 114.2744396159,
       "tags": [
         "outlying-islands",
         "adventure-seeker",
@@ -4076,6 +4406,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.31113384375152,
+      "lng": 114.17101569624751,
       "tags": [
         "kowloon",
         "cultural-explorer",
@@ -4103,6 +4435,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.255513809379483,
+      "lng": 113.9080671566465,
       "tags": [
         "temples",
         "ngong-ping",
@@ -4132,6 +4466,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28008003537861,
+      "lng": 114.16218165263949,
       "tags": [
         "central",
         "hong-kong-island",
@@ -4154,6 +4490,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": null,
+      "lat": 22.2655011536,
+      "lng": 114.1376664163,
       "tags": [
         "adventure-seeker",
         "pok-fu-lam",
@@ -4176,6 +4514,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28038553353536,
+      "lng": 114.1601579870395,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -4203,6 +4543,8 @@
       "regionName": "九龍",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.293042360222405,
+      "lng": 114.17413375397369,
       "tags": [
         "photogenic",
         "kowloon",
@@ -4230,6 +4572,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.288294987115357,
+      "lng": 114.2370533673891,
       "tags": [
         "kowloon",
         "promenades",
@@ -4252,6 +4596,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.52956909208347,
+      "lng": 114.11357423799382,
       "tags": [
         "transport-hub",
         "north-district",
@@ -4277,6 +4623,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.293340274612362,
+      "lng": 114.17067145766974,
       "tags": [
         "photogenic",
         "kowloon",
@@ -4305,6 +4653,8 @@
       "regionName": "離島",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.256233900567704,
+      "lng": 113.90301648689913,
       "tags": [
         "outlying-islands",
         "lantau-island",
@@ -4336,6 +4686,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2893048897,
+      "lng": 114.2190921316,
       "tags": [
         "photogenic",
         "outdoors",
@@ -4363,6 +4715,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.3249904701,
+      "lng": 114.195617683,
       "tags": [
         "kowloon",
         "sports",
@@ -4388,6 +4742,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.28393498629125,
+      "lng": 114.21179009577597,
       "tags": [
         "photogenic",
         "cultural-explorer",
@@ -4413,6 +4769,8 @@
       "region": "hong-kong-island",
       "regionName": "香港島",
       "addr": null,
+      "lat": 22.287215026528514,
+      "lng": 114.14145105995273,
       "tags": [
         "photogenic",
         "art-lover",
@@ -4447,6 +4805,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.275712114652578,
+      "lng": 114.17332728255039,
       "tags": [
         "wan-chai",
         "photogenic",
@@ -4474,6 +4834,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283399769302893,
+      "lng": 114.17632845663627,
       "tags": [
         "wan-chai",
         "photogenic",
@@ -4506,6 +4868,8 @@
       "regionName": "九龍",
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.312669902364703,
+      "lng": 114.21698687741258,
       "tags": [
         "kowloon",
         "promenades",
@@ -4525,6 +4889,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.331322,
+      "lng": 114.198142,
       "tags": [
         "kowloon",
         "malls-and-outlets",
@@ -4547,6 +4913,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.29560578894827,
+      "lng": 114.17338587360076,
       "tags": [
         "cinematic-spots",
         "foodie",
@@ -4576,6 +4944,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.283454039929914,
+      "lng": 114.17313239008352,
       "tags": [
         "wan-chai",
         "events-and-festivals",
@@ -4599,6 +4969,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.2992495769252,
+      "lng": 114.1556538208562,
       "tags": [
         "west-kowloon",
         "photogenic",
@@ -4624,6 +4996,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.337400760392313,
+      "lng": 114.17442301489199,
       "tags": [
         "kowloon",
         "malls-and-outlets",
@@ -4633,11 +5007,12 @@
         "shopping"
       ],
       "type": null,
-      "district": "G",
-      "districtSource": "tags",
+      "district": "F",
+      "districtSource": "coordinate",
       "slugs": [
         "travel.guide-festival-walk"
-      ]
+      ],
+      "tagDistrict": "G"
     },
     {
       "slug": "travel.guide-rings-coffee",
@@ -4645,6 +5020,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.32829622381598,
+      "lng": 114.18934940940329,
       "tags": [
         "kowloon",
         "cafes",
@@ -4665,6 +5042,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.422911009337295,
+      "lng": 113.92551022282878,
       "tags": [
         "culture",
         "local-heritage-gems",
@@ -4686,6 +5065,8 @@
       "regionName": null,
       "category": "主題樂園及娛樂",
       "addr": null,
+      "lat": 22.285230817861297,
+      "lng": 114.15927414517016,
       "tags": [
         "central",
         "cinematic-spots",
@@ -4709,6 +5090,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.332778,
+      "lng": 114.200722,
       "tags": [
         "kowloon",
         "malls-and-outlets",
@@ -4729,6 +5112,8 @@
       "region": "kowloon",
       "regionName": "九龍",
       "addr": null,
+      "lat": 22.33461650699097,
+      "lng": 114.15959203823896,
       "tags": [
         "themed-streets",
         "sham-shui-po",
@@ -4750,6 +5135,8 @@
       "region": "kowloon-city",
       "regionName": "九龍城",
       "addr": null,
+      "lat": 22.3293563,
+      "lng": 114.1905413,
       "tags": [
         "kowloon",
         "cafes",
@@ -4763,5 +5150,6 @@
         "travel.guide-yoi-coffee-bakery"
       ]
     }
-  ]
+  ],
+  "refinedAt": "2026-12-11T20:02:34.058Z"
 }

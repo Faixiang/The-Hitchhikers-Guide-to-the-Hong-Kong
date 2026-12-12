@@ -164,6 +164,1158 @@
       "landscape": "urban"
     },
     {
+      "id": "hktb-aberdeen-promenade",
+      "name": "香港仔漁港",
+      "nameEn": null,
+      "description": "舊漁村與海濱的南區",
+      "lat": 22.247185708296403,
+      "lng": 114.15570379941373,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-aberdeen-promenade.html"
+    },
+    {
+      "id": "hktb-argyle-street-footbridge",
+      "name": "油麻地街市",
+      "nameEn": null,
+      "description": "凌晨最熱鬧的批發市場",
+      "lat": 22.320160055757814,
+      "lng": 114.17282335718392,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-argyle-street-footbridge.html"
+    },
+    {
+      "id": "hktb-ashima",
+      "name": "阿詩瑪",
+      "nameEn": null,
+      "description": "筲箕灣的山城聚落與小街",
+      "lat": 22.2863785,
+      "lng": 114.2190774,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "C"
+      ],
+      "district": "C",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ashima.html"
+    },
+    {
+      "id": "hktb-chan-kun-kee",
+      "name": "沙田車公廟",
+      "nameEn": null,
+      "description": "沙田舊墟旁的車公廟",
+      "lat": 22.389357251098946,
+      "lng": 114.20874028184569,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "R"
+      ],
+      "district": "R",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-chan-kun-kee.html"
+    },
+    {
+      "id": "hktb-cheung-kung-chi",
+      "name": "秀茂坪商場及「幾何動樂園」",
+      "nameEn": null,
+      "description": "寶琳山麓的大型屋邨",
+      "lat": 22.3112466,
+      "lng": 114.2230642,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "J"
+      ],
+      "district": "J",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-cheung-kung-chi.html"
+    },
+    {
+      "id": "hktb-chi-lin-vegetarian",
+      "name": "志蓮淨苑及南蓮園池",
+      "nameEn": null,
+      "description": "唐式木構的淨苑",
+      "lat": 22.339027434463535,
+      "lng": 114.20585148049818,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "H"
+      ],
+      "district": "H",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-chi-lin-vegetarian.html"
+    },
+    {
+      "id": "hktb-ching-chung-koon",
+      "name": "青松觀",
+      "nameEn": null,
+      "description": "屯門的道觀",
+      "lat": 22.406183462610446,
+      "lng": 113.97318186707693,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ching-chung-koon.html"
+    },
+    {
+      "id": "hktb-clearwater-bay-country-park",
+      "name": "荔枝窩",
+      "nameEn": null,
+      "description": "客家漁村的茅屋聚落",
+      "lat": 22.29843,
+      "lng": 114.303484,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-clearwater-bay-country-park.html"
+    },
+    {
+      "id": "hktb-clock-tower",
+      "name": "香港藝術館",
+      "nameEn": null,
+      "description": "市政局廣場的藝術空間",
+      "lat": 22.29357707197745,
+      "lng": 114.169548762395,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-clock-tower.html"
+    },
+    {
+      "id": "hktb-discovery-bay",
+      "name": "愉景灣",
+      "nameEn": null,
+      "description": "大嶼山東岸的海灣",
+      "lat": 22.2924232859,
+      "lng": 114.0098205124,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-discovery-bay.html"
+    },
+    {
+      "id": "hktb-dragon-s-back",
+      "name": "鰂魚涌公園遊樂場",
+      "nameEn": null,
+      "description": "密集建築的樣本，摩天大廈的极限",
+      "lat": 22.236053931,
+      "lng": 114.2440403316,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-dragon-s-back.html"
+    },
+    {
+      "id": "hktb-go-park-sai-sha",
+      "name": "麥理浩徑",
+      "nameEn": null,
+      "description": "橫跨新界的長距離步道",
+      "lat": 22.4267812,
+      "lng": 114.2637547,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-go-park-sai-sha.html"
+    },
+    {
+      "id": "hktb-ha-pak-nai",
+      "name": "香港濕地公園",
+      "nameEn": null,
+      "description": "米埔濕地與候鳥保護區",
+      "lat": 22.4396053648,
+      "lng": 113.9516986602,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ha-pak-nai.html"
+    },
+    {
+      "id": "hktb-happy-valley-hindu-temple",
+      "name": "銅鑼灣天后廟",
+      "nameEn": null,
+      "description": "銅鑼灣漁村旁的小廟",
+      "lat": 22.270167455691492,
+      "lng": 114.18257253891404,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-happy-valley-hindu-temple.html"
+    },
+    {
+      "id": "hktb-hau-kok-tin-hau-temple-tuen-mun",
+      "name": "屯門后角天后廟",
+      "nameEn": null,
+      "description": "后角漁村旁的小廟",
+      "lat": 22.3905246,
+      "lng": 113.9705834,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hau-kok-tin-hau-temple-tuen-mun.html"
+    },
+    {
+      "id": "hktb-hau-wong-temple",
+      "name": "侯王廟",
+      "nameEn": null,
+      "description": "深水埗內的古老廟宇（屬黃大仙區）",
+      "lat": 22.332757335771895,
+      "lng": 114.1874247419528,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "H"
+      ],
+      "district": "H",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hau-wong-temple.html"
+    },
+    {
+      "id": "hktb-here-workshop",
+      "name": "青衣自然徑",
+      "nameEn": null,
+      "description": "城市旁的山林步道",
+      "lat": 22.364402695377517,
+      "lng": 114.13288025545957,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "S"
+      ],
+      "district": "S",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-here-workshop.html"
+    },
+    {
+      "id": "hktb-high-island",
+      "name": "果洲群島",
+      "nameEn": null,
+      "description": "離岸的小島群",
+      "lat": 22.3515065652,
+      "lng": 114.3521884228,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-high-island.html"
+    },
+    {
+      "id": "hktb-hong-kong-coliseum",
+      "name": "九龍寨城公園",
+      "nameEn": null,
+      "description": "原寨城址地重建",
+      "lat": 22.301308726717554,
+      "lng": 114.18202772484388,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hong-kong-coliseum.html"
+    },
+    {
+      "id": "hktb-hong-kong-disneyland",
+      "name": "昂坪360",
+      "nameEn": null,
+      "description": "山頂纜車與山上海景",
+      "lat": 22.313056765539837,
+      "lng": 114.0412638674016,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hong-kong-disneyland.html"
+    },
+    {
+      "id": "hktb-hong-kong-science-park",
+      "name": "獅子山郊野公園",
+      "nameEn": null,
+      "description": "沙田與九龍之間的山景",
+      "lat": 22.424771,
+      "lng": 114.213369,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "R"
+      ],
+      "district": "R",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hong-kong-science-park.html"
+    },
+    {
+      "id": "hktb-hong-kong-wetland-park",
+      "name": "下白泥",
+      "nameEn": null,
+      "description": "泥灘與候鳥棲息地",
+      "lat": 22.47007895440012,
+      "lng": 114.00693275344189,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hong-kong-wetland-park.html"
+    },
+    {
+      "id": "hktb-hung-shing-temple-at-kau-sai-chau",
+      "name": "西貢滘西洲洪聖古廟",
+      "nameEn": null,
+      "description": "漁村旁的小廟",
+      "lat": 22.34247019724656,
+      "lng": 114.32157676444633,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-hung-shing-temple-at-kau-sai-chau.html"
+    },
+    {
+      "id": "hktb-jamia-mosque",
+      "name": "聖約翰座堂",
+      "nameEn": null,
+      "description": "香港最古老的教堂",
+      "lat": 22.280231374509192,
+      "lng": 114.15180222289479,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "A"
+      ],
+      "district": "A",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-jamia-mosque.html"
+    },
+    {
+      "id": "hktb-kadoorie-farm-botanic-garden",
+      "name": "八仙嶺",
+      "nameEn": null,
+      "description": "大埔與北區交界的山脊",
+      "lat": 22.433307165128028,
+      "lng": 114.11790077520784,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-kadoorie-farm-botanic-garden.html"
+    },
+    {
+      "id": "hktb-kai-tak-mall",
+      "name": "牛棚藝術村及藝術公園",
+      "nameEn": null,
+      "description": "舊牛棚改建的藝術聚落",
+      "lat": 22.326677318645004,
+      "lng": 114.19652261293363,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "G"
+      ],
+      "district": "G",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-kai-tak-mall.html"
+    },
+    {
+      "id": "hktb-ki-lung-street",
+      "name": "基隆街（鈕扣街）",
+      "nameEn": null,
+      "description": "鈕扣與布行的老街",
+      "lat": 22.327388769327836,
+      "lng": 114.16412866707456,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ki-lung-street.html"
+    },
+    {
+      "id": "hktb-king-yin-lei",
+      "name": "景賢里",
+      "nameEn": null,
+      "description": "灣仔的唐樓里巷",
+      "lat": 22.26685,
+      "lng": 114.18094,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-king-yin-lei.html"
+    },
+    {
+      "id": "hktb-ko-shan-theatre",
+      "name": "高山劇場",
+      "nameEn": null,
+      "description": "土瓜灣的社區劇場",
+      "lat": 22.31414675676434,
+      "lng": 114.18575243190264,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "G"
+      ],
+      "district": "G",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ko-shan-theatre.html"
+    },
+    {
+      "id": "hktb-lei-cheng-uk-han-tomb-museum",
+      "name": "深水埗三太子及北帝廟",
+      "nameEn": null,
+      "description": "街市旁的北帝廟",
+      "lat": 22.33809353035845,
+      "lng": 114.15995653823913,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-lei-cheng-uk-han-tomb-museum.html"
+    },
+    {
+      "id": "hktb-lei-yue-mun-viewing-platform",
+      "name": "鯉魚門燈塔",
+      "nameEn": null,
+      "description": "維港東面的海角與燈塔",
+      "lat": 22.288294987115357,
+      "lng": 114.2370533673891,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "J"
+      ],
+      "district": "J",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-lei-yue-mun-viewing-platform.html"
+    },
+    {
+      "id": "hktb-lo-wai",
+      "name": "龍躍頭文物徑",
+      "nameEn": null,
+      "description": "保存舊村格局的步道",
+      "lat": 22.497911430572827,
+      "lng": 114.1521256993699,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "N"
+      ],
+      "district": "N",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-lo-wai.html"
+    },
+    {
+      "id": "hktb-lui-seng-chun",
+      "name": "前北九龍裁判法院",
+      "nameEn": null,
+      "description": "紅磡的法庭舊址（屬油尖旺區）",
+      "lat": 22.32492963389699,
+      "lng": 114.16503851901545,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-lui-seng-chun.html"
+    },
+    {
+      "id": "hktb-mai-po-nature-reserve",
+      "name": "米埔自然保護區",
+      "nameEn": null,
+      "description": "深圳灣畔的濕地保護區",
+      "lat": 22.492129230950297,
+      "lng": 114.0367107212594,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-mai-po-nature-reserve.html"
+    },
+    {
+      "id": "hktb-ngong-ping-village",
+      "name": "寶蓮禪寺",
+      "nameEn": null,
+      "description": "大嶼山的唐式寺院",
+      "lat": 22.256233900567704,
+      "lng": 113.90301648689913,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ngong-ping-village.html"
+    },
+    {
+      "id": "hktb-pak-tai-temple-at-wan-chai",
+      "name": "灣仔北帝廟",
+      "nameEn": null,
+      "description": "灣仔的老廟宇",
+      "lat": 22.272985849548636,
+      "lng": 114.17380723197472,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-pak-tai-temple-at-wan-chai.html"
+    },
+    {
+      "id": "hktb-pat-sin-leng",
+      "name": "嘉道理農場暨植物園",
+      "nameEn": null,
+      "description": "山頂的農場與植物園",
+      "lat": 22.483620264846408,
+      "lng": 114.21668816735952,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-pat-sin-leng.html"
+    },
+    {
+      "id": "hktb-ping-shan-lou-dei-fong",
+      "name": "屏山老地方",
+      "nameEn": null,
+      "description": "屏山的舊墟與圍村",
+      "lat": 22.4437523,
+      "lng": 114.0074629,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-ping-shan-lou-dei-fong.html"
+    },
+    {
+      "id": "hktb-plover-cove-country-park",
+      "name": "船灣郊野公園",
+      "nameEn": null,
+      "description": "西貢的郊野",
+      "lat": 22.512968794,
+      "lng": 114.2525378767,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "N"
+      ],
+      "district": "N",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-plover-cove-country-park.html"
+    },
+    {
+      "id": "hktb-red-seasons",
+      "name": "妙法寺",
+      "nameEn": null,
+      "description": "屯門的佛寺",
+      "lat": 22.419230915462315,
+      "lng": 113.98299199591288,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-red-seasons.html"
+    },
+    {
+      "id": "hktb-sai-kung-seafood-street",
+      "name": "西貢海鮮街",
+      "nameEn": null,
+      "description": "漁港旁的美食街",
+      "lat": 22.37957145301736,
+      "lng": 114.27204694232928,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-sai-kung-seafood-street.html"
+    },
+    {
+      "id": "hktb-sai-kung-west-country-park",
+      "name": "海下灣海岸公園",
+      "nameEn": null,
+      "description": "地質奇岩與海灣",
+      "lat": 22.422544041575172,
+      "lng": 114.31531089193716,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-sai-kung-west-country-park.html"
+    },
+    {
+      "id": "hktb-sam-shing-hui-seafood-market",
+      "name": "三聖墟海鮮市場",
+      "nameEn": null,
+      "description": "屯門海鮮與街市的生活",
+      "lat": 22.379984607711823,
+      "lng": 113.9779724098904,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-sam-shing-hui-seafood-market.html"
+    },
+    {
+      "id": "hktb-sam-tai-tse-and-pak-tai-temple",
+      "name": "李鄭屋漢墓博物館",
+      "nameEn": null,
+      "description": "唐代漢墓原址",
+      "lat": 22.329365334006326,
+      "lng": 114.16252534568547,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-sam-tai-tse-and-pak-tai-temple.html"
+    },
+    {
+      "id": "hktb-shing-mun-reservoir",
+      "name": "三棟屋博物館",
+      "nameEn": null,
+      "description": "千年歷史的圍村建築",
+      "lat": 22.385308155,
+      "lng": 114.1532935034,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "K"
+      ],
+      "district": "K",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-shing-mun-reservoir.html"
+    },
+    {
+      "id": "hktb-stanley",
+      "name": "淺水灣",
+      "nameEn": null,
+      "description": "海灣與豪宅區",
+      "lat": 22.2201362473,
+      "lng": 114.2128083789,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-stanley.html"
+    },
+    {
+      "id": "hktb-tai-hang-fire-dragon-heritage-centre",
+      "name": "跑馬地印度廟",
+      "nameEn": null,
+      "description": "賽馬與香港賽馬文化的核心",
+      "lat": 22.279048461499453,
+      "lng": 114.19159648104772,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-hang-fire-dragon-heritage-centre.html"
+    },
+    {
+      "id": "hktb-tai-kiu-market",
+      "name": "梧桐寨瀑布",
+      "nameEn": null,
+      "description": "元朗區內的瀑布步道",
+      "lat": 22.4455556,
+      "lng": 114.0269444,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "M"
+      ],
+      "district": "M",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-kiu-market.html"
+    },
+    {
+      "id": "hktb-tai-lam-chung-reservoir",
+      "name": "大欖涌水塘",
+      "nameEn": null,
+      "description": "屯門的水塘與郊野",
+      "lat": 22.373916940488783,
+      "lng": 114.02512132848423,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "L"
+      ],
+      "district": "L",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-lam-chung-reservoir.html"
+    },
+    {
+      "id": "hktb-tai-mei-tuk",
+      "name": "大美督",
+      "nameEn": null,
+      "description": "大埔的寧靜村落與露營地",
+      "lat": 22.471109578715062,
+      "lng": 114.23260358032906,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-mei-tuk.html"
+    },
+    {
+      "id": "hktb-tai-mo-shan",
+      "name": "大帽山郊野公園遊客中心",
+      "nameEn": null,
+      "description": "香港最高峰，登山熱點",
+      "lat": 22.409559,
+      "lng": 114.140567,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "K"
+      ],
+      "district": "K",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-mo-shan.html"
+    },
+    {
+      "id": "hktb-tai-tam-reservoirs",
+      "name": "大潭水塘",
+      "nameEn": null,
+      "description": "南區與東區交界的水塘，港式龍津石橋",
+      "lat": 22.255983,
+      "lng": 114.209841,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "D"
+      ],
+      "district": "D",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-tam-reservoirs.html"
+    },
+    {
+      "id": "hktb-tai-yuen-street",
+      "name": "太原街",
+      "nameEn": null,
+      "description": "旺角與油麻地交界的特色老街",
+      "lat": 22.275526286183165,
+      "lng": 114.1732906602388,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tai-yuen-street.html"
+    },
+    {
+      "id": "hktb-tam-kung-temple",
+      "name": "筲箕灣譚公廟",
+      "nameEn": null,
+      "description": "東區漁村旁的船仔廟",
+      "lat": 22.282488529596403,
+      "lng": 114.23062157513287,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "C"
+      ],
+      "district": "C",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tam-kung-temple.html"
+    },
+    {
+      "id": "hktb-temple-street-night-market",
+      "name": "尖沙咀海濱花園",
+      "nameEn": null,
+      "description": "九廣鐵路僅存的鐘樓",
+      "lat": 22.306540154576837,
+      "lng": 114.16997631740077,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "E"
+      ],
+      "district": "E",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-temple-street-night-market.html"
+    },
+    {
+      "id": "hktb-tim-ho-wan",
+      "name": "南山梳乎厘",
+      "nameEn": null,
+      "description": "太平山街的舊樓房群",
+      "lat": 22.32910280779434,
+      "lng": 114.16633429040932,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "F"
+      ],
+      "district": "F",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tim-ho-wan.html"
+    },
+    {
+      "id": "hktb-tin-hau-temple-at-lam-tsuen",
+      "name": "林村天后廟",
+      "nameEn": null,
+      "description": "林村的水上女神廟",
+      "lat": 22.456993768090236,
+      "lng": 114.14156807650268,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tin-hau-temple-at-lam-tsuen.html"
+    },
+    {
+      "id": "hktb-tong-chong-street",
+      "name": "糖廠街",
+      "nameEn": null,
+      "description": "太安樓下的街市小店",
+      "lat": 22.287434393587375,
+      "lng": 114.21275382535599,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "C"
+      ],
+      "district": "C",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tong-chong-street.html"
+    },
+    {
+      "id": "hktb-tsang-tai-uk",
+      "name": "曾大屋",
+      "nameEn": null,
+      "description": "客家圍村的代表",
+      "lat": 22.37402597587356,
+      "lng": 114.19051053824026,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "R"
+      ],
+      "district": "R",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tsang-tai-uk.html"
+    },
+    {
+      "id": "hktb-tsing-yi-promenade",
+      "name": "青馬大橋",
+      "nameEn": null,
+      "description": "跨海而過的青馬大橋",
+      "lat": 22.35515906223752,
+      "lng": 114.120493,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "S"
+      ],
+      "district": "S",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tsing-yi-promenade.html"
+    },
+    {
+      "id": "hktb-tung-ping-chau",
+      "name": "慈山寺",
+      "nameEn": null,
+      "description": "大埔山麓的仿唐式寺院",
+      "lat": 22.54078083205691,
+      "lng": 114.43489453408964,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "P"
+      ],
+      "district": "P",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tung-ping-chau.html"
+    },
+    {
+      "id": "hktb-tung-wan",
+      "name": "長洲西堤道",
+      "nameEn": null,
+      "description": "漁港旁的长堤",
+      "lat": 22.210448265203603,
+      "lng": 114.02992995912294,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "T"
+      ],
+      "district": "T",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-tung-wan.html"
+    },
+    {
+      "id": "hktb-volcano-discovery-centre",
+      "name": "印洲塘海岸公園",
+      "nameEn": null,
+      "description": "紅樹與潮間帶",
+      "lat": 22.382503905727464,
+      "lng": 114.2740924670762,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "Q"
+      ],
+      "district": "Q",
+      "landscape": "nature",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-volcano-discovery-centre.html"
+    },
+    {
+      "id": "hktb-wanchai-market",
+      "name": "利東街",
+      "nameEn": null,
+      "description": "市區裡的街市與排檔",
+      "lat": 22.275712114652578,
+      "lng": 114.17332728255039,
+      "radius": 100,
+      "grant": 3,
+      "unlocks": [
+        "B"
+      ],
+      "district": "B",
+      "landscape": "urban",
+      "category": "landmark",
+      "source": "HKTB",
+      "sourceUrl": "https://www.discoverhongkong.com/tc/place-to-go/travel.guide-wanchai-market.html"
+    },
+    {
       "id": "klc-hoi-fun",
       "name": "啟德明渠",
       "nameEn": "Kai Tak nullah",
