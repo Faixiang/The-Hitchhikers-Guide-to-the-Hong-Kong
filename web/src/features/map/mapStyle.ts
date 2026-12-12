@@ -78,7 +78,7 @@ export const RECENTER_DURATION_MS = 900
  * 而不是硬彈回去。因此邊界要比香港實際範圍略寬，
  * 否則使用者會覺得「地圖卡住」。
  *
- * 範圍取香港陸地界線（hk-land.json）的外接矩形再放大：
+ * 範圍取香港陸地界線的外接矩形再放大：
  * 陸地 lng[113.817, 114.502] lat[22.137, 22.568]
  * → 加上 0.15° 的緩衝 → lng[113.67, 114.65] lat[21.99, 22.72]
  */
@@ -276,16 +276,6 @@ export function buildStyle(
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
-      // 香港境外遮罩（S9）：由 useOutsideMask 動態寫入
-      'hk-outside-mask': {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] },
-      },
-      // 香港管轄範圍（正形）：由 useOutsideMask 動態寫入，供深色模式提亮
-      'hk-inside': {
-        type: 'geojson',
-        data: { type: 'FeatureCollection', features: [] },
-      },
     },
     layers: [
       // --- 底圖基礎層 ---
@@ -310,6 +300,25 @@ export function buildStyle(
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.park,
         paint: { 'fill-color': c.park, 'fill-opacity': 0.7 },
+      },
+      // --- 水體層 ---
+      //
+      // v1.3：原本位於境外遮罩**之後**，是為了讓底圖把海面畫回藍色。
+      // 境外淡化功能已於 v1.3 移除，此層回到原本的位置
+      // （地表層之上、十八區填色之下 —— 分區是陸地，該蓋在水上）。
+      {
+        id: 'water',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.water,
+        paint: { 'fill-color': c.water },
+      },
+      {
+        id: 'waterway',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.waterway,
+        paint: { 'line-color': c.waterway, 'line-width': 1 },
       },
       // --- 十八區（S8）---
       // 填色 + 邊界線；顏色按 DC_CODE 對應（見 districts.ts）。
@@ -342,59 +351,6 @@ export function buildStyle(
           ],
           'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.2, 12, 2, 16, 3],
           'line-opacity': 0.9,
-        },
-      },
-      // --- 境外遮罩（v1.1：全黑）---
-      // 反向遮罩：世界矩形挖掉香港陸地，境外覆蓋。
-      // v1.1 改為**全黑不透明** —— 境外完全不可見，讓視線只聚焦香港。
-      // 位置：分區之上、POI 與 3D 建築之下。
-      {
-        id: 'hk-outside-mask-layer',
-        type: 'fill',
-        source: 'hk-outside-mask',
-        paint: {
-          'fill-color': '#000000',
-          'fill-opacity': 1,
-        },
-      },
-      // --- 水體層（v1.3：移到遮罩之後）---
-      //
-      // 為何要移：**境外海面也該是藍色的**，不該被塗黑。
-      //
-      // 實測確認（關掉 water 層時連境外海都變成米色背景）：
-      //   海洋是由底圖的 water 圖層畫的，境外海域也有 water 資料。
-      //
-      // 因此把 water / waterway 移到境外遮罩**之後**，
-      // 讓底圖把海面畫回藍色，蓋掉遮罩的黑 —— 境外只剩「陸地」是黑的。
-      //
-      // 曾試過把遮罩的洞改成純陸地界線（OSM natural=coastline），
-      // 但新界 mainland 的海岸線在與深圳接壤處中斷（OSM 該段是
-      // boundary=administrative 而非 coastline），無法閉合成環 ——
-      // 缺了 1000+ km² 的新界。境外海變藍靠的是圖層順序，不是洞的形狀。
-      {
-        id: 'water',
-        type: 'fill',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.water,
-        paint: { 'fill-color': c.water },
-      },
-      {
-        id: 'waterway',
-        type: 'line',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.waterway,
-        paint: { 'line-color': c.waterway, 'line-width': 1 },
-      },
-      // --- 香港提亮層（v1.1）---
-      // 深色主題下，全黑遮罩會讓香港也跟著變暗。
-      // 這一層以香港管轄範圍為「正形」疊一點白，讓香港在深色模式仍有亮度。
-      {
-        id: 'hk-inside-lift-layer',
-        type: 'fill',
-        source: 'hk-inside',
-        paint: {
-          'fill-color': '#FFFFFF',
-          'fill-opacity': theme === 'dark' ? 0.08 : 0,
         },
       },
       {

@@ -133,14 +133,11 @@ export interface GuideSettings {
   buildingFilter: BuildingFilterMode
   /** 是否顯示十八區分區上色。 */
   showDistricts: boolean
-  /** 是否淡化香港以外的地區。 */
-  dimOutside: boolean
   /**
    * 設置結構版本（用於一次性遷移）。
    *
-   * v2：2026-12-12 —— 使用者要求「境外陸地恢復正常」，
-   *     境外淡化的預設改為**關閉**。
-   *     讀到 v1（無版本號）的舊設置時，一律把 dimOutside 設為 false。
+   * v2：2026-12-12 —— 移除「淡化香港以外」功能。
+   *     讀到 v1（無版本號）的舊設置時，丟棄殘留的 dimOutside 欄位。
    */
   settingsVersion: number
   /** 是否載入地形（3D 視角的山巒起伏）。關閉可省下約 17 個請求。 */
@@ -173,7 +170,6 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   showShoppingLabels: false,
   buildingFilter: 'hide-village',
   showDistricts: true,
-  dimOutside: false,
   showTerrain: true,
   englishLabels: false,
   showCompass: false,
@@ -222,14 +218,12 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
   /**
    * 一次性遷移：v1 → v2。
    *
-   * v2（2026-12-12）：使用者要求「境外陸地恢復正常」，
-   * 境外淡化（dimOutside）改為**預設關閉**。
+   * v2（2026-12-12）：移除「淡化香港以外」功能（使用者要求整張地圖正常顯示）。
    *
-   * 舊用戶的 localStorage 裡已經存著 dimOutside: true，
-   * 只改 DEFAULT_SETTINGS 對他們無效 —— 因此這裡強制降為 false。
-   * 降版後的使用者仍可自行在設定頁開啟。
+   * 舊用戶的 localStorage 裡會殘留 dimOutside 欄位 ——
+   * normalizeSettings 只取用已知的欄位，那個殘留值會被自然丟棄。
+   * 寫回版本號由 loadSettings 負責。
    */
-  const isLegacy = typeof raw.settingsVersion !== 'number' || raw.settingsVersion < 2
 
   return {
     accuracyThresholdM: clampInt(
@@ -264,11 +258,6 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
       : DEFAULT_SETTINGS.buildingFilter,
     showDistricts:
       typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
-    dimOutside: isLegacy
-      ? false
-      : typeof raw.dimOutside === 'boolean'
-        ? raw.dimOutside
-        : DEFAULT_SETTINGS.dimOutside,
     showTerrain:
       typeof raw.showTerrain === 'boolean' ? raw.showTerrain : DEFAULT_SETTINGS.showTerrain,
     englishLabels:

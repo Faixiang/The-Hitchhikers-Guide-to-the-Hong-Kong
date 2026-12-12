@@ -140,8 +140,6 @@ export const zhHant = {
   'settings.showAllBuildings': '顯示所有建築',
   'settings.showDistricts': '十八區上色',
   'settings.showDistrictsHint': '按區域以不同顏色填色並描邊界線',
-  'settings.dimOutside': '淡化香港以外',
-  'settings.dimOutsideHint': '將香港管轄範圍以外的地區淡化，聚焦香港',
   'settings.showTerrain': '地形',
   'settings.showTerrainHint': '3D 視角的山巒起伏。關閉可減少網路請求，首屏更快',
   'settings.showCompass': '指南針',

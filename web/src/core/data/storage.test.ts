@@ -149,19 +149,19 @@ describe('storage / settings', () => {
     expect(s.manualModeOnly).toBe(true)
   })
 
-  it('境外淡化預設關閉（v2）', () => {
-    // 使用者 2026-12-12 要求「境外陸地恢復正常」
-    expect(DEFAULT_SETTINGS.dimOutside).toBe(false)
-    expect(loadSettings().dimOutside).toBe(false)
+  it('境外淡化功能已移除（v2）', () => {
+    // 使用者 2026-12-12 要求「境外陸地恢復正常」，隨後要求移除整個功能。
+    expect('dimOutside' in DEFAULT_SETTINGS).toBe(false)
+    expect('dimOutside' in loadSettings()).toBe(false)
   })
 
-  it('v1 → v2 遷移：舊設置的 dimOutside 一律降為 false', () => {
-    // 模擬舊用戶的 localStorage（沒有 settingsVersion，且 dimOutside=true）
+  it('v1 → v2 遷移：舊設置的殘留欄位被丟棄', () => {
+    // 模擬舊用戶的 localStorage（沒有 settingsVersion，且殘留 dimOutside）
     const legacy = { ...DEFAULT_SETTINGS, dimOutside: true }
     delete (legacy as Partial<typeof legacy>).settingsVersion
     localStorage.setItem('wanyou.settings.v1', JSON.stringify(legacy))
     const s = loadSettings()
-    expect(s.dimOutside).toBe(false)
+    expect('dimOutside' in s).toBe(false)
     expect(s.settingsVersion).toBe(SETTINGS_VERSION)
   })
 
@@ -170,14 +170,10 @@ describe('storage / settings', () => {
     delete (legacy as Partial<typeof legacy>).settingsVersion
     localStorage.setItem('wanyou.settings.v1', JSON.stringify(legacy))
     loadSettings()
-    // 寫回後應帶版本號
+    // 寫回後應帶版本號，且殘留欄位已被清掉
     const raw = JSON.parse(localStorage.getItem('wanyou.settings.v1')!)
     expect(raw.settingsVersion).toBe(SETTINGS_VERSION)
-    expect(raw.dimOutside).toBe(false)
-
-    // 使用者自己開啟後，不應被再次降級
-    saveSettings({ ...DEFAULT_SETTINGS, dimOutside: true, settingsVersion: SETTINGS_VERSION })
-    expect(loadSettings().dimOutside).toBe(true)
+    expect('dimOutside' in raw).toBe(false)
   })
 
   it('round trips new display fields', () => {

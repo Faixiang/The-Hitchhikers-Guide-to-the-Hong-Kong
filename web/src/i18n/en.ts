@@ -132,8 +132,6 @@ export const en: Messages = {
   'settings.showAllBuildings': 'Show all buildings',
   'settings.showDistricts': 'Colour the 18 districts',
   'settings.showDistrictsHint': 'Fill each district with its own colour and draw the boundary lines',
-  'settings.dimOutside': 'Dim outside Hong Kong',
-  'settings.dimOutsideHint': 'Dim areas beyond the Hong Kong jurisdiction to keep focus on the city',
   'settings.showTerrain': 'Terrain',
   'settings.showTerrainHint': 'Hills in 3D view. Turning it off reduces network requests and speeds up first load',
   'settings.showCompass': 'Compass',

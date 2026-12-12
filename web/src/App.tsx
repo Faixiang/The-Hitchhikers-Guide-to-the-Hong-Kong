@@ -15,7 +15,6 @@ import {
 import { nextLabelMode, type LabelMode } from './features/map/labelGroups'
 import { labelModeSettingsChange } from './features/map/useMapDisplay'
 import { useDistrictsLayer } from './features/map/useDistrictsLayer'
-import { useOutsideMask } from './features/map/useOutsideMask'
 import { useOfficialNames } from './features/map/useOfficialNames'
 import { useUnlockVisibility } from './features/map/useUnlockVisibility'
 import { useBuildingTint } from './features/map/useBuildingTint'
@@ -158,7 +157,6 @@ export function App() {
   // v1.0 §2.6：底圖 POI 標註由策展地標取代（矢量瓦片無法空間過濾）
   useBasemapPoiUnlockVisibility(map, labelGroups, true, mapPitch, is3dView)
   const districts = useDistrictsLayer(map, settings.showDistricts)
-  const outsideMask = useOutsideMask(map, settings.dimOutside)
   // 官方中文名索引（S10）：補上底圖缺中文名的 POI
   useOfficialNames(map)
   // 語言表達式在官方名稱索引之後套用 —— 索引只處理 POI 層，
@@ -570,12 +568,6 @@ export function App() {
       {districts.error && (
         <div className="map-overlay toast toast-error" role="alert">
           {districts.error}
-        </div>
-      )}
-
-      {outsideMask.error && (
-        <div className="map-overlay toast toast-error" role="alert">
-          {outsideMask.error}
         </div>
       )}
 
