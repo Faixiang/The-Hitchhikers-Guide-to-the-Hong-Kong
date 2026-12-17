@@ -52,7 +52,6 @@ export function LandscapePage({
   }, [landmarks])
 
   const list = grouped[selected]
-  const unlockedCount = list.filter((l) => unlockedIds.has(l.id)).length
 
   return (
     <section className="landscape-page" aria-label={t('landscape.title', lang)}>
@@ -73,7 +72,6 @@ export function LandscapePage({
       <div className="landscape-tabs" role="tablist" aria-label={t('landscape.title', lang)}>
         {(['urban', 'nature'] as const).map((type) => {
           const count = grouped[type].length
-          const unlocked = grouped[type].filter((l) => unlockedIds.has(l.id)).length
           return (
             <button
               key={type}
@@ -89,7 +87,7 @@ export function LandscapePage({
             >
               <span className="landscape-tab-label">{landscapeLabel(type)}</span>
               <span className="landscape-tab-count">
-                {unlocked}/{count}
+                {count}
               </span>
             </button>
           )
@@ -111,12 +109,12 @@ export function LandscapePage({
               >
                 <span className="district-landmark-body">
                   <span className="district-landmark-name">
-                    {unlocked ? lm.name : t('district.hidden', lang)}
+                    {unlocked && '✓ '}{lm.name}
                   </span>
                   <span className="district-landmark-meta">
                     {categoryLabel(lm.category)}
                     {district && ` · ${district.name}`}
-                    {unlocked && lm.description && (
+                    {lm.description && (
                       <span className="district-landmark-desc">{lm.description}</span>
                     )}
                   </span>
@@ -130,12 +128,7 @@ export function LandscapePage({
         )}
       </ul>
 
-      <p className="landscape-page-footnote">
-        {t('landscape.count', lang, {
-          unlocked: String(unlockedCount),
-          total: String(list.length),
-        })}
-      </p>
+      <p className="landscape-page-footnote">{t('np.rule', lang)}</p>
     </section>
   )
 }

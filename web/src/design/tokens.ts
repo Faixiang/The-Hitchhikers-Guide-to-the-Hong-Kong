@@ -68,6 +68,12 @@ export const DARK_TOKENS: ThemeTokens = {
 }
 
 /** 所有主題。 */
+/** 底圖專用色：道路保持中等對比，提示沿用 accentLit。 */
+export const CARTOGRAPHY = {
+  light: { vegetation: '#A4CE9C', park: '#C7DFC0', road: '#91918C', casing: '#E7E3DA', transit: '#24655F' },
+  dark: { vegetation: '#294C38', park: '#203D31', road: '#717E90', casing: '#202833', transit: '#81CDBF' },
+} as const
+
 export const THEMES: Record<ThemeName, ThemeTokens> = {
   light: LIGHT_TOKENS,
   dark: DARK_TOKENS,

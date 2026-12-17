@@ -24,7 +24,7 @@ export interface LocationState {
   /** 最新定位結果；尚未取得時為 null。 */
   fix: GeoFix | null
   /** 錯誤訊息（供 UI 顯示）。 */
-  error: string | null
+  error: 'location.unavailable' | 'location.denied' | 'location.noSignal' | 'location.timeout' | null
 }
 
 export interface UseLocationOptions {
@@ -72,26 +72,32 @@ export function useLocation(options: UseLocationOptions = {}): {
   })
 
   const watchIdRef = useRef<number | null>(null)
+  const session = useRef(0)
 
   const stop = useCallback(() => {
+    session.current++
     if (watchIdRef.current !== null) {
       navigator.geolocation.clearWatch(watchIdRef.current)
       watchIdRef.current = null
     }
-    setState((prev) => (prev.status === 'tracking' ? { ...prev, status: 'idle' } : prev))
+    setState({ status: 'idle', fix: null, error: null })
   }, [])
 
   const start = useCallback(() => {
     if (typeof navigator === 'undefined' || !navigator.geolocation) {
-      setState({ status: 'unavailable', fix: null, error: '此瀏覽器不支援定位' })
+      setState({ status: 'unavailable', fix: null, error: 'location.unavailable' })
       return
     }
-    if (watchIdRef.current !== null) return // 已在追蹤
+    if (watchIdRef.current !== null || document.visibilityState !== 'visible') return
+    const token = ++session.current
+    const startedAt = Date.now()
 
     setState((prev) => ({ ...prev, status: 'requesting', error: null }))
 
     const id = navigator.geolocation.watchPosition(
       (pos) => {
+        if (token !== session.current || document.visibilityState !== 'visible' ||
+            pos.timestamp < startedAt) return
         setState({
           status: 'tracking',
           fix: {
@@ -99,15 +105,17 @@ export function useLocation(options: UseLocationOptions = {}): {
             lng: pos.coords.longitude,
             // 瀏覽器未提供精度時視為不可信
             accuracyM: Number.isFinite(pos.coords.accuracy) ? pos.coords.accuracy : 9999,
-            timestampMs: Date.now(),
+            timestampMs: pos.timestamp,
           },
           error: null,
         })
       },
       (err) => {
+        if (token !== session.current) return
         // GeolocationPositionError: 1=PERMISSION_DENIED, 2=POSITION_UNAVAILABLE, 3=TIMEOUT
         if (err.code === 1) {
-          setState({ status: 'denied', fix: null, error: '定位權限已被拒絕' })
+          session.current++
+          setState({ status: 'denied', fix: null, error: 'location.denied' })
           if (watchIdRef.current !== null) {
             navigator.geolocation.clearWatch(watchIdRef.current)
             watchIdRef.current = null
@@ -116,15 +124,15 @@ export function useLocation(options: UseLocationOptions = {}): {
           return
         }
         if (err.code === 2) {
-          setState((prev) => ({ ...prev, status: 'unavailable', error: '無法取得定位訊號' }))
+          setState({ fix: null, status: 'unavailable', error: 'location.noSignal' })
           return
         }
-        setState((prev) => ({ ...prev, status: 'error', error: '定位逾時' }))
+        setState({ fix: null, status: 'error', error: 'location.timeout' })
       },
       {
         enableHighAccuracy,
         timeout: timeoutMs,
-        maximumAge: intervalMs,
+        maximumAge: Math.min(intervalMs, 5000),
       },
     )
 
@@ -134,23 +142,18 @@ export function useLocation(options: UseLocationOptions = {}): {
   // 頁面隱藏時停止追蹤（不做持續後台定位）
   useEffect(() => {
     const onVisibility = () => {
-      if (document.visibilityState === 'hidden') {
-        if (watchIdRef.current !== null) {
-          navigator.geolocation.clearWatch(watchIdRef.current)
-          watchIdRef.current = null
-        }
-        setState((prev) => (prev.status === 'tracking' ? { ...prev, status: 'idle' } : prev))
-      }
+      if (document.visibilityState === 'hidden') stop()
     }
     document.addEventListener('visibilitychange', onVisibility)
     return () => {
+      session.current++
       document.removeEventListener('visibilitychange', onVisibility)
       if (watchIdRef.current !== null) {
         navigator.geolocation.clearWatch(watchIdRef.current)
         watchIdRef.current = null
       }
     }
-  }, [])
+  }, [stop])
 
   return { state, start, stop }
 }

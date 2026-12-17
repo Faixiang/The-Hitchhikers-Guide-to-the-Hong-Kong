@@ -17,6 +17,7 @@ interface RawLandmark {
   id: string
   name: string
   name_en?: string | null
+  nameEn?: string | null
   description?: string | null
   lat: number
   lng: number
@@ -73,7 +74,7 @@ export function parseLandmarks(raw: unknown): Landmark[] {
     result.push({
       id: lm.id,
       name: lm.name,
-      nameEn: typeof lm.name_en === 'string' ? lm.name_en : null,
+      nameEn: typeof lm.nameEn === 'string' ? lm.nameEn : typeof lm.name_en === 'string' ? lm.name_en : null,
       description: typeof lm.description === 'string' ? lm.description : null,
       lat: lm.lat,
       lng: lm.lng,

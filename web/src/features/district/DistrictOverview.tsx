@@ -1,7 +1,7 @@
 import { t, type Lang } from '../../i18n'
 import { findDistrict } from '../../core/data/districts'
 import type { DistrictInfo } from '../../core/data/districtInfo'
-import type { DistrictRow } from '../../core/explore/UnlockProgress'
+import type { ExplorationRow } from '../../core/explore/Exploration'
 
 /**
  * 十八區總覽（v1.0 旅遊化 §2）。
@@ -11,12 +11,10 @@ import type { DistrictRow } from '../../core/explore/UnlockProgress'
  */
 
 export interface DistrictOverviewProps {
-  /** 地區定義（含門檻）。 */
-  rows: readonly DistrictRow[]
+  /** 行政區及指定景點到訪比例。 */
+  rows: readonly ExplorationRow[]
   /** 地區旅遊資訊（id → 資訊）。 */
   infos: Map<string, DistrictInfo>
-  /** 已解鎖的地區 id 集合。 */
-  unlockedIds: ReadonlySet<string>
   /** 點擊某區時回呼。 */
   onSelectDistrict: (districtId: string) => void
   onClose?: () => void
@@ -26,12 +24,11 @@ export interface DistrictOverviewProps {
 export function DistrictOverview({
   rows,
   infos,
-  unlockedIds,
   onSelectDistrict,
   onClose,
   lang = 'zh-Hant',
 }: DistrictOverviewProps) {
-  const unlockedCount = rows.filter((r) => unlockedIds.has(r.district.id)).length
+  const unlockedCount = rows.filter(r => r.done > 0).length
 
   return (
     <section className="district-overview" aria-label={t('district.overview', lang)}>
@@ -50,7 +47,7 @@ export function DistrictOverview({
       </header>
 
       <p className="district-overview-summary">
-        {t('district.overviewSummary', lang, {
+        {t('np.summary', lang, {
           unlocked: String(unlockedCount),
           total: String(rows.length),
         })}
@@ -59,7 +56,7 @@ export function DistrictOverview({
       <ul className="district-grid">
         {rows.map((row) => {
           const info = infos.get(row.district.id)
-          const unlocked = unlockedIds.has(row.district.id)
+          const unlocked = row.total > 0 && row.done === row.total
           const pct = Math.round(row.ratio * 100)
           return (
             <li key={row.district.id}>
@@ -72,7 +69,7 @@ export function DistrictOverview({
                   <span className="district-card-code">{row.district.id}</span>
                   <span className="district-card-name">{row.district.name}</span>
                   {unlocked && (
-                    <span className="district-card-check" aria-label={t('district.unlocked', lang)}>
+                    <span className="district-card-check" aria-label={row.percentLabel}>
                       ✓
                     </span>
                   )}
@@ -88,7 +85,7 @@ export function DistrictOverview({
                     />
                   </span>
                   <span className="district-card-value">
-                    {row.earned}/{row.required}
+                    {row.percentLabel}
                   </span>
                 </span>
               </button>

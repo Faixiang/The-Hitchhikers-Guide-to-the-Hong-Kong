@@ -1,4 +1,4 @@
-import type { ThemeName } from './tokens'
+import { CARTOGRAPHY, type ThemeName } from './tokens'
 
 /**
  * 地圖圖層的 paint 對照表 —— 主題切換只改 paint，不重建樣式。
@@ -13,6 +13,8 @@ export interface MapThemeColors {
   landcover: string
   landuse: string
   park: string
+  vegetation: string
+  transit: string
   water: string
   waterway: string
   roadCasing: string
@@ -35,11 +37,13 @@ export const MAP_THEMES: Record<ThemeName, MapThemeColors> = {
     background: '#F2EFE8',
     landcover: '#F0EDE4',
     landuse: '#EAE7DC',
-    park: '#DDEBD5',
+    park: CARTOGRAPHY.light.park,
+    vegetation: CARTOGRAPHY.light.vegetation,
+    transit: CARTOGRAPHY.light.transit,
     water: '#A8CBDE',
     waterway: '#A8CBDE',
-    roadCasing: '#D8D2C4',
-    road: '#FFFFFF',
+    roadCasing: CARTOGRAPHY.light.casing,
+    road: CARTOGRAPHY.light.road,
     building: '#E4E0D5',
     buildingOutline: '#D5D0C2',
     building3d: '#DCD6C8',
@@ -53,11 +57,13 @@ export const MAP_THEMES: Record<ThemeName, MapThemeColors> = {
     background: '#0E1014',
     landcover: '#15181D',
     landuse: '#171B21',
-    park: '#18241C',
+    park: CARTOGRAPHY.dark.park,
+    vegetation: CARTOGRAPHY.dark.vegetation,
+    transit: CARTOGRAPHY.dark.transit,
     water: '#16242E',
     waterway: '#16242E',
-    roadCasing: '#1B1F25',
-    road: '#2A2F37',
+    roadCasing: CARTOGRAPHY.dark.casing,
+    road: CARTOGRAPHY.dark.road,
     building: '#1E2229',
     buildingOutline: '#191D23',
     building3d: '#262B33',
@@ -88,6 +94,14 @@ export const PAINT_UPDATES: readonly PaintUpdate[] = [
   { layerId: 'landcover', property: 'fill-color', color: (c) => c.landcover },
   { layerId: 'landuse', property: 'fill-color', color: (c) => c.landuse },
   { layerId: 'park', property: 'fill-color', color: (c) => c.park },
+  { layerId: 'vegetation', property: 'fill-color', color: c => c.vegetation },
+  { layerId: 'footways', property: 'line-color', color: c => c.road },
+  { layerId: 'guide-markers', property: 'circle-color', color: c => c.transit },
+  { layerId: 'guide-markers', property: 'circle-stroke-color', color: c => c.labelHalo },
+  { layerId: 'guide-names', property: 'text-color', color: c => c.label },
+  { layerId: 'guide-names', property: 'text-halo-color', color: c => c.labelHalo },
+  { layerId: 'mtr-stations', property: 'text-color', color: c => c.transit },
+  { layerId: 'mtr-stations', property: 'text-halo-color', color: c => c.labelHalo },
   { layerId: 'water', property: 'fill-color', color: (c) => c.water },
   { layerId: 'waterway', property: 'line-color', color: (c) => c.waterway },
   { layerId: 'roads-casing', property: 'line-color', color: (c) => c.roadCasing },
@@ -114,8 +128,6 @@ export const PAINT_UPDATES: readonly PaintUpdate[] = [
   { layerId: 'poi-labels-unlit', property: 'text-halo-color', color: (c) => c.labelHalo },
   { layerId: 'landmark-layer', property: 'circle-color', color: (c) => c.accentLit },
   { layerId: 'landmark-layer', property: 'circle-stroke-color', color: (c) => c.labelHalo },
-  { layerId: 'landmark-labels', property: 'text-color', color: (c) => c.label },
-  { layerId: 'landmark-labels', property: 'text-halo-color', color: (c) => c.labelHalo },
 ]
 
 /** 需隨主題調整可見度的圖層（未打卡點在深色底需不同處理）。 */

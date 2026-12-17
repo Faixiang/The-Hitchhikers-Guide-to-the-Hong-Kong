@@ -3,7 +3,7 @@ import { UnlockPanel } from '../progress/UnlockPanel'
 import { DistrictOverview } from '../district/DistrictOverview'
 import { DistrictPage } from '../district/DistrictPage'
 import { LandscapePage } from '../district/LandscapePage'
-import type { UnlockProgress, DistrictRow } from '../../core/explore/UnlockProgress'
+import type { ExplorationProgress, ExplorationRow } from '../../core/explore/Exploration'
 import type { DistrictInfo } from '../../core/data/districtInfo'
 import type { Landmark } from '../../core/model/District'
 
@@ -20,9 +20,9 @@ export interface ContentPanelProps {
   /** 語言。 */
   lang: Lang
   /** 全域解鎖進度。 */
-  progress: UnlockProgress
+  progress: ExplorationProgress
   /** 十八區進度列。 */
-  districts: DistrictRow[]
+  districts: ExplorationRow[]
   /** 地區旅遊資訊。 */
   districtInfos: Map<string, DistrictInfo>
   /** 地標清單。 */
@@ -84,7 +84,6 @@ export function ContentPanel({
         <DistrictOverview
           rows={districts}
           infos={districtInfos}
-          unlockedIds={unlockedIds}
           onSelectDistrict={(id) => onChangeView(id)}
           onClose={() => onChangeView(null)}
           lang={lang}
@@ -96,9 +95,7 @@ export function ContentPanel({
           info={districtInfo}
           landmarks={districtLandmarks}
           unlockedIds={unlockedIds}
-          earned={districtRow.earned}
-          required={districtRow.required}
-          districtUnlocked={districtRow.unlocked}
+          row={districtRow}
           onSelectLandmark={onSelectLandmark}
           onClose={() => onChangeView(null)}
           lang={lang}

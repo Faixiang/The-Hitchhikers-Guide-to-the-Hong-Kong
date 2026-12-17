@@ -178,44 +178,12 @@ export function use3dBuildings(map: MapLibreMap | null, enabled: boolean): void 
   }, [map, enabled])
 }
 
-/**
- * 依快速開關模式與細項設定，計算各分組可見性。
- *
- * 使用者決策：**快速開關優先**，但快速開關的「minimal」不是硬性隱藏，
- * 而是「回到精簡狀態」—— 若使用者已在設定頁明確開啟某組，尊重該設定。
- *
- * - none    ：全部隱藏（暫時效果，不寫入設定）
- * - minimal ：重要類別顯示；次要類別依設定頁的開關
- * - all     ：全部顯示
- *
- * 實際可見性 = 設定頁開關（minimal 模式下）或全部開啟（all 模式下）。
- */
-export function useLabelGroups(
-  mode: LabelMode,
-  showDining: boolean,
-  showShopping: boolean,
-): Record<LabelGroup, boolean> {
-  return useMemo(() => {
-    if (mode === 'none') return { important: false, dining: false, shopping: false }
-    if (mode === 'all') return { important: true, dining: true, shopping: true }
-    // minimal：重要類別顯示；次要類別依設定頁開關
-    return { important: true, dining: showDining, shopping: showShopping }
-  }, [mode, showDining, showShopping])
-}
-
-/**
- * 快速開關切換時應寫入的設定變更。
- *
- * - minimal → 關閉餐飲與購物
- * - all    → 開啟餐飲與購物
- * - none   → 不變更設定（暫時效果）
- */
-export function labelModeSettingsChange(
-  mode: LabelMode,
-): { showDiningLabels: boolean; showShoppingLabels: boolean } | null {
-  if (mode === 'none') return null
-  if (mode === 'minimal') return { showDiningLabels: false, showShoppingLabels: false }
-  return { showDiningLabels: true, showShoppingLabels: true }
+export function useLabelGroups(mode: LabelMode, dining: boolean, shopping: boolean): Record<LabelGroup, boolean> {
+  return useMemo(() => ({
+    important: mode === 'all',
+    dining: mode === 'all' && dining,
+    shopping: mode === 'all' && shopping,
+  }), [mode, dining, shopping])
 }
 
 /** 追蹤是否處於 3D 視角（pitch > 30°）。 */

@@ -1367,3 +1367,211 @@
   line-height: 1.5;
   color: var(--ink-tertiary);
 }
+
+/* 探索操作：顯示偏好不改紀錄，撤回按批次逐筆操作。 */
+.visit-source, .batch-row small {
+  display: block;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.visit-actions, .batch-row, .batch-actions label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.visit-actions button, .batch-actions select {
+  min-height: var(--touch-min);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font: inherit;
+  font-size: var(--text-section);
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.visit-actions button { flex: 1 1 auto; }
+.visit-actions button:last-child { border-color: var(--accent-user); }
+.batch-actions { display: grid; gap: 6px; }
+.batch-actions label { margin: 0; }
+.batch-actions select { max-width: 65%; }
+.exploration-controls .settings-btn { min-height: var(--touch-min); height: auto; }
+.batch-row { padding: 6px 0; border-bottom: 1px solid var(--border-subtle); }
+.batch-row span { flex: 1; }
+.batch-row .settings-btn { flex: 0 0 auto; }
+
+/* 北角試點：搜尋、入口與卡片均可在側欄展開時使用。 */
+.pilot-tools {
+  position: absolute;
+  top: 64px;
+  left: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+
+.pilot-tools button, .pilot-row, .pilot-hint {
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink-primary);
+  text-align: left;
+  border: 0;
+  border-radius: var(--radius-control);
+  min-height: var(--touch-min);
+}
+
+.pilot-tools button {
+  padding: 8px 12px;
+  font-size: var(--text-section);
+  font-weight: 600;
+  background: var(--surface-panel);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.pilot-tools button:first-child { border-left: 4px solid var(--accent-user); }
+.pilot-row, .pilot-hint {
+  display: block;
+  width: 100%;
+  background: transparent;
+  padding: 8px 6px;
+  font-size: var(--text-section);
+}
+
+.pilot-note, .pilot-hint span, .pilot-row small, .station-card small {
+  display: block;
+  color: var(--ink-secondary);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  margin: 4px 0;
+}
+
+.pilot-hint { border-top: 1px solid var(--border-subtle); }
+.pilot-row:hover, .pilot-hint:hover { background: var(--border-subtle); }
+.pilot-row .region-bar, .pilot-row .region-bar-fill { display: block; }
+.station-card p { margin: 8px 0; line-height: 1.5; }
+.landmark-card .poi-card-desc { color: var(--ink-secondary); }
+.app-shell .search-panel-wrap:focus-within { z-index: 15; }
+.app-shell .settings-panel-wrap { z-index: 25; }
+.app-shell .location-hint-float {
+  top: 112px;
+  bottom: auto;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+.app-shell:has(.location-hint-float) .landmark-card {
+  max-height: calc(100dvh - var(--card-bottom) - 160px);
+}
+
+@media (min-width: 640px) {
+  .app-shell:has(.side-panel.is-expanded) :is(.pilot-tools, .search-panel-wrap) {
+    left: calc(var(--side-panel-width) + 24px);
+  }
+  .app-shell:has(.side-panel.is-collapsed) :is(.pilot-tools, .search-panel-wrap) {
+    left: calc(var(--side-rail-width) + 24px);
+  }
+}
+
+/* 小螢幕或橫向時只捲動卡片，保留搜尋框與工具列的操作空間。 */
+.landmark-card-wrap {
+  --card-bottom: calc(var(--safe-bottom) + 8px);
+  bottom: var(--card-bottom);
+}
+
+@media (max-width: 640px) {
+  .landmark-card-wrap {
+    --card-bottom: calc(var(--toolbar-height) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+
+/* 平板直向時，卡片須落在展開的側欄與右側工具列之間。 */
+@media (min-width: 640px) and (max-width: 1040px) {
+  .app-shell:has(.side-panel.is-expanded) .landmark-card-wrap {
+    left: calc((100% + var(--side-panel-width) - 64px) / 2);
+    width: min(360px, calc(100% - var(--side-panel-width) - 112px));
+  }
+}
+
+.landmark-card {
+  max-height: calc(100vh - var(--card-bottom) - 116px);
+  max-height: calc(100dvh - var(--card-bottom) - 116px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.landmark-card .poi-card-meta {
+  margin: 6px 0 0;
+  font-size: var(--text-section);
+  color: var(--ink-secondary);
+}
+
+.landmark-image {
+  margin: 12px 0 0;
+}
+
+.landmark-image-link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--border-subtle);
+}
+
+.landmark-image-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 3 / 2;
+  max-height: min(240px, 32vh);
+  object-fit: cover;
+}
+
+/* 作者與授權常駐顯示，手機也能直接開啟來源和授權條款。 */
+.landmark-image-credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 4px;
+  margin-top: 6px;
+  font-size: var(--text-caption);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.landmark-image-credit a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+.landmark-image-credit a:hover {
+  color: var(--ink-primary);
+}
+
+/* --- 地標卡片的其他元素 --- */
+
+.landmark-card-grant {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.landmark-card-state {
+  margin: 10px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.landmark-card-state-done {
+  color: var(--accent-lit);
+}

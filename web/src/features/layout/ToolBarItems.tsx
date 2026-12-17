@@ -59,7 +59,7 @@ export function ToolBarItems({
         className={tracking ? 'tool-btn tool-btn-location is-on' : 'tool-btn tool-btn-location'}
         onClick={onToggleTracking}
         aria-pressed={tracking}
-        title={t('location.hint', lang)}
+        title={t('np.permission', lang)}
         aria-label={tracking ? t('location.tracking', lang) : t('location.enable', lang)}
       >
         <span className="tool-btn-icon" aria-hidden="true">
@@ -80,7 +80,7 @@ export function ToolBarItems({
         <span className="tool-btn-icon" aria-hidden="true">
           ◈
         </span>
-        <span className="tool-btn-label">{t('map.layers', lang)}</span>
+        <span className="tool-btn-label">{labelModeTitle}</span>
       </button>
 
       <button

@@ -41,7 +41,7 @@ export const TINT_MIN_RADIUS_M = 400
  * @param fix 定位結果
  * @param radiusM 半徑（公尺）
  */
-export function buildTintCircle(fix: GeoFix, radiusM: number): unknown {
+export function buildTintCircle(fix: Pick<GeoFix, 'lat' | 'lng'>, radiusM: number) {
   const steps = 32
   const latOffset = radiusM / 111_320
   const lngOffset = radiusM / (111_320 * Math.cos((fix.lat * Math.PI) / 180))
@@ -52,13 +52,14 @@ export function buildTintCircle(fix: GeoFix, radiusM: number): unknown {
     ring.push([fix.lng + lngOffset * Math.cos(angle), fix.lat + latOffset * Math.sin(angle)])
   }
 
+  ring[steps] = ring[0]!
   return {
     type: 'FeatureCollection',
     features: [
       {
         type: 'Feature',
         properties: {},
-        geometry: { type: 'Polygon', coordinates: [ring] },
+        geometry: { type: 'Polygon' as const, coordinates: [ring] },
       },
     ],
   }

@@ -51,19 +51,7 @@ export interface FeatureCollection {
 /**
  * 射線法：點是否在環內。
  */
-function pointInRing(lng: number, lat: number, ring: number[][]): boolean {
-  let inside = false
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const xi = ring[i]?.[0] ?? 0
-    const yi = ring[i]?.[1] ?? 0
-    const xj = ring[j]?.[0] ?? 0
-    const yj = ring[j]?.[1] ?? 0
-    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
-      inside = !inside
-    }
-  }
-  return inside
-}
+import { pointInRing } from '../../core/geo/pointInRing'
 
 /**
  * 判斷某座標是否落在地區幾何內。

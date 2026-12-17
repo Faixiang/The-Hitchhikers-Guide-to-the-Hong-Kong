@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { GeoJSONSource, Map as MapLibreMap } from 'maplibre-gl'
+import type { FeatureCollection } from 'geojson'
 import { DISTRICTS_URL } from './districts'
+import { TRAM_LAYER, registerTramIcon, tramFilter } from './tramStops'
 
 /**
  * 十八區圖層（S8）。
@@ -74,7 +76,12 @@ export function useDistrictsLayer(
     const apply = (geojson: unknown) => {
       const src = map.getSource(DISTRICTS_SOURCE) as GeoJSONSource | undefined
       if (!src) return false
-      src.setData(geojson as never)
+      const districts = geojson as FeatureCollection
+      src.setData(districts)
+      if (map.getLayer(TRAM_LAYER)) {
+        registerTramIcon(map)
+        map.setFilter(TRAM_LAYER, tramFilter(districts))
+      }
       appliedRef.current = true
       setStatus('ready')
       setError(null)

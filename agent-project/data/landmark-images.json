@@ -1,0 +1,74 @@
+{
+  "images": [
+    {
+      "landmarkId": "hki-blue-house",
+      "title": "Blue House HK.jpg",
+      "author": "Pedist",
+      "license": "CC BY-SA 3.0",
+      "sha256": "97bce0e129582ac9271f08c337d9c1d2ab6cf4b7b4196e4e4e2a49e2a930d8bc"
+    },
+    {
+      "landmarkId": "hki-central-market",
+      "title": "Central Market entry 26-06-2023.jpg",
+      "author": "LN9267",
+      "license": "CC BY-SA 4.0",
+      "sha256": "d6e0f8c8c18fb24b8cdd6ef0f837fc914cafd3723eb5e0b163d8ee2f75af051e"
+    },
+    {
+      "landmarkId": "hki-hk-park",
+      "title": "Sunset, Hong Kong Park 香港公園 (6701725283).jpg",
+      "author": "Joybot",
+      "license": "CC BY-SA 2.0",
+      "sha256": "df7325f3dda284324ff3068a3af95103c3506a3a61bc5ded271fa805c1dfc125"
+    },
+    {
+      "landmarkId": "hki-lkf",
+      "title": "Lan Kwai Fong 27-12-2023(11).jpg",
+      "author": "LN9267",
+      "license": "CC BY-SA 4.0",
+      "sha256": "9e473b31b2c8d31c2e614145e56c1bf700fb7179d1710e06a13c38a79f110fd7"
+    },
+    {
+      "landmarkId": "hki-peak",
+      "title": "Panorama of Hong Kong Harbour from The Peak dllu.jpg",
+      "author": "Dllu",
+      "license": "CC BY-SA 4.0",
+      "sha256": "8f5199daeee84afe1d018bb7c65fe4aa68ae8c955b6954babf5a0b1ac28a0280"
+    },
+    {
+      "landmarkId": "hki-sai-wan-shed",
+      "title": "Sai Wan Swimming Shed 201508.jpg",
+      "author": "Wpcpey",
+      "license": "CC BY 3.0",
+      "sha256": "626b5038135895694faee83ce07f192ef4b66bdaa33cef6b513ebad1d7cf84cf"
+    },
+    {
+      "landmarkId": "hki-shek-o",
+      "title": "Shek O Beach 03-07-2021(3).jpg",
+      "author": "LN9267",
+      "license": "CC BY-SA 4.0",
+      "sha256": "0ded348e7f4a033c1535d64050323a3b23ecefb4d75816694ab50c90cd578d4d"
+    },
+    {
+      "landmarkId": "hki-stanley",
+      "title": "Stanley Main Street Eastern End.jpg",
+      "author": "Ceeseven",
+      "license": "CC BY-SA 4.0",
+      "sha256": "d7b60e7718903685ad092ba09fa576c211173f899dfd895feb0692100fa754ed"
+    },
+    {
+      "landmarkId": "hki-victoria-park",
+      "title": "Victoria Park 0606.JPG",
+      "author": "Baycrest",
+      "license": "CC BY-SA 2.5",
+      "sha256": "8df17a7ea9cc9c24fe436fced5b037ddfb5752519213fc143322241e004e0ed0"
+    },
+    {
+      "landmarkId": "hki-yick-cheong",
+      "title": "The Yick Cheong Building, Hong Kong 16 August 2016.jpg",
+      "author": "Steven Wei stevenwei",
+      "license": "CC0",
+      "sha256": "4c292908c109d711beeda72e227e802a598cd1843bbc31d666cfe04cce22f44e"
+    }
+  ]
+}

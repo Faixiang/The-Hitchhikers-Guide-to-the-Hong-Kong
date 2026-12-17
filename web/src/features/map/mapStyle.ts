@@ -22,7 +22,9 @@ import {
   poiLabelLayerUnlit,
   unlitLayer,
 } from './poiLayer'
-import { LANDMARK_LABEL_LAYER, LANDMARK_LAYER, LANDMARK_SOURCE } from './useLandmarkLayer'
+import { mtrLabel } from './useBasemapPoiVisibility'
+import { TRAM_ICON, TRAM_LAYER, tramFilter } from './tramStops'
+import { GUIDE_SOURCE, GUIDE_LAYER, GUIDE_NAMES, HINT_LAYER, LANDMARK_LABEL_LAYER, LANDMARK_LAYER, LANDMARK_SOURCE } from './useLandmarkLayer'
 import { labelGroupLayer } from './labelGroups'
 import { buildingFilter, type BuildingFilterMode } from './buildingFilter'
 import {
@@ -231,6 +233,10 @@ export function buildStyle(
   const labelField = labelExpression(lang, englishLabels)
   const village = buildingFilter(buildingFilterMode)
 
+  const roadFilter = ['in', ['coalesce', ['get', 'class'], ''],
+    ['literal', ['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor', 'service', 'residential', 'unclassified']]]
+  const guideFilter = ['==', ['coalesce', ['get', 'kind'], ''], 'guide']
+  const pointFilter = ['in', ['coalesce', ['get', 'kind'], ''], ['literal', ['station', 'attraction']]]
   const style: Record<string, unknown> = {
     version: 8,
     glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
@@ -254,7 +260,11 @@ export function buildStyle(
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
       },
-      // 地標（v1.0 §2.3）：由 useLandmarkLayer 動態寫入
+      // 車站、策劃片區及景點提示共用 source
+      [GUIDE_SOURCE]: {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: [] },
+      },
       [LANDMARK_SOURCE]: {
         type: 'geojson',
         data: { type: 'FeatureCollection', features: [] },
@@ -280,6 +290,22 @@ export function buildStyle(
     layers: [
       // --- 底圖基礎層 ---
       { id: 'background', type: 'background', paint: { 'background-color': c.background } },
+      // 先畫片區，植被與郊野公園在其上，保留真實地貌。
+      {
+        id: 'districts-fill',
+        type: 'fill',
+        source: LANDMARK_SOURCE,
+        filter: ['in', ['coalesce', ['get', 'kind'], ''], ['literal', ['exploration', 'residential']]],
+        paint: {
+          'fill-color': [
+            'match',
+            ['coalesce', ['get', 'DC_CODE'], ''],
+            ...districtColorPairs(theme),
+            'transparent',
+          ],
+          'fill-opacity': ['case', ['==', ['coalesce', ['get', 'kind'], ''], 'residential'], 0.16, 0.34],
+        },
+      },
       {
         id: 'landcover',
         type: 'fill',
@@ -294,12 +320,16 @@ export function buildStyle(
         'source-layer': BASEMAP_LAYERS.landuse,
         paint: { 'fill-color': c.landuse, 'fill-opacity': 0.5 },
       },
+      // 只將瓦片明確標示的植被與保育類別呈現為綠色；山峰或裸岩不自動當作林地。
       {
-        id: 'park',
-        type: 'fill',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.park,
-        paint: { 'fill-color': c.park, 'fill-opacity': 0.7 },
+        id: 'park', type: 'fill', source: 'basemap', 'source-layer': BASEMAP_LAYERS.park,
+        filter: ['in', ['coalesce', ['get', 'class'], ''], ['literal', ['national_park', 'nature_reserve', 'conservation', 'park']]],
+        paint: { 'fill-color': c.park, 'fill-opacity': 0.8 },
+      },
+      {
+        id: 'vegetation', type: 'fill', source: 'basemap', 'source-layer': BASEMAP_LAYERS.landcover,
+        filter: ['in', ['coalesce', ['get', 'class'], ''], ['literal', ['wood', 'grass', 'forest', 'scrub']]],
+        paint: { 'fill-color': c.vegetation, 'fill-opacity': 0.88 },
       },
       // --- 水體層 ---
       //
@@ -325,20 +355,6 @@ export function buildStyle(
       // 位置：底圖地表層之上、道路之下。
       // 必須在 POI 與 3D 建築之下，否則會遮住建築。
       {
-        id: 'districts-fill',
-        type: 'fill',
-        source: 'districts',
-        paint: {
-          'fill-color': [
-            'match',
-            ['get', 'DC_CODE'],
-            ...districtColorPairs(theme),
-            'transparent',
-          ],
-          'fill-opacity': theme === 'dark' ? 0.4 : 0.34,
-        },
-      },
-      {
         id: 'districts-line',
         type: 'line',
         source: 'districts',
@@ -355,7 +371,7 @@ export function buildStyle(
       },
       {
         id: 'roads-casing',
-        type: 'line',
+        type: 'line', filter: roadFilter,
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.road,
         paint: {
@@ -365,13 +381,20 @@ export function buildStyle(
       },
       {
         id: 'roads',
-        type: 'line',
+        type: 'line', filter: roadFilter,
         source: 'basemap',
         'source-layer': BASEMAP_LAYERS.road,
         paint: {
           'line-color': c.road,
           'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.3, 12, 1.1, 16, 4.5],
         },
+      },
+      {
+        id: 'footways', type: 'line', source: 'basemap', 'source-layer': BASEMAP_LAYERS.road,
+        minzoom: 14,
+        filter: ['all', ['==', ['coalesce', ['get', 'class'], ''], 'path'],
+          ['in', ['coalesce', ['get', 'subclass'], ''], ['literal', ['footway', 'pedestrian', 'steps']]]],
+        paint: { 'line-color': c.road, 'line-opacity': 0.72, 'line-width': 1.2, 'line-dasharray': [2, 2] },
       },
       {
         id: 'buildings-flat',
@@ -452,41 +475,70 @@ export function buildStyle(
       unlitLayer(c),
       poiLabelLayer(lang, c),
       litLayer(c),
-      // --- 地標圖層（v1.0 §2.3）---
-      // 已解鎖的地標：金色圓點 + 名稱，位置在 POI 之上以示區別。
+      // 電車站僅顯示圖示；港鐵站沿用原有文字標註。
       {
-        id: LANDMARK_LAYER,
-        type: 'circle',
-        source: LANDMARK_SOURCE,
-        minzoom: 11,
+        id: TRAM_LAYER, type: 'symbol', source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.poi, minzoom: 14,
+        filter: tramFilter(),
         layout: {
-          'circle-sort-key': ['get', 'grant'],
-        },
-        paint: {
-          'circle-color': c.accentLit,
-          'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 4, 15, 7],
-          'circle-stroke-color': c.labelHalo,
-          'circle-stroke-width': 1.5,
+          'icon-image': TRAM_ICON,
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 14, 0.75, 16, 1],
+          'icon-padding': 2,
         },
       },
       {
-        id: LANDMARK_LABEL_LAYER,
-        type: 'symbol',
-        source: LANDMARK_SOURCE,
-        minzoom: 13,
+        id: 'mtr-stations', type: 'symbol', source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.poi, minzoom: 13,
+        filter: ['all', ['==', ['coalesce', ['get', 'class'], ''], 'railway'],
+          ['in', ['coalesce', ['get', 'subclass'], ''], ['literal', ['subway', 'station']]],
+          ['!=', ['coalesce', ['get', 'name'], ''], '']],
         layout: {
-          'text-field': ['coalesce', ['get', 'name'], ''],
-          'text-font': ['Noto Sans Regular'],
-          'text-size': 12,
-          'text-offset': [0, 1.3],
-          'text-anchor': 'top',
-          'text-max-width': 8,
-          'text-optional': true,
+          'text-field': mtrLabel(lang), 'text-font': ['Noto Sans Regular'],
+          'text-size': 12, 'text-padding': 5, 'text-offset': [0, 1.7],
         },
+        paint: { 'text-color': c.transit, 'text-halo-color': c.labelHalo, 'text-halo-width': 1.5 },
+      },
+      {
+        id: GUIDE_LAYER, type: 'circle', source: GUIDE_SOURCE, minzoom: 12, filter: guideFilter,
+        paint: { 'circle-radius': ['case', ['==', ['get', 'unlocked'], true], 7, 4],
+          'circle-color': c.transit, 'circle-stroke-width': 1.5, 'circle-stroke-color': c.labelHalo },
+      },
+      {
+        id: GUIDE_NAMES, type: 'symbol', source: GUIDE_SOURCE, minzoom: 13, filter: guideFilter,
+        layout: {
+          'text-field': ['coalesce', ['get', 'name'], ''], 'text-font': ['Noto Sans Regular'],
+          'text-size': 12, 'text-offset': [0, 1.3], 'text-anchor': 'top',
+        },
+        paint: { 'text-color': c.label, 'text-halo-color': c.labelHalo, 'text-halo-width': 1.4 },
+      },
+      // 讓已到訪標記位於定位藍點之上，抵達當刻也看得見 ✓。
+      userAccuracyLayer(),
+      userLayer(),
+      // 提示圈為實際米制幾何；M / ! / ✓ 保持可點擊的螢幕尺寸。
+      {
+        id: HINT_LAYER, type: 'fill', source: LANDMARK_SOURCE, minzoom: 13,
+        filter: ['==', ['coalesce', ['get', 'kind'], ''], 'hint'],
         paint: {
-          'text-color': c.label,
-          'text-halo-color': c.labelHalo,
-          'text-halo-width': 1.6,
+          'fill-color': ['match', ['coalesce', ['get', 'DC_CODE'], ''], ...districtLinePairs(theme), 'transparent'],
+          'fill-opacity': 0.34,
+        },
+      },
+      {
+        id: LANDMARK_LAYER, type: 'circle', source: LANDMARK_SOURCE, minzoom: 11,
+        filter: pointFilter,
+        paint: {
+          'circle-color': c.accentLit, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 6, 15, 14],
+          'circle-stroke-color': c.labelHalo, 'circle-stroke-width': 2,
+        },
+      },
+      {
+        id: LANDMARK_LABEL_LAYER, type: 'symbol', source: LANDMARK_SOURCE, minzoom: 12,
+        filter: pointFilter,
+        layout: {
+          'icon-image': ['concat', 'explore-', ['coalesce', ['get', 'symbol'], '']],
+          'icon-size': ['interpolate', ['linear'], ['zoom'], 12, 0.6, 15, 1],
+          // 探索入口與景點提示優先佔位，避免電車圖示被蓋住一半。
+          'icon-allow-overlap': true, 'icon-ignore-placement': false,
         },
       },
       // --- 定位光暈（v1.1）---
@@ -500,10 +552,6 @@ export function buildStyle(
           'fill-opacity': 0.28,
         },
       },
-      // --- 使用者位置（S4）---
-      // 精度圈在標記之下，避免遮住藍點
-      userAccuracyLayer(),
-      userLayer(),
       // --- 指南針（v1.1）---
       // 小圓盤 + N 字，依裝置方位角旋轉。
       // 偏移到使用者位置的正上方（symbol-placement: point + offset）。

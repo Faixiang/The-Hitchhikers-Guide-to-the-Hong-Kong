@@ -1,4 +1,6 @@
 import { PoiDatasetParser } from '../poi/PoiDatasetParser'
+import type { Landmark } from '../model/District'
+import { loadPilot, parsePilot, type PilotData } from './explorationStorage'
 import { CheckInMethod, type CheckIn, type PoiDataset } from '../model/Model'
 
 /**
@@ -133,6 +135,10 @@ export interface GuideSettings {
   buildingFilter: BuildingFilterMode
   /** 是否顯示十八區分區上色。 */
   showDistricts: boolean
+  showInformation: boolean
+  showLandmarks: boolean
+  hiddenIds: string[]
+  revisitIds: string[]
   /**
    * 設置結構版本（用於一次性遷移）。
    *
@@ -170,6 +176,10 @@ export const DEFAULT_SETTINGS: GuideSettings = {
   showShoppingLabels: false,
   buildingFilter: 'hide-village',
   showDistricts: true,
+  showInformation: true,
+  showLandmarks: true,
+  hiddenIds: [],
+  revisitIds: [],
   showTerrain: true,
   englishLabels: false,
   showCompass: false,
@@ -212,6 +222,11 @@ function clampInt(v: unknown, min: number, max: number, fallback: number): numbe
  * 單一真源：loadSettings 與 parseBackup 都走這裡，
  * 避免兩處的夾限與 fallback 邏輯不一致。
  */
+function displayIds(ids: unknown): string[] {
+  if (!Array.isArray(ids)) return []
+  return [...new Set(ids.filter((id): id is string => typeof id === 'string' && /^[a-z0-9-]+$/.test(id)))]
+}
+
 export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined): GuideSettings {
   if (raw === null || raw === undefined) return { ...DEFAULT_SETTINGS }
 
@@ -256,6 +271,10 @@ export function normalizeSettings(raw: Partial<GuideSettings> | null | undefined
     buildingFilter: isBuildingFilterMode(raw.buildingFilter)
       ? raw.buildingFilter
       : DEFAULT_SETTINGS.buildingFilter,
+    showInformation: raw.showInformation !== false,
+    showLandmarks: raw.showLandmarks !== false,
+    hiddenIds: displayIds(raw.hiddenIds),
+    revisitIds: displayIds(raw.revisitIds),
     showDistricts:
       typeof raw.showDistricts === 'boolean' ? raw.showDistricts : DEFAULT_SETTINGS.showDistricts,
     showTerrain:
@@ -364,10 +383,11 @@ export function exportCheckInsJson(checkIns: readonly CheckIn[], nowMs = Date.no
 }
 
 /** 完整備份的格式版本。 */
-export const BACKUP_FORMAT_VERSION = 1
+export const BACKUP_FORMAT_VERSION = 2
 
 /** 完整備份檔的內容。 */
 export interface BackupFile {
+  pilot?: PilotData
   /** 格式版本；用於日後相容性判斷。 */
   formatVersion: number
   /** 匯出時間（毫秒）。 */
@@ -390,8 +410,10 @@ export function exportBackup(
   settings: GuideSettings,
   customDatasetRaw: string | null,
   nowMs = Date.now(),
+  pilot: PilotData = loadPilot(),
 ): string {
   const payload: BackupFile = {
+    pilot,
     formatVersion: BACKUP_FORMAT_VERSION,
     exportedAt: nowMs,
     appVersion: '0.2.0-beta',
@@ -413,7 +435,7 @@ export type BackupParseResult =
  * 不修改任何現有資料；由呼叫端決定如何套用。
  * 格式不符或版本過新時回傳錯誤，不做部分解析（避免半套用）。
  */
-export function parseBackup(raw: string): BackupParseResult {
+export function parseBackup(raw: string, guide: readonly Landmark[] = []): BackupParseResult {
   let parsed: unknown
   try {
     parsed = JSON.parse(raw)
@@ -437,6 +459,10 @@ export function parseBackup(raw: string): BackupParseResult {
       error: `備份檔版本（v${version}）比目前支援的（v${BACKUP_FORMAT_VERSION}）新，請更新應用`,
     }
   }
+
+  if (version !== 1 && version !== 2) return { ok: false, error: 'formatVersion' }
+  const pilot = version === 2 ? parsePilot(obj.pilot, true, guide) : null
+  if (version === 2 && !pilot) return { ok: false, error: 'pilot' }
 
   // 打卡記錄
   if (!Array.isArray(obj.checkIns)) {
@@ -486,6 +512,7 @@ export function parseBackup(raw: string): BackupParseResult {
     ok: true,
     backup: {
       formatVersion: version,
+      ...(pilot ? { pilot } : {}),
       exportedAt: typeof obj.exportedAt === 'number' ? obj.exportedAt : 0,
       appVersion: typeof obj.appVersion === 'string' ? obj.appVersion : 'unknown',
       checkIns,

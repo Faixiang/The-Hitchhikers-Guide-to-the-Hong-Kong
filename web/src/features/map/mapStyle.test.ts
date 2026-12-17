@@ -13,6 +13,62 @@ import {
   shouldExtrude,
 } from './mapStyle'
 
+import { LABEL_MODE_ORDER, nextLabelMode } from './labelGroups'
+import { INFO_LAYERS } from './useBasemapPoiVisibility'
+import { MAP_THEMES } from '../../design/mapPaint'
+
+describe('探索底圖與資訊密度', () => {
+  type Layer = { id: string; filter?: unknown[]; paint?: Record<string, unknown> }
+  const layers = buildStyle().layers as Layer[]
+  const ids = layers.map(l => l.id)
+  it('只有純地圖與顯示資訊；不關閉道路、建築、綠地或行政界線', () => {
+    expect(LABEL_MODE_ORDER).toHaveLength(2)
+    expect(nextLabelMode('all')).toBe('none')
+    expect(nextLabelMode('none')).toBe('all')
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ['places', 'mountain-peaks', 'tram-stops', 'mtr-stations', 'attraction-hints', 'landmark-labels']) {
+      expect(INFO_LAYERS).toContain(id)
+      expect(ids).toContain(id)
+    }
+    for (const id of ['districts-line', 'vegetation', 'roads', 'buildings-3d']) {
+      expect(INFO_LAYERS).not.toContain(id)
+    }
+  })
+
+  it('植被及公園在片區填色之上；步行道僅由來源的明確類別決定', () => {
+    const filter = (id: string) => JSON.stringify(layers.find(l => l.id === id)?.filter)
+    for (const id of ['vegetation', 'park']) {
+      expect(ids.indexOf(id)).toBeGreaterThan(ids.indexOf('districts-fill'))
+      expect(filter(id)).toContain('coalesce')
+    }
+    expect(filter('vegetation')).toContain('wood')
+    expect(filter('vegetation')).not.toContain('rock')
+    expect(filter('park')).toContain('national_park')
+    expect(filter('footways')).toContain('footway')
+    expect(filter('footways')).not.toContain('hill')
+    expect(filter('tram-stops')).toContain('tram_stop')
+    expect(filter('mtr-stations')).toContain('subway')
+  })
+
+  it('電車站只畫圖示，不使用站名或巴士站資料', () => {
+    expect(ids).not.toContain('bus-stops')
+    expect(JSON.stringify(layers)).not.toContain('bus_stop')
+    const tram = layers.find(l => l.id === 'tram-stops')!
+    expect(tram).toMatchObject({ type: 'symbol', layout: { 'icon-image': 'hk-double-decker-tram' } })
+    expect(tram).not.toHaveProperty('layout.text-field')
+    expect(JSON.stringify(tram.filter)).not.toContain('name')
+  })
+
+  it('日間路線比地面深、夜間路線比地面亮', () => {
+    const brightness = (hex: string) => [1, 3, 5].reduce((sum, i) =>
+      sum + parseInt(hex.slice(i, i + 2), 16), 0)
+    const { light, dark } = MAP_THEMES
+    expect(brightness(light.road)).toBeLessThan(brightness(light.background))
+    expect(brightness(dark.road)).toBeGreaterThan(brightness(dark.background))
+    expect(ids.indexOf('landmark-layer')).toBeGreaterThan(ids.indexOf('roads'))
+  })
+})
+
 describe('mapStyle', () => {
   it('style targets openmaptiles layer names used by openfreemap', () => {
     const style = buildStyle()

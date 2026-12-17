@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from 'react'
+import type { UnlockedState } from '../../core/model/District'
 import {
-  ACCURACY_MAX_M,
-  ACCURACY_MIN_M,
   HOUR_MAX,
   HOUR_MIN,
   type GuideSettings,
@@ -22,6 +21,8 @@ import { LANGS, LANG_NAMES, t, type Lang } from '../../i18n'
 
 export interface SettingsPanelProps {
   settings: GuideSettings
+  legacy?: UnlockedState
+  explorationControls?: React.ReactNode
   /** 打卡記錄數。 */
   checkInCount: number
   /** 已啟用的 POI 數。 */
@@ -53,7 +54,7 @@ const THEME_MODES: readonly ThemeMode[] = ['auto', 'light', 'dark']
 const HOURS: readonly number[] = Array.from({ length: 24 }, (_, i) => i)
 
 export function SettingsPanel({
-  settings,
+  settings, legacy, explorationControls,
   checkInCount,
   poiCount,
   datasetVersion,
@@ -66,32 +67,9 @@ export function SettingsPanel({
   onClose,
   lang = 'zh-Hant',
 }: SettingsPanelProps) {
-  const [accuracyText, setAccuracyText] = useState(String(settings.accuracyThresholdM))
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null)
   const [confirmClear, setConfirmClear] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
-
-  const handleAccuracySave = useCallback(() => {
-    const n = Number.parseInt(accuracyText, 10)
-    if (!Number.isFinite(n)) {
-      setMessage({ ok: false, text: t('settings.notANumber', lang) })
-      return
-    }
-    const clamped = Math.min(ACCURACY_MAX_M, Math.max(ACCURACY_MIN_M, n))
-    setAccuracyText(String(clamped))
-    onSettingsChange({ ...settings, accuracyThresholdM: clamped })
-    setMessage({
-      ok: true,
-      text:
-        clamped !== n
-          ? t('settings.accuracyClamped', lang, {
-              value: clamped,
-              min: ACCURACY_MIN_M,
-              max: ACCURACY_MAX_M,
-            })
-          : t('settings.accuracySaved', lang, { value: clamped }),
-    })
-  }, [accuracyText, settings, onSettingsChange, lang])
 
   const handleFileChange = useCallback(
     async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -131,6 +109,7 @@ export function SettingsPanel({
       </header>
 
       <div className="settings-body">
+        {explorationControls}
         {/* 資料儲存說明 —— 純遊客模式最重要的提示 */}
         <section className="settings-section">
           <h3>{t('settings.storage', lang)}</h3>
@@ -334,8 +313,11 @@ export function SettingsPanel({
         {/* 備份 */}
         <section className="settings-section">
           <h3>{t('settings.backup', lang)}</h3>
+          <p className="settings-hint">{t('np.legacy', lang, {
+            count: legacy?.landmarks.length ?? 0, points: legacy?.explore ?? 0,
+          })}</p>
           <div className="settings-actions">
-            <button type="button" className="settings-btn" onClick={handleExport}>
+            <button type="button" className="settings-btn" onClick={handleExport} disabled={!legacy}>
               {t('settings.export', lang)}
             </button>
             <button
@@ -364,42 +346,6 @@ export function SettingsPanel({
               {t('settings.resetDataset', lang)}
             </button>
           )}
-        </section>
-
-        {/* 打卡 */}
-        <section className="settings-section">
-          <h3>{t('settings.checkin', lang)}</h3>
-          <label className="settings-field">
-            <span>{t('settings.accuracy', lang)}</span>
-            <div className="settings-field-row">
-              <input
-                type="text"
-                inputMode="numeric"
-                className="settings-input"
-                value={accuracyText}
-                onChange={(e) => setAccuracyText(e.target.value.replace(/[^\d]/g, '').slice(0, 4))}
-                aria-label={t('settings.accuracy', lang)}
-              />
-              <button type="button" className="settings-btn" onClick={handleAccuracySave}>
-                {t('settings.save', lang)}
-              </button>
-            </div>
-            <span className="settings-hint">
-              {t('settings.accuracyHint', lang, { min: ACCURACY_MIN_M, max: ACCURACY_MAX_M })}
-            </span>
-          </label>
-
-          <label className="settings-switch">
-            <span>
-              <span className="settings-switch-label">{t('settings.manualOnly', lang)}</span>
-              <span className="settings-hint">{t('settings.manualOnlyHint', lang)}</span>
-            </span>
-            <input
-              type="checkbox"
-              checked={settings.manualModeOnly}
-              onChange={(e) => onSettingsChange({ ...settings, manualModeOnly: e.target.checked })}
-            />
-          </label>
         </section>
 
         {/* 清除資料 */}

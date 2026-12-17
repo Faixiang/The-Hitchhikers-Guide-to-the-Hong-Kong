@@ -17,8 +17,7 @@ import { labelExpression, type Lang } from '../../i18n'
 /** OpenMapTiles POI 重要性分級（官方 class.sql 的 rank 值）。 */
 export const POI_IMPORTANT_CLASSES: readonly string[] = [
   'hospital', // 20
-  'railway', // 40
-  'bus', // 50
+  // 港鐵及電車站有獨立圖層，巴士站不顯示。
   'attraction', // 70
   'harbor', // 75
   'college', // 80
@@ -86,7 +85,7 @@ export const LABEL_GROUP_DEFAULT_VISIBLE: Record<LabelGroup, boolean> = {
 
 /** 產生 MapLibre 的 `in` filter（class 白名單）。 */
 export function classFilter(classes: readonly string[]): unknown[] {
-  return ['in', ['get', 'class'], ['literal', [...classes]]]
+  return ['in', ['coalesce', ['get', 'class'], ''], ['literal', [...classes]]]
 }
 
 /** 產生一個標註分組的 symbol 圖層定義。 */
@@ -130,18 +129,9 @@ export const ALL_LABEL_LAYER_IDS: readonly string[] = [
   LABEL_GROUP_LAYERS.shopping,
 ]
 
-/** 快速開關的三段循環狀態。 */
-export type LabelMode = 'minimal' | 'all' | 'none'
-
-/** 快速開關的循環順序。 */
-export const LABEL_MODE_ORDER: readonly LabelMode[] = ['minimal', 'all', 'none']
-
-/** 依模式決定各分組是否顯示。 */
-export function labelVisibility(mode: LabelMode): Record<LabelGroup, boolean> {
-  if (mode === 'all') return { important: true, dining: true, shopping: true }
-  if (mode === 'none') return { important: false, dining: false, shopping: false }
-  return { important: true, dining: false, shopping: false }
-}
+/** 主開關只控制顯示；不覆寫細項偏好。 */
+export type LabelMode = 'all' | 'none'
+export const LABEL_MODE_ORDER: readonly LabelMode[] = ['all', 'none']
 
 /** 模式循環切換。 */
 export function nextLabelMode(mode: LabelMode): LabelMode {
