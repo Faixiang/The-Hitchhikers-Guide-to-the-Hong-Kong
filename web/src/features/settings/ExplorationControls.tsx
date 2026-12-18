@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { DISTRICTS } from '../../core/data/districts'
-import { northPointPilot as pilot } from '../../core/data/northPointPilot'
+import { islandPilot as pilot } from '../../core/data/islandPilot'
 import type { GuideSettings } from '../../core/data/storage'
 import type { Exploration } from '../../core/explore/Exploration'
 import { batchTargets, type BatchKind, type Action } from '../../core/explore/ManualActions'
@@ -25,7 +25,8 @@ export function ExplorationControls({ guide, landmarks, state, settings, change,
   const active = (state.batches ?? []).filter(b => !b.revokedAt)
   const scopeName = (id: string) => {
     if (id === '*') return t('manage.all', lang)
-    if (id === 'np') return t('manage.northPoint', lang)
+    const selected = pilot.areas.find(a => a.id === id)
+    if (selected) return t(selected.nameKey, lang)
     const d = DISTRICTS.find(x => x.id === id)
     return (lang === 'en' ? d?.nameEn : d?.name) ?? id
   }

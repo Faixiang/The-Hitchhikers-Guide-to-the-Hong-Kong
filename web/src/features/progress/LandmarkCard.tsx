@@ -1,4 +1,5 @@
 import { t, type Lang } from '../../i18n'
+import { communityBuildings } from '../../core/data/communityBuildings'
 import { findDistrict } from '../../core/data/districts'
 import type { Landmark } from '../../core/model/District'
 import type { Exploration } from '../../core/explore/Exploration'
@@ -24,6 +25,7 @@ interface LandmarkCardProps {
 export function LandmarkCard({ landmark, eligible, state, hidden, onHide, onMark, onRevisit,
   percent, distanceM, tracking, weak, onClose, lang }: LandmarkCardProps) {
   const district = findDistrict(landmark.district)
+  const building = communityBuildings.find(b => b.id === landmark.id)
   const visits = state?.arrivals.filter(a => a.kind === 'attraction' && a.targetId === landmark.id) ?? []
   const manual = state?.manual?.filter(m => m.targetId === landmark.id) ?? []
   const batches = state?.batches?.filter(b => !b.revokedAt && b.kind === (eligible ? 'attractions' : 'landmarks')
@@ -44,6 +46,17 @@ export function LandmarkCard({ landmark, eligible, state, hidden, onHide, onMark
       </header>
       <LandmarkImageView landmarkId={landmark.id} name={landmark.name} lang={lang} />
       {landmark.description && <p className="poi-card-desc">{landmark.description}</p>}
+      {building && (
+        <>
+          <p className="pilot-note">{t('local.test', lang)}</p>
+          <div className="building-links">
+            <a href={building.source} target="_blank" rel="noopener noreferrer">{t('local.source', lang)} ↗</a>
+            <a href={`https://www.youtube.com/watch?v=${building.videoId}`} target="_blank" rel="noopener noreferrer">
+              {t('local.video', lang)} ↗
+            </a>
+          </div>
+        </>
+      )}
       {visited ? (
         <p className="landmark-card-state" role="status">
           ✓ {t('np.visited', lang, { name: landmark.name })}

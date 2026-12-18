@@ -10,13 +10,13 @@ import { PoiCategory } from '../model/Model'
  */
 export const northPointPilot: Catalog = {
   areas: [
-    { id: 'np', kind: 'exploration', district: 'C', ring: [
+    { id: 'np', nameKey: 'manage.northPoint', kind: 'exploration', district: 'C', ring: [
       [114.1965, 22.2906], [114.199, 22.29025], [114.2012, 22.29035],
       [114.20135, 22.292], [114.2028, 22.29325], [114.2027, 22.29385],
       [114.19975, 22.29425], [114.1985, 22.29265], [114.1965, 22.29165],
       [114.1965, 22.2906],
     ] },
-    { id: 'np-home', kind: 'residential', district: 'C', ring: [
+    { id: 'np-home', nameKey: 'island.home', kind: 'residential', district: 'C', ring: [
       [114.2012, 22.29035], [114.2023, 22.29055], [114.2025, 22.29175],
       [114.20135, 22.292], [114.2012, 22.29035],
     ] },

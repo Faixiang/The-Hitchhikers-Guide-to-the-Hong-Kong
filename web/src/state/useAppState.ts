@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DISTRICTS } from '../core/data/districts'
-import { northPointPilot as pilot } from '../core/data/northPointPilot'
+import { islandPilot as pilot } from '../core/data/islandPilot'
 import { loadPilot, mergePilot, savePilot, type PilotData } from '../core/data/explorationStorage'
+import { communityLandmarks } from '../core/data/communityBuildings'
 import { loadBundledLandmarks } from '../core/data/landmarks'
 import { loadBundledDataset, loadCheckIns, loadCustomDataset, clearCheckIns } from '../core/data/storage'
 import { explorationProgress, recordFix } from '../core/explore/Exploration'
@@ -20,7 +21,8 @@ export function useAppState(lang: Lang) {
   const [datasetError, setDatasetError] = useState(false)
   const [reloadKey, reload] = useState(0)
   const [checkIns, setCheckIns] = useState(loadCheckIns)
-  const [guide, setGuide] = useState<Landmark[]>([])
+  const [bundledGuide, setGuide] = useState<Landmark[]>([])
+  const guide = useMemo(() => [...communityLandmarks(lang), ...bundledGuide], [lang, bundledGuide])
   const [data, setData] = useState(() => {
     try { return loadPilot() } catch { return null }
   })

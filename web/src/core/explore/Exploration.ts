@@ -6,6 +6,7 @@ import type { MessageKey } from '../../i18n/zh-Hant'
 
 export interface Area {
   id: string
+  nameKey: MessageKey
   district: DistrictCode
   kind: 'exploration' | 'residential'
   ring: [number, number][]

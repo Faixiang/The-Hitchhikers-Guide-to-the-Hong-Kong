@@ -3,13 +3,17 @@ import { batchTargets, type ManualVisit, type Batch } from '../explore/ManualAct
 import { DISTRICTS } from './districts'
 import type { Landmark, UnlockedState } from '../model/District'
 import { loadUnlockedState, normalizeUnlockedState } from './unlockStorage'
+import type { Catalog } from '../explore/Exploration'
+import { communityBuildings } from './communityBuildings'
+import { islandPilot } from './islandPilot'
 import { northPointPilot } from './northPointPilot'
 
 // 未實地核實的測試進度有專屬命名空間，不能升格為正式紀錄。
-export const PILOT_KEY = 'wanyou.exploration.v2.test.north-point'
+export const NORTH_POINT_KEY = 'wanyou.exploration.v2.test.north-point'
+export const PILOT_KEY = 'wanyou.exploration.v2.test.hk-island'
 
 export interface PilotData {
-  scope: 'north-point-test'
+  scope: 'north-point-test' | 'hk-island-test'
   exploration: Exploration
   legacyUnlocked: UnlockedState
 }
@@ -27,9 +31,12 @@ export function parsePilot(raw: unknown, imported: boolean, guide?: readonly Lan
   if (!raw || typeof raw !== 'object') return null
   const data = raw as Partial<PilotData>
   const state = data.exploration
-  if (data.scope !== 'north-point-test' || state?.schemaVersion !== 2 ||
+  if ((data.scope !== 'north-point-test' && data.scope !== 'hk-island-test') ||
+      state?.schemaVersion !== 2 ||
       !Array.isArray(state.arrivals) || !data.legacyUnlocked) return null
-  const catalog = [...northPointPilot.stations, ...northPointPilot.attractions]
+  // 舊備份按原名單校驗；不可把新目標塞進舊的全選批次。
+  const pilot = data.scope === 'north-point-test' ? northPointPilot : islandPilot
+  const catalog = [...pilot.stations, ...pilot.attractions]
   const arrivals: Arrival[] = []
   for (const a of state.arrivals) {
     if (!a || a.method !== 'foreground-geolocation' || !Number.isSafeInteger(a.visitedAt) ||
@@ -42,13 +49,13 @@ export function parsePilot(raw: unknown, imported: boolean, guide?: readonly Lan
     })
   }
   const areas = state.enteredAreas ?? []
-  if (!Array.isArray(areas) || areas.some(id => !northPointPilot.areas.some(
+  if (!Array.isArray(areas) || areas.some(id => !pilot.areas.some(
     a => a.kind === 'exploration' && a.id === id))) return null
   const manual: ManualVisit[] = []
   if (!Array.isArray(state.manual ?? []) || !Array.isArray(state.batches ?? [])) return null
   for (const entry of state.manual ?? []) {
     if (!entry || !validTime(entry.visitedAt) ||
-        !northPointPilot.attractions.some(a => a.id === entry.targetId)) return null
+        !pilot.attractions.some(a => a.id === entry.targetId)) return null
     manual.push({ targetId: entry.targetId, visitedAt: entry.visitedAt,
       ...((imported || entry.imported) ? { imported: true } : {}) })
   }
@@ -57,7 +64,7 @@ export function parsePilot(raw: unknown, imported: boolean, guide?: readonly Lan
   for (const b of state.batches ?? []) {
     if (!b || typeof b.id !== 'string' || !/^[a-zA-Z0-9-]{1,80}$/.test(b.id) || batchIds.has(b.id) ||
         !validTime(b.createdAt) || (b.revokedAt !== undefined && !validTime(b.revokedAt)) ||
-        !Array.isArray(b.targets) || !b.targets.length || !validTargets(b, guide)) return null
+        !Array.isArray(b.targets) || !b.targets.length || !validTargets(b, pilot, guide)) return null
     batchIds.add(b.id)
     batches.push({ id: b.id, kind: b.kind, scope: b.scope, createdAt: b.createdAt,
       targets: [...new Set(b.targets)], ...(b.revokedAt ? { revokedAt: b.revokedAt } : {}),
@@ -72,21 +79,28 @@ function validTime(value: number) {
   return Number.isSafeInteger(value) && value > 0 && value <= Date.now()
 }
 
-function validTargets(batch: Batch, guide?: readonly Landmark[]) {
+function validTargets(batch: Batch, pilot: Catalog, guide?: readonly Landmark[]) {
   const all = batch.scope === '*'
-  const area = northPointPilot.areas.find(a => a.id === batch.scope && a.kind === 'exploration')
+  const area = pilot.areas.find(a => a.id === batch.scope && a.kind === 'exploration')
   if (batch.kind === 'attractions') return all &&
-    batch.targets.every(id => northPointPilot.attractions.some(a => a.id === id))
-  if (batch.kind === 'map') return batch.targets.every(id => northPointPilot.areas.some(a =>
+    batch.targets.every(id => pilot.attractions.some(a => a.id === id))
+  if (batch.kind === 'map') return batch.targets.every(id => pilot.areas.some(a =>
     a.id === id && (all || (area ? area.id === id : batch.scope === a.district))))
   if (batch.kind !== 'landmarks') return false
   // 匯入片區批次時按實際地標座標重驗；不能僅因同區就接受片區外的 ID。
   if (area && guide) {
-    const allowed = new Set(batchTargets('landmarks', area.id, northPointPilot, guide))
+    const allowed = new Set(batchTargets('landmarks', area.id, pilot, guide))
     return batch.targets.every(id => allowed.has(id))
   }
-  return batch.targets.every(id => DISTRICTS.some(d =>
-    (all || (area?.district ?? batch.scope) === d.id) && d.landmarks.includes(id)))
+  return batch.targets.every(id => {
+    const building = communityBuildings.find(b => b.id === id)
+    if (building) {
+      if (pilot !== islandPilot) return false
+      return batchTargets('landmarks', batch.scope, pilot, [building]).includes(id)
+    }
+    return DISTRICTS.some(d =>
+      (all || (area?.district ?? batch.scope) === d.id) && d.landmarks.includes(id))
+  })
 }
 
 // 本機及匯入各保留首次紀錄；同目標的完成度另以 Set 去重。
@@ -118,7 +132,7 @@ function mergeBatches(local: Batch[] = [], incoming: Batch[] = []) {
 
 export function mergePilot(local: PilotData, incoming: PilotData): PilotData {
   return {
-    scope: local.scope,
+    scope: 'hk-island-test',
     exploration: {
       schemaVersion: 2,
       manual: unique([...(local.exploration.manual ?? []), ...(incoming.exploration.manual ?? [])]),
@@ -134,9 +148,10 @@ export function mergePilot(local: PilotData, incoming: PilotData): PilotData {
 
 export function loadPilot(): PilotData {
   const original: PilotData = {
-    scope: 'north-point-test', exploration: emptyExploration(), legacyUnlocked: loadUnlockedState(),
+    scope: 'hk-island-test', exploration: emptyExploration(), legacyUnlocked: loadUnlockedState(),
   }
-  const raw = localStorage.getItem(PILOT_KEY)
+  // 港島快照存在後不再重讀舊資料；保留原鍵供回滾，避免撤回後被舊資料覆蓋。
+  const raw = localStorage.getItem(PILOT_KEY) ?? localStorage.getItem(NORTH_POINT_KEY)
   if (raw === null) return original
   const saved = parsePilot(JSON.parse(raw), false)
   if (!saved) throw new Error('Invalid pilot data')

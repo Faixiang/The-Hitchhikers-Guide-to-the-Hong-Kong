@@ -1456,6 +1456,69 @@
 .pilot-row:hover, .pilot-hint:hover { background: var(--border-subtle); }
 .pilot-row .region-bar, .pilot-row .region-bar-fill { display: block; }
 .station-card p { margin: 8px 0; line-height: 1.5; }
+
+.island-explorer .poi-card-head {
+  position: sticky;
+  top: -14px;
+  padding: 8px 0;
+  background: var(--surface-panel);
+}
+
+.community-collection summary {
+  padding: 12px;
+  min-height: var(--touch-min);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--accent-user);
+  font-weight: 600;
+}
+
+.building-links {
+  display: flex;
+  gap: 0 16px;
+  flex-wrap: wrap;
+}
+
+.building-links a {
+  color: var(--accent-user);
+  font-size: var(--text-section);
+  line-height: var(--touch-min);
+  text-underline-offset: 3px;
+}
+
+.island-district h4 {
+  margin: 14px 0 6px;
+  font-size: var(--text-section);
+}
+
+.island-areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.island-areas button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: var(--touch-min);
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  background: var(--surface-raised);
+  font: inherit;
+  font-size: var(--text-section);
+  text-align: left;
+  cursor: pointer;
+}
+
+.island-areas button:hover,
+.island-areas button:focus-visible {
+  border-color: var(--accent-user);
+}
 .landmark-card .poi-card-desc { color: var(--ink-secondary); }
 .app-shell .search-panel-wrap:focus-within { z-index: 15; }
 .app-shell .settings-panel-wrap { z-index: 25; }

@@ -23,7 +23,10 @@ import { ContentPanel, contentPanelTitle } from './features/layout/ContentPanel'
 import { useBreakpoint } from './features/layout/useBreakpoint'
 import { useCompass } from './features/location/useCompass'
 import { useCompassLayer } from './features/map/useCompassLayer'
-import { northPointPilot as pilot } from './core/data/northPointPilot'
+import { islandPilot as pilot, explorationAreas } from './core/data/islandPilot'
+import { communityBuildings } from './core/data/communityBuildings'
+import { IslandExplorer } from './features/progress/IslandExplorer'
+import type { Area } from './core/explore/Exploration'
 import { confirmedTarget, usableFix } from './core/explore/Exploration'
 import { GeoMath } from './core/geo/Geo'
 import { useMapPitch } from './features/map/useMapDisplay'
@@ -83,7 +86,8 @@ export function App() {
   const [map, setMap] = useState<MapLibreMap | null>(null)
   /** v1.1：載入器是否已完全結束（可隱藏）。 */
   const [loaderDone, setLoaderDone] = useState(false)
-  const [stationOpen, setStationOpen] = useState(false)
+  // undefined：關閉；null：港島總覽；字串：當前片區。
+  const [areaView, setAreaView] = useState<string | null>()
   /** v1.0：選取的地標（顯示地標卡片）。 */
   const [selectedLandmark, setSelectedLandmark] = useState<Landmark | null>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -154,9 +158,21 @@ export function App() {
     dataset, datasetError, checkIns, landmarks, guide, data, progress, acceptFix, importPilot, dispatch,
     saveError, clearAllCheckIns, replaceCheckIns, reloadDataset,
   } = useAppState(lang)
-  const station = pilot.stations[0]!
-  const stationVisit = data?.exploration.arrivals.find(a => a.kind === 'station' && a.targetId === station.id)
   const selectedSpot = pilot.attractions.find(a => a.id === selectedLandmark?.id)
+  const cardWrap = useRef<HTMLDivElement>(null)
+  // 街坊建築卡在窄螢幕會蓋住地圖中心。以實際剩餘高度聚焦，不改變後續拖曳的內距。
+  useEffect(() => {
+    if (!map || !selectedLandmark || !cardWrap.current ||
+        !communityBuildings.some(b => b.id === selectedLandmark.id)) return
+    const canvas = map.getContainer().getBoundingClientRect()
+    const available = cardWrap.current.getBoundingClientRect().top - canvas.top
+    const top = Math.min(116, available / 2)
+    const y = Math.min(canvas.height / 2, (available + top) / 2)
+    map.easeTo({
+      center: [selectedLandmark.lng, selectedLandmark.lat],
+      offset: [0, y - canvas.height / 2], zoom: 16, duration: 600,
+    })
+  }, [map, selectedLandmark, breakpoint, lang])
   const handleSettingsChange = useCallback((next: GuideSettings) => {
     setSettings(next)
     saveSettings(next)
@@ -176,16 +192,32 @@ export function App() {
       showInformation: action === 'again' || settings.showInformation })
   }
   const openLandmark = useCallback((lm: Landmark) => {
-    setStationOpen(false)
+    setAreaView(undefined)
     setSelectedLandmark(lm)
     if (breakpoint === 'phone') setPanelOpen(false)
   }, [breakpoint])
-  const showNorthPoint = useCallback(() => {
+  const focusArea = useCallback((area: Area) => {
+    const lngs = area.ring.map(p => p[0])
+    const lats = area.ring.map(p => p[1])
+    map?.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], {
+      padding: {
+        left: panelOpen && breakpoint !== 'phone' ? (sideExpanded ? 350 : 90) : 36,
+        right: breakpoint === 'phone' ? 44 : 92, top: 120, bottom: 96,
+      },
+      maxZoom: 16, duration: 600,
+    })
+  }, [map, panelOpen, breakpoint, sideExpanded])
+  const showArea = useCallback((area: Area | null) => {
     setSelectedLandmark(null)
-    setStationOpen(true)
+    setAreaView(area?.id ?? null)
     if (breakpoint === 'phone') setPanelOpen(false)
-    map?.easeTo({ center: [station.lng, station.lat], zoom: 15, duration: 600 })
-  }, [map, station, breakpoint])
+    if (area) focusArea(area)
+  }, [focusArea, breakpoint])
+  const showStation = useCallback((stationId: string) => {
+    const station = pilot.stations.find(s => s.id === stationId)
+    const area = station && explorationAreas.find(a => station.reveals.includes(a.id))
+    if (area) showArea(area)
+  }, [showArea])
 
   const points = useEnabledPoints(dataset)
 
@@ -229,9 +261,10 @@ export function App() {
     if (!newVisit || !settings.showInformation || settingsOpen) return
     if (newVisit.kind === 'area') {
       // 片區揭示不開車站卡，不遮擋地圖上的線索。
-      map?.easeTo({ center: [location.fix.lng, location.fix.lat], zoom: 14.5, duration: 600 })
+      const area = explorationAreas.find(a => a.id === newVisit.targetId)
+      if (area) focusArea(area)
     } else if (newVisit.kind === 'station') {
-      showNorthPoint()
+      showStation(newVisit.targetId)
     } else {
       if (settings.hiddenIds.includes(newVisit.targetId)) return
       const lm = landmarks.find(l => l.id === newVisit.targetId)
@@ -240,7 +273,7 @@ export function App() {
         map?.easeTo({ center: [lm.lng, lm.lat], zoom: 15, duration: 600 })
       }
     }
-  }, [tracking, location.fix, acceptFix, settings, settingsOpen, landmarks, openLandmark, showNorthPoint, map, handleSettingsChange])
+  }, [tracking, location.fix, acceptFix, settings, settingsOpen, landmarks, openLandmark, showStation, focusArea, map, handleSettingsChange])
 
   // --- v1.1 載入流程：ASCII 地球 → 溶解 → 地圖 ---
   const { loaded: mapLoaded } = useMapLoader({ map })
@@ -271,13 +304,13 @@ export function App() {
       const hits = map.queryRenderedFeatures(event.point, { layers: [LANDMARK_LAYER, HINT_LAYER, GUIDE_LAYER, GUIDE_NAMES] })
       const id = hits[0]?.properties?.id
       if (!id || settings.hiddenIds.includes(id)) return
-      if (id === station.id) return showNorthPoint()
+      if (pilot.stations.some(s => s.id === id)) return showStation(id)
       const spot = landmarks.find(l => l.id === id)
       if (spot) openLandmark(spot)
     }
     map.on('click', select)
     return () => { map.off('click', select) }
-  }, [map, landmarks, station, openLandmark, showNorthPoint, settings])
+  }, [map, landmarks, openLandmark, showStation, settings])
 
   const locating = tracking || ['requesting', 'error', 'unavailable'].includes(location.status)
   const handleToggleTracking = useCallback(() => {
@@ -343,7 +376,7 @@ export function App() {
   }, [map])
 
   const handleCycleLabelMode = useCallback(() => {
-    setStationOpen(false)
+    setAreaView(undefined)
     setSelectedLandmark(null)
     handleSettingsChange({ ...settings, showInformation: !settings.showInformation })
   }, [settings, handleSettingsChange])
@@ -425,10 +458,10 @@ export function App() {
       </div>
 
       <div className="pilot-tools">
-        <button type="button" onClick={showNorthPoint}>{t('np.pilot', lang)}</button>
+        <button type="button" onClick={() => showArea(null)}>{t('np.pilot', lang)}</button>
         <button type="button" onClick={() => {
           setSettingsOpen(true)
-          setStationOpen(false)
+          setAreaView(undefined)
           setSelectedLandmark(null)
           if (breakpoint === 'phone') setPanelOpen(false)
         }}>{t('settings.title', lang)}</button>
@@ -550,35 +583,30 @@ export function App() {
         </div>
       )}
 
-      {stationOpen && !settingsOpen && (
-        <div className="map-overlay poi-card-wrap landmark-card-wrap">
-          <article className="poi-card landmark-card station-card">
-            <header className="poi-card-head">
-              <h3 className="poi-card-name">{t('np.station', lang)}</h3>
-              <button type="button" className="panel-close" onClick={() => setStationOpen(false)}
-                aria-label={t('common.close', lang)}>✕</button>
-            </header>
-            <p role="status">{t(stationVisit ? 'np.arrived' : 'np.intro', lang)}</p>
-            {stationVisit && <small>{t(stationVisit.imported ? 'np.imported' : 'np.verified', lang)}
-              {' · '}{new Date(stationVisit.visitedAt).toLocaleString(lang)}</small>}
-            <p className="pilot-note">{t('np.test', lang)}</p>
-            {pilot.attractions.filter(a => progress.areas.has(a.areaId)).map(a => (
-              <button type="button" key={a.id} className="pilot-hint" onClick={() => {
-                const spot = landmarks.find(l => l.id === a.id)
-                if (spot) {
-                  openLandmark(spot)
-                  map?.easeTo({ center: [spot.lng, spot.lat], zoom: 16, duration: 600 })
-                }
-              }}>
-                <strong>{progress.visited.has(a.id) ? '✓' : '!'} {t(a.nameKey, lang)}</strong>
-                <span>{t(a.clueKey, lang)}</span>
-              </button>
-            ))}
-          </article>
-        </div>
+      {areaView !== undefined && !settingsOpen && (
+        <IslandExplorer
+          lang={lang}
+          areaId={areaView}
+          progress={progress}
+          state={data?.exploration}
+          onClose={() => setAreaView(undefined)}
+          onSelect={showArea}
+          onMap={area => {
+            setAreaView(undefined)
+            focusArea(area)
+          }}
+          onSpot={id => {
+            const spot = landmarks.find(l => l.id === id)
+            if (!spot) return
+            openLandmark(spot)
+            if (!communityBuildings.some(b => b.id === id)) {
+              map?.easeTo({ center: [spot.lng, spot.lat], zoom: 16, duration: 600 })
+            }
+          }}
+        />
       )}
       {selectedLandmark && !settingsOpen && (
-        <div className="map-overlay poi-card-wrap landmark-card-wrap">
+        <div ref={cardWrap} className="map-overlay poi-card-wrap landmark-card-wrap">
           <LandmarkCard
             key={selectedLandmark.id}
             landmark={landmarks.find(l => l.id === selectedLandmark.id) ?? selectedLandmark}

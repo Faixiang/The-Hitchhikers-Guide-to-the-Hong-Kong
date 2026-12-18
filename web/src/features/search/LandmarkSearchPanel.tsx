@@ -3,6 +3,7 @@ import type { Map as MapLibreMap } from 'maplibre-gl'
 import { searchLandmarks, type LandmarkSearchResult } from './searchLandmarks'
 import { t, type Lang } from '../../i18n'
 import { categoryLabel } from '../../core/model/Model'
+import { communityBuildings } from '../../core/data/communityBuildings'
 import { findDistrict } from '../../core/data/districts'
 import type { Landmark } from '../../core/model/District'
 
@@ -57,11 +58,14 @@ export function LandmarkSearchPanel({
   const flyTo = useCallback(
     (landmark: Landmark) => {
       if (!map) return
-      map.flyTo({
-        center: [landmark.lng, landmark.lat],
-        zoom: Math.max(map.getZoom(), FLY_ZOOM),
-        duration: 900,
-      })
+      // 街坊建築由 App 待卡片掛載後，依可見空間調整焦點。
+      if (!communityBuildings.some(b => b.id === landmark.id)) {
+        map.flyTo({
+          center: [landmark.lng, landmark.lat],
+          zoom: Math.max(map.getZoom(), FLY_ZOOM),
+          duration: 900,
+        })
+      }
       onSelect(landmark)
     },
     [map, onSelect],

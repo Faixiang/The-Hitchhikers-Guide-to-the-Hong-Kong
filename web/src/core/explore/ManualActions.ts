@@ -19,7 +19,8 @@ export interface ManualVisit {
   imported?: true
 }
 
-export function batchTargets(kind: BatchKind, scope: string, catalog: Catalog, guide: readonly Landmark[]) {
+export function batchTargets(kind: BatchKind, scope: string, catalog: Catalog,
+  guide: readonly Pick<Landmark, 'id' | 'district' | 'lat' | 'lng'>[]) {
   const all = scope === '*'
   const area = catalog.areas.find(a => a.id === scope && a.kind === 'exploration')
   if (kind === 'attractions') return all ? catalog.attractions.map(a => a.id) : []
