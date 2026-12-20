@@ -41,6 +41,8 @@ import {
 import { COMPASS_LAYER } from './useCompassLayer'
 import { DISTRICT_TINT_LAYER, DISTRICT_TINT_SOURCE } from './useDistrictTint'
 import { buildingColorExpression } from './buildingTint'
+import { buildingHeightPaint } from './buildingHeight'
+import { TERRARIUM_URL } from './terrainTiles'
 
 /** 香港中心點（參考 Android 版 GuideMap 的 HK_CENTER_*）。 */
 export const HK_CENTER: [number, number] = [114.1772, 22.3027]
@@ -114,6 +116,11 @@ export const EXTRUSION_MIN_ZOOM = 13
 /** 建築拉伸啟用的最小俯仰角度。低於此角度視覺收益低，徒增耗電。 */
 export const EXTRUSION_MIN_PITCH = 30
 
+/** 斜視的遠景不可低於建築來源的最小層級；未進入建築縮放範圍時不強求精細瓦片。 */
+export function buildingTileZoom(centerZoom: number, desired: number): number {
+  return centerZoom >= EXTRUSION_MIN_ZOOM ? Math.max(EXTRUSION_MIN_ZOOM, desired) : desired
+}
+
 /** 點擊命中的最大距離（米）。與 Android 版 TAP_TOLERANCE_M 一致。 */
 export const TAP_TOLERANCE_M = 60
 
@@ -160,7 +167,7 @@ export const DEFAULT_SOURCES: MapSources = {
   basemap: 'https://tiles.openfreemap.org/planet',
   buildings:
     'https://huggingface.co/buckets/milleleaf/hk-buildings/resolve/buildings.pmtiles?download=true',
-  terrain: 'https://elevation-tiles-prod.s3.amazonaws.com/terrarium/{z}/{x}/{y}.png',
+  terrain: TERRARIUM_URL,
   basemapMaxZoom: 14,
 }
 
@@ -331,25 +338,6 @@ export function buildStyle(
         filter: ['in', ['coalesce', ['get', 'class'], ''], ['literal', ['wood', 'grass', 'forest', 'scrub']]],
         paint: { 'fill-color': c.vegetation, 'fill-opacity': 0.88 },
       },
-      // --- 水體層 ---
-      //
-      // v1.3：原本位於境外遮罩**之後**，是為了讓底圖把海面畫回藍色。
-      // 境外淡化功能已於 v1.3 移除，此層回到原本的位置
-      // （地表層之上、十八區填色之下 —— 分區是陸地，該蓋在水上）。
-      {
-        id: 'water',
-        type: 'fill',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.water,
-        paint: { 'fill-color': c.water },
-      },
-      {
-        id: 'waterway',
-        type: 'line',
-        source: 'basemap',
-        'source-layer': BASEMAP_LAYERS.waterway,
-        paint: { 'line-color': c.waterway, 'line-width': 1 },
-      },
       // --- 十八區（S8）---
       // 填色 + 邊界線；顏色按 DC_CODE 對應（見 districts.ts）。
       // 位置：底圖地表層之上、道路之下。
@@ -368,6 +356,21 @@ export function buildStyle(
           'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.2, 12, 2, 16, 3],
           'line-opacity': 0.9,
         },
+      },
+      // 區界座標經量化，碼頭附近會折返到海中；水面覆蓋越界線段，不改行政區判定資料。
+      {
+        id: 'water',
+        type: 'fill',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.water,
+        paint: { 'fill-color': c.water },
+      },
+      {
+        id: 'waterway',
+        type: 'line',
+        source: 'basemap',
+        'source-layer': BASEMAP_LAYERS.waterway,
+        paint: { 'line-color': c.waterway, 'line-width': 1 },
       },
       {
         id: 'roads-casing',
@@ -413,15 +416,12 @@ export function buildStyle(
         source: 'buildings',
         'source-layer': BUILDINGS_LAYER,
         minzoom: EXTRUSION_MIN_ZOOM,
+        layout: { visibility: 'none' },
         ...(village ? { filter: village } : {}),
         paint: {
           // 分層配色（依 BuildingBlockType）—— 見 buildingTint.ts
           'fill-extrusion-color': buildingColorExpression(theme),
-          'fill-extrusion-height': ['coalesce', ['get', 'height_m'], 0],
-          // ⚠️ 欄位名是 BaseHeight（不是 base_height_m）。
-          // 原先讀錯欄位 → 基座高度一直為 0 → 建築從地面拉起，
-          // 坐落於基座上的建築會整棟浮空。
-          'fill-extrusion-base': ['coalesce', ['get', 'BaseHeight'], 0],
+          ...buildingHeightPaint(),
           'fill-extrusion-opacity': 0.92,
         },
       },
@@ -581,7 +581,7 @@ export function buildStyle(
   if (terrain) {
     ;(style.sources as Record<string, unknown>).terrain = {
       type: 'raster-dem',
-      tiles: [sources.terrain],
+      tiles: [sources.terrain === TERRARIUM_URL ? 'hk-dem://{z}/{x}/{y}' : sources.terrain],
       tileSize: 256,
       // Nextzen 地形覆蓋到 z15；超過會回 404（實測確認）。
       // 限制 maxzoom 後 MapLibre 會放大 z15 瓦片而非請求不存在的層級。

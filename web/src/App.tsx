@@ -417,7 +417,6 @@ export function App() {
   return (
     <main className={panelOpen ? 'app-shell has-panel' : 'app-shell'}>
       <GuideMap
-        terrain={settings.showTerrain}
         englishLabels={settings.englishLabels}
         onReady={setMap}
         exposeAs="__wanyouMap"

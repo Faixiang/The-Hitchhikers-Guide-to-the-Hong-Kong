@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Map as MapLibreMap } from 'maplibre-gl'
 import { Protocol } from 'pmtiles'
+import { loadTerrainTile } from './terrainTiles'
 import type { ThemeName } from '../../design/tokens'
 import { t, type Lang } from '../../i18n'
 import type { BuildingFilterMode } from './buildingFilter'
@@ -12,7 +13,7 @@ import {
   MIN_ZOOM,
   START_ZOOM,
   buildStyle,
-  shouldExtrude,
+  buildingTileZoom,
   type MapSources,
 } from './mapStyle'
 
@@ -23,18 +24,15 @@ function ensureProtocol(maplibregl: typeof import('maplibre-gl')): void {
   if (protocolRegistered) return
   const protocol = new Protocol()
   maplibregl.addProtocol('pmtiles', protocol.tile)
+  maplibregl.addProtocol('hk-dem', loadTerrainTile)
   protocolRegistered = true
 }
 
 export interface GuideMapProps {
   /** 資料來源；不傳則用預設（全部免費公開源）。 */
   sources?: MapSources
-  /** 是否載入地形。 */
-  terrain?: boolean
   /** 地名是否雙語（顯示「中文 · English」）。 */
   englishLabels?: boolean
-  /** 是否啟用 3D 建築拉伸。 */
-  buildings3d?: boolean
   /** 初始中心點。 */
   center?: [number, number]
   /** 初始縮放。 */
@@ -69,9 +67,7 @@ export interface GuideMapProps {
  */
 export function GuideMap({
   sources = DEFAULT_SOURCES,
-  terrain = true,
   englishLabels = false,
-  buildings3d = true,
   center = HK_CENTER,
   zoom = START_ZOOM,
   pitch = 0,
@@ -108,7 +104,7 @@ export function GuideMap({
 
         map = new maplibregl.Map({
           container: containerRef.current,
-          style: buildStyle(sources, terrain, theme, lang, buildingFilter, englishLabels) as never,
+          style: buildStyle(sources, true, theme, lang, buildingFilter, englishLabels) as never,
           center,
           zoom,
           pitch,
@@ -117,9 +113,8 @@ export function GuideMap({
           canvasContextAttributes: { antialias: true },
           // --- 範圍鎖定（v1.1）---
           // maxBounds = 軟邊界：拖出範圍會被自動拉回（不是硬彈回）。
-          // 配合「境外全黑」，防止使用者迷失在純黑的世界裡。
           maxBounds: HK_MAX_BOUNDS,
-          // 縮放上限 = 底圖實際可用層級（z14），避免請求不存在的瓦片；
+          // 地圖可至 z16；超過各來源的 maxzoom 時由 MapLibre 放大。
           // 下限 z2 是 ASCII 地球溶解動畫的起點。
           maxZoom: MAX_ZOOM,
           minZoom: MIN_ZOOM,
@@ -132,18 +127,17 @@ export function GuideMap({
         map.on('load', () => {
           // 地形不在此啟用 —— 改由 useLazyTerrain 在進入 3D 視角時才載入，
           // 避免首屏多出 17 個地形請求（實測最慢 1163ms）。
-          if (onReady) onReady(map!)
+          // 斜視時 MapLibre 會跳過低於 source.minzoom 的遠景瓦片。
+          // 只為建築設定下限，仍按距離減少高縮放遠景的細節。
+          map!.setSourceTileLodParams(9, 3, 'buildings')
+          const buildings = map!.getSource('buildings')!
+          const tileZoom = buildings.calculateTileZoom!
+          buildings.calculateTileZoom = (...args) => buildingTileZoom(args[0], tileZoom(...args))
+          onReady?.(map!)
         })
 
-        // 視角變化時按效能分級切換 3D 建築，並回報視角狀態
-        const updateExtrusion = () => {
-          if (!map!.getLayer('buildings-3d')) return
-          const visible = buildings3d && shouldExtrude(map!.getZoom(), map!.getPitch())
-          map!.setLayoutProperty('buildings-3d', 'visibility', visible ? 'visible' : 'none')
-        }
-
+        // buildings-3d 只由 use3dBuildings 控制，避免移動時覆蓋設定。
         const reportView = () => {
-          updateExtrusion()
           if (onViewChange) {
             onViewChange({
               zoom: map!.getZoom(),
@@ -175,7 +169,7 @@ export function GuideMap({
         delete (window as unknown as Record<string, unknown>)[exposeAs]
       }
     }
-    // sources / terrain 為物件，建立時刻意只初始化一次
+    // sources 建立時刻意只初始化一次
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

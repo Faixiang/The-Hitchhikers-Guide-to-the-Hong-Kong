@@ -10,6 +10,8 @@ import {
   type LabelMode,
 } from './labelGroups'
 import { poiLabelField } from './poiLayer'
+import { shouldExtrude } from './mapStyle'
+import { applyBuildingOffsets } from './buildingHeight'
 
 /**
  * 地圖顯示控制（設計規格 §5、§6、§7）。
@@ -160,20 +162,27 @@ export function useLabelVisibility(
 export function use3dBuildings(map: MapLibreMap | null, enabled: boolean): void {
   useEffect(() => {
     if (!map) return
+    let disposed = false
+    let requested = false
     const apply = () => {
-      if (!map.getLayer('buildings-3d')) return false
-      map.setLayoutProperty('buildings-3d', 'visibility', enabled ? 'visible' : 'none')
-      return true
+      if (!map.getLayer('buildings-3d')) return
+      const visible = enabled && shouldExtrude(map.getZoom(), map.getPitch())
+      const visibility = visible ? 'visible' : 'none'
+      if (map.getLayoutProperty('buildings-3d', 'visibility') !== visibility) {
+        map.setLayoutProperty('buildings-3d', 'visibility', visibility)
+      }
+      if (visible && !requested) {
+        requested = true
+        void applyBuildingOffsets(map, () => disposed)
+      }
     }
-    if (apply()) return
-    const onLoad = () => {
-      apply()
-    }
-    map.once('load', onLoad)
-    map.once('styledata', onLoad)
+    apply()
+    map.on('zoom', apply)
+    map.on('pitch', apply)
     return () => {
-      map.off('load', onLoad)
-      map.off('styledata', onLoad)
+      disposed = true
+      map.off('zoom', apply)
+      map.off('pitch', apply)
     }
   }, [map, enabled])
 }

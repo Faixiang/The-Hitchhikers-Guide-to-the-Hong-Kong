@@ -57,7 +57,8 @@ export function villageFilter(): unknown[] {
     [
       'all',
       ['==', ['coalesce', ['get', 'BuildingNameTC'], ''], ''],
-      ['<=', ['get', 'Storeys'], VILLAGE_MAX_STOREYS],
+      ['>', ['coalesce', ['get', 'Storeys'], 0], 0],
+      ['<=', ['coalesce', ['get', 'Storeys'], 0], VILLAGE_MAX_STOREYS],
     ],
   ]
 }

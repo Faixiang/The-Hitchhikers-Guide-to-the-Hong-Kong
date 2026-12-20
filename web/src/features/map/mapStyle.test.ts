@@ -9,6 +9,7 @@ import {
   EXTRUSION_MIN_ZOOM,
   HK_CENTER,
   PALETTE,
+  buildingTileZoom,
   buildStyle,
   shouldExtrude,
 } from './mapStyle'
@@ -33,6 +34,12 @@ describe('探索底圖與資訊密度', () => {
     for (const id of ['districts-line', 'vegetation', 'roads', 'buildings-3d']) {
       expect(INFO_LAYERS).not.toContain(id)
     }
+  })
+
+  it('以水面裁去海上折返的區界，保留陸上界線', () => {
+    expect(ids.indexOf('districts-line')).toBeGreaterThan(ids.indexOf('vegetation'))
+    expect(ids.indexOf('water')).toBeGreaterThan(ids.indexOf('districts-line'))
+    expect(ids.indexOf('roads')).toBeGreaterThan(ids.indexOf('water'))
   })
 
   it('植被及公園在片區填色之上；步行道僅由來源的明確類別決定', () => {
@@ -131,6 +138,9 @@ describe('mapStyle', () => {
 
     expect(terrain.type).toBe('raster-dem')
     expect(terrain.encoding).toBe('terrarium')
+    expect(terrain.tiles).toEqual(['hk-dem://{z}/{x}/{y}'])
+    expect(terrain.maxzoom).toBe(15)
+    expect(style.terrain).toBeUndefined()
   })
 
   it('terrain can be omitted', () => {
@@ -151,11 +161,9 @@ describe('mapStyle', () => {
 
     expect(extrusion.type).toBe('fill-extrusion')
     expect(extrusion['source-layer']).toBe(BUILDINGS_LAYER)
-    expect(extrusion.paint!['fill-extrusion-height']).toEqual([
-      'coalesce',
-      ['get', 'height_m'],
-      0,
-    ])
+    expect(extrusion).toMatchObject({ layout: { visibility: 'none' } })
+    expect(JSON.stringify(extrusion.paint!['fill-extrusion-height'])).toContain('height_m')
+    expect(JSON.stringify(extrusion.paint!['fill-extrusion-base'])).not.toContain('BaseHeight')
   })
 
   it('basemap and buildings are separate sources', () => {
@@ -196,6 +204,17 @@ describe('mapStyle', () => {
     expect(BASEMAP_LAYERS.building).toBe('building')
     expect(BASEMAP_LAYERS.poi).toBe('poi')
     expect(BASEMAP_LAYERS.place).toBe('place')
+  })
+})
+
+describe('建築瓦片的遠景層級', () => {
+  it('中環 z13 斜視降級時不能跌穿 PMTiles 最小層級', () => {
+    expect(buildingTileZoom(13, 12.9)).toBe(13)
+    expect(buildingTileZoom(14, 11)).toBe(13)
+  })
+  it('不影響高層級原有選瓦，也不在全港視角強求 z13', () => {
+    expect(buildingTileZoom(16, 14.5)).toBe(14.5)
+    expect(buildingTileZoom(11, 10)).toBe(10)
   })
 })
 
